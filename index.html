@@ -2,56 +2,66 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ngõ Ngách · càng ngách càng đắt giá</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
   --t1:#efe6cf;
   --t2:#2f7a63;
   --t3:#c4553a;
   --ink:#1d2b24;
   --paper:#fcfcf7;
-  color-scheme:light dark;
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*,*::before,*::after{box-sizing:inherit}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){--t1:#17241f;--t2:#1f4a3c;--t3:#7a3524}
+:root[data-theme="dark"]{
+  --t1:#17241f;
+  --t2:#1f4a3c;
+  --t3:#7a3524;
 }
-:root[data-theme=dark]{--t1:#17241f;--t2:#1f4a3c;--t3:#7a3524}
-body{
+*,*::before,*::after{box-sizing:border-box}
+html,body{
   margin:0;
   min-height:100%;
-  font:15px/1.5 "Space Mono",ui-monospace,Menlo,monospace;
+  overflow-x:hidden;
+}
+body{
+  font:15px/1.5 "Space Mono",ui-monospace,Menlo,Consolas,monospace;
   color:var(--ink);
   background:
     radial-gradient(circle,var(--t3) 0 11%,transparent 12%),
     conic-gradient(from 45deg at 50% 50%,var(--t2) 0 25%,transparent 0 50%,var(--t2) 0 75%,transparent 0),
     var(--t1);
   background-size:76px 76px;
+  padding:16px 12px 36px;
 }
-.wrap{display:block;padding:0 12px}
 .paper{
   position:relative;
   max-width:450px;
-  margin:22px auto 34px;
-  padding:22px 22px 48px;
+  margin:0 auto;
+  padding:20px 20px 36px;
   background:var(--paper);
-  box-shadow:0 14px 36px rgba(0,0,0,.18);
-  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;
-  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;
+  color:var(--ink);
+  box-shadow:0 14px 36px rgba(0,0,0,.2);
+}
+.paper::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-10px;
+  height:10px;
+  pointer-events:none;
+  background:
+    linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/16px 10px repeat-x,
+    linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/16px 10px repeat-x;
 }
 .topbar{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:4px;
+  margin-bottom:6px;
   font-size:12px;
 }
 .pill-count{
@@ -62,27 +72,36 @@ body{
 .icon-btns{display:flex;gap:6px}
 .icon-btn{
   font:700 12px "Space Mono",monospace;
-  padding:2px 7px;
+  padding:3px 8px;
   border:1.5px solid var(--ink);
   background:transparent;
   color:var(--ink);
   cursor:pointer;
 }
 .icon-btn:hover{background:rgba(29,43,36,.08)}
-.hd{text-align:center;border-bottom:2px dashed var(--ink);padding-bottom:14px}
-#drum{width:58px;height:58px;color:var(--t3);display:block;margin:0 auto 2px}
-.shop{
-  font:400 36px/1.55 "Pacifico",cursive;
+.hd{
+  text-align:center;
+  border-bottom:2px dashed var(--ink);
+  padding-bottom:14px;
+}
+#drum{
+  width:54px;
+  height:54px;
   color:var(--t3);
-  margin:0 0 8px;
-  padding:2px 0;
+  display:block;
+  margin:0 auto 2px;
+}
+.shop{
+  font:400 34px/1.4 "Pacifico",cursive;
+  color:var(--t3);
+  margin:0 0 4px;
 }
 .tagline{
   font-size:11px;
   letter-spacing:.08em;
   text-transform:uppercase;
-  opacity:.78;
-  margin:4px 0 6px;
+  opacity:.8;
+  margin:0 0 4px;
 }
 .meta{margin:0;font-size:12px}
 
@@ -99,7 +118,6 @@ body{
   background:transparent;
   color:var(--ink);
   cursor:pointer;
-  transition:all .15s;
 }
 .mode-btn.active{
   background:var(--ink);
@@ -108,9 +126,12 @@ body{
 
 .topics{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:5px;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
   margin-bottom:10px;
+}
+@media (min-width:400px){
+  .topics{grid-template-columns:repeat(4,1fr)}
 }
 .top-btn{
   font:700 11px "Space Mono",monospace;
@@ -126,7 +147,7 @@ body{
   border-color:var(--t2);
   color:#fff;
 }
-.top-btn:disabled{opacity:.45;cursor:not-allowed}
+.top-btn:disabled{opacity:.42;cursor:not-allowed}
 
 .daily-bar{
   background:rgba(47,122,99,.1);
@@ -137,51 +158,72 @@ body{
 }
 .daily-bar strong{color:var(--t2)}
 
-h2{margin:10px 0 4px;font-size:20px;line-height:1.25}
+h2{margin:8px 0 4px;font-size:19px;line-height:1.25}
 .sub{margin:0 0 12px;font-size:13px;opacity:.9}
-.row{display:flex;gap:8px}
-input{
+
+.row{
+  display:flex;
+  gap:8px;
+  position:relative;
+  z-index:2;
+}
+#in{
+  -webkit-appearance:none;
+  appearance:none;
   flex:1;
   min-width:0;
-  font:inherit;
-  font-size:16px;
-  padding:9px 2px;
-  color:var(--ink);
-  background:transparent;
-  border:0;
-  border-bottom:2px solid var(--ink);
+  font:400 16px/1.4 "Space Mono",monospace;
+  padding:9px 8px;
+  color:#1d2b24;
+  background:#ffffff;
+  border:1.5px solid #1d2b24;
   border-radius:0;
+  pointer-events:auto;
 }
-input:focus{outline:none;border-bottom-color:var(--t3)}
-input::placeholder{color:var(--ink);opacity:.45}
-input:disabled{opacity:.4}
+#in:focus{
+  outline:2px solid var(--t3);
+  outline-offset:-2px;
+}
+#in::placeholder{color:#6a7871;opacity:1}
+#in:disabled{background:#ecece4;opacity:.6;cursor:not-allowed}
+
 .go{
+  -webkit-appearance:none;
+  appearance:none;
   font:700 14px "Space Mono",monospace;
   padding:9px 14px;
-  border:0;
+  border:1.5px solid var(--t3);
   background:var(--t3);
   color:#fff;
   cursor:pointer;
+  white-space:nowrap;
 }
 .go:hover:not(:disabled){filter:brightness(1.06)}
-.go:disabled{opacity:.4;cursor:default}
+.go:disabled{opacity:.45;cursor:default}
 
-#msg{min-height:24px;margin:8px 0 4px;font-size:13px;font-weight:700;color:var(--t3)}
+#msg{
+  min-height:22px;
+  margin:8px 0 4px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--t3);
+}
 #msg.ok{color:var(--t2)}
 #msg.hint{color:#9a5b13}
+
 .suggest-wrap{margin:4px 0 8px}
 .suggest-btn{
-  display:inline-flex;
+  display:flex;
   align-items:center;
   gap:6px;
+  width:100%;
   font:700 13px "Space Mono",monospace;
-  padding:7px 11px;
+  padding:8px 10px;
   border:2px dashed var(--t2);
-  background:rgba(47,122,99,.1);
+  background:rgba(47,122,99,.12);
   color:var(--ink);
   cursor:pointer;
   text-align:left;
-  width:100%;
 }
 .suggest-btn:hover{
   background:var(--t2);
@@ -196,16 +238,14 @@ input:disabled{opacity:.4}
 }
 
 .shake{animation:sh .35s}
-@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 
-.bill{list-style:none;margin:0;padding:0}
+.bill{list-style:none;margin:6px 0 0;padding:0}
 .bill li{
   display:flex;
   align-items:baseline;
   gap:8px;
   padding:7px 0;
-  animation:popIn .22s ease-out;
 }
 .bill .item-main{max-width:74%}
 .bill .nm{display:block;font-size:15px;font-weight:700}
@@ -226,17 +266,13 @@ input:disabled{opacity:.4}
   display:inline-block;
   color:var(--t3);
   border:2px solid var(--t3);
-  padding:0 6px;
+  padding:0 5px;
   font-size:10.5px;
   font-weight:700;
-  transform:rotate(-6deg);
   margin-left:6px;
   vertical-align:middle;
 }
-.stamp.krillion{
-  background:var(--t3);
-  color:#fff;
-}
+.stamp.krillion{background:var(--t3);color:#fff}
 .bonus-row{color:var(--t2)}
 .bill .tot{
   border-top:2px dashed var(--ink);
@@ -247,16 +283,16 @@ input:disabled{opacity:.4}
 }
 
 .mapbox{
-  display:flex;
+  display:none;
   gap:14px;
   align-items:center;
   margin:14px 0 4px;
   padding-top:12px;
   border-top:2px dashed var(--ink);
 }
-.mapbox svg{width:50px;flex:none}
+.mapbox svg{width:46px;flex:none}
 .mapbox p{margin:0;font-size:13px;line-height:1.55}
-.mapbox strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.mapbox strong{display:block;font-size:12px;text-transform:uppercase}
 
 #sum{margin-top:12px;font-weight:700;font-size:14px}
 .paid{
@@ -264,178 +300,20 @@ input:disabled{opacity:.4}
   color:var(--t2);
   border:3px solid var(--t2);
   padding:1px 10px;
-  transform:rotate(-4deg);
   margin-bottom:6px;
   font-size:15px;
 }
 .reveal-box{
-  margin-top:12px;
+  margin-top:10px;
   padding:10px;
   border:1.5px dashed var(--ink);
-  background:rgba(29,43,36,.03);
+  background:rgba(29,43,36,.04);
   font-weight:400;
   font-size:12px;
 }
-.reveal-box strong{display:block;margin-bottom:4px;font-size:12.5px}
+.reveal-box strong{display:block;margin-bottom:4px}
 .reveal-list{margin:0;padding-left:16px}
 .reveal-list li{margin:3px 0}
 
 .btns{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-.btns button{
-  font:700 13px "Space Mono",monospace;
-  padding:8px 11px;
-  border:2px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-}
-.btns button.primary{
-  background:var(--ink);
-  color:var(--paper);
-}
-.btns button:hover{opacity:.85}
-.foot{margin:20px 0 0;text-align:center;font-size:12px;opacity:.8;line-height:1.5}
-</style>
-</head>
-<body>
-<main class="wrap">
-<div class="paper">
-  <div class="topbar">
-    <span class="pill-count" id="cnt">Đã ghi 0/7</span>
-    <div class="icon-btns">
-      <button class="icon-btn" id="sndBtn" title="Bật/Tắt âm thanh">🔊</button>
-      <button class="icon-btn" id="thmBtn" title="Đổi nền sáng/tối">🌗</button>
-    </div>
-  </div>
-
-  <header class="hd">
-    <svg id="drum" viewBox="0 0 64 64" role="img" aria-label="Hoa văn trống đồng"></svg>
-    <div class="shop">Ngõ Ngách</div>
-    <p class="tagline">Càng ngách · càng đắt giá</p>
-    <p class="meta">Cuối Ngõ 07 · Quầy Dì Tư<br><span id="dt"></span> · <span id="billNo">Bill Tự Do</span></p>
-  </header>
-
-  <div class="modes">
-    <button class="mode-btn active" id="mDaily">📅 Thực đơn hôm nay</button>
-    <button class="mode-btn" id="mFree">🎲 Gọi tự do</button>
-  </div>
-
-  <div class="topics" id="topicBar">
-    <button class="top-btn active" data-t="food">🍜 Ẩm Thực</button>
-    <button class="top-btn" data-t="place">🗺️ Địa Danh</button>
-    <button class="top-btn" data-t="idiom">📜 Ca Dao</button>
-    <button class="top-btn" data-t="culture">🎶 Văn Hóa</button>
-  </div>
-
-  <div class="daily-bar" id="dailyBar"></div>
-
-  <h2 id="qTitle">Con muốn gọi gì?</h2>
-  <p class="sub" id="qSub"></p>
-
-  <div class="row">
-    <input id="in" type="text" placeholder="" autocomplete="off" autocapitalize="off" aria-label="Nhập câu trả lời">
-    <button class="go" id="go">Ghi bill</button>
-  </div>
-
-  <div id="msg" role="status" aria-live="polite"></div>
-  <div class="suggest-wrap" id="sugBox"></div>
-  <ul class="bill" id="bill"></ul>
-  <div class="mapbox" id="mp"></div>
-  <div id="sum"></div>
-  <p class="foot" id="footNote">Cảm ơn quý khách · Hẹn gặp lại trong ngõ</p>
-</div>
-</main>
-
-<script>
-/* ==========================================================================
-   1. 6-TIER KRILLION-INSPIRED RARITY SYSTEM
-   ========================================================================== */
-var GLOBAL_TIERS = [
-  "Đại trà đầu ngõ",
-  "Tưởng độc mà đông",
-  "Có học có biết",
-  "Hàng hiếm có gu",
-  "Ngách sâu chính hiệu",
-  "Độc nhất vô nhị"
-];
-
-function tierIdx(r){
-  if(r <= 12) return 0;
-  if(r <= 26) return 1;
-  if(r <= 44) return 2;
-  if(r <= 67) return 3;
-  if(r <= 89) return 4;
-  return 5;
-}
-
-/* ==========================================================================
-   2. MULTI-TOPIC DATABASE
-      Format: name|rarity_k|group|short_note|aliases
-   ========================================================================== */
-var TOPICS = {
-  food: {
-    label: "Ẩm Thực",
-    icon: "🍜",
-    title: "Con muốn gọi món gì?",
-    sub: "Gọi 7 món Việt Nam không trùng. Càng ít người nghĩ tới, Dì Tư tính tiền càng cao.",
-    placeholder: "vd: bánh bèo, cơm hến, cháo ấu tẩu…",
-    mapTitle: "Bản đồ vị giác",
-    buckets: {B:"Bắc", T:"Trung", N:"Nam"},
-    comboName: "COMBO XUYÊN VIỆT",
-    say: [
-      "Món này bước ra đầu ngõ là đụng liền!",
-      "Tưởng lạ hả con? Ai vào đây cũng gọi món này để tỏ ra sành đó!",
-      "Có tìm hiểu ẩm thực vùng miền đó nha, bài bản phết!",
-      "Hàng hiếm có gu! Không phải ai cũng nghĩ tới đâu.",
-      "Ngách sâu chính hiệu! Con đúng là thổ địa thứ thiệt!",
-      "ĐỘC NHẤT VÔ NHỊ! Một trong triệu người mới biết, Dì Tư ngả nón!"
-    ],
-    raw: `phở|3|B|Quốc hồn quốc túy nước dùng xương bò|pho bo,pho ga
-bánh mì|4|K|Ổ mì giòn rụm kẹp nhân trứ danh|banh mi thit,banh mi pate
-cơm tấm|5|N|Hạt gạo tấm ăn kèm sườn bì chả|com suon,com tam suon
-chả giò|6|N|Cuốn bánh tráng chiên giòn rụm|nem ran
-bún chả|7|B|Thịt nướng than hoa chấm mắm chua ngọt|bun cha ha noi
-rau muống xào tỏi|8|K|Món rau quốc dân trên mọi mâm cơm|rau muong xao
-gỏi cuốn|9|N|Bánh tráng cuốn tôm thịt thanh mát|nem cuon
-bún bò huế|10|T|Nước dùng sả ruốc đậm đà xứ Cố đô|bun bo
-chả lụa|10|K|Giò heo quết nhuyễn gói lá chuối|gio lua
-bánh chưng|11|B|Bánh vuông nếp đậu xanh ngày Tết Bắc|banh chung xanh
-xôi|11|K|Gạo nếp đồ dẻo thơm ăn sáng|xoi man,xoi ngot
-bánh xèo|12|N|Bánh bột gạo nghệ tráng chảo giòn rụm|banh xeo mien tay
-cơm sườn|12|N|Sườn cốt lết nướng mật ong thơm lừng
-giò chả|12|B|Món nguội truyền thống trên mâm cỗ
-cơm rang|12|K|Cơm chiên trứng tơi hạt vàng ươm|com chien
-trứng rán|12|K|Món mặn quen thuộc trong mọi căn bếp|trung chien
-lẩu thái|13|K|Nồi lẩu chua cay quen thuộc cuối tuần
-cháo|13|K|Món gạo ninh nhừ ấm bụng|chao trang,chao ga
-bò kho|14|N|Thịt bò hầm ngũ vị ăn kèm bánh mì|bo kho banh mi
-bánh bao|14|K|Bánh hấp nhân thịt trứng cút
-hủ tiếu|15|N|Sợi hủ tiếu dai thanh ngọt nước xương|hu tieu nam vang,hu tieu go
-cơm gà|15|K|Gà luộc xé phay ăn cùng cơm nấu nước luộc
-bánh flan|15|N|Bánh trứng sữa caramel mát lạnh|kem flan
-bún đậu mắm tôm|16|B|Mẹt bún lá đậu mơ rán giòn chả cốm|bun dau
-bánh tráng trộn|16|N|Ăn vặt Sài Gòn khô bò trứng cút rau răm
-canh chua|17|N|Bát canh dọc mùng me chua thanh mát|canh chua ca loc
-bò lúc lắc|17|N|Thịt bò thái vuông áp chảo lửa lớn
-lạp xưởng|17|N|Xúc xích khô lên men vị ngọt nhẹ
-bún thịt nướng|18|N|Bún tươi trộn thịt nướng và đồ chua
-thịt kho tàu|18|N|Thịt ba rọi kho nước dừa trứng vịt|thit kho trung,thit kho hot vit
-chè thái|18|K|Chè sầu riêng mít hạt lựu mát lịm
-bánh tét|19|N|Đòn bánh nếp hình trụ ngày Tết phương Nam
-cơm chiên dương châu|19|K|Cơm rang thập cẩm hạt tơi vàng ươm
-bánh trung thu|19|K|Bánh nướng bánh dẻo mùa trăng rằm
-chả cá lã vọng|20|B|Đặc sản cá lăng Hà Nội ăn kèm mắm tôm|cha ca ha noi
-bánh giò|20|B|Bánh bột tẻ gói lá chuối nhân thịt mộc nhĩ
-bánh cuốn|20|B|Bánh tráng hơi mỏng cuốn thịt băm mộc nhĩ|banh uot
-lẩu bò|21|K|Nồi lẩu gân đuôi bò nhúng rau cải
-bún cá|21|K|Bún nước thanh ăn kèm cá chiên giòn
-dưa muối|21|B|Cải bẹ muối chua giòn chống ngán|dua chua
-miến gà|22|B|Miến dong nấu nước dùng gà ta ngọt thanh
-bún mọc|22|B|Bún nước dùng sườn và viên mọc nấm hương
-cá kho tộ|22|N|Cá kho keo trong nồi đất đậm vị tiêu
-mì quảng|23|T|Sợi mì vàng nghệ chan xâm xấp nước nhân tôm thịt
-chè ba màu|23|N|Ly chè đậu xanh đậu đỏ bánh lọt nước cốt dừa
-bún ốc|23|B|Bún chua thanh vị giấm bỗng và ốc nhồi giòn
-bánh bò|24|N|Bánh xốp rễ tre hấp nước cốt dừa|banh bo thot not
-xôi gấc|24|B|Xôi đỏ au từ quả gấc cầu may mắn
-sữa chua nếp
+.btns
