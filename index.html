@@ -4,316 +4,303 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ngõ Ngách · càng ngách càng đắt giá</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --t1:#efe6cf;
-  --t2:#2f7a63;
-  --t3:#c4553a;
-  --ink:#1d2b24;
-  --paper:#fcfcf7;
-}
-:root[data-theme="dark"]{
-  --t1:#17241f;
-  --t2:#1f4a3c;
-  --t3:#7a3524;
-}
-*,*::before,*::after{box-sizing:border-box}
-html,body{
-  margin:0;
-  min-height:100%;
-  overflow-x:hidden;
-}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
 body{
-  font:15px/1.5 "Space Mono",ui-monospace,Menlo,Consolas,monospace;
-  color:var(--ink);
-  background:
-    radial-gradient(circle,var(--t3) 0 11%,transparent 12%),
-    conic-gradient(from 45deg at 50% 50%,var(--t2) 0 25%,transparent 0 50%,var(--t2) 0 75%,transparent 0),
-    var(--t1);
-  background-size:76px 76px;
-  padding:16px 12px 36px;
+  font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  color:#1d2b24;
+  background-color:#efe6cf;
+  background-image:radial-gradient(#c4553a 1.5px,transparent 1.5px),radial-gradient(#2f7a63 1.5px,#efe6cf 1.5px);
+  background-size:36px 36px;
+  background-position:0 0,18px 18px;
+  padding:20px 12px 40px;
+}
+body.dark{
+  background-color:#17241f;
+  background-image:radial-gradient(#7a3524 1.5px,transparent 1.5px),radial-gradient(#1f4a3c 1.5px,#17241f 1.5px);
 }
 .paper{
+  display:block;
   position:relative;
+  z-index:1;
   max-width:450px;
   margin:0 auto;
-  padding:20px 20px 36px;
-  background:var(--paper);
-  color:var(--ink);
-  box-shadow:0 14px 36px rgba(0,0,0,.2);
+  padding:20px 20px 28px;
+  background:#fcfcf7;
+  color:#1d2b24;
+  border:2px solid #1d2b24;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
 }
-.paper::after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:-10px;
-  height:10px;
-  pointer-events:none;
-  background:
-    linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/16px 10px repeat-x,
-    linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/16px 10px repeat-x;
-}
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:6px;
-  font-size:12px;
-}
-.pill-count{
-  font-weight:700;
-  padding:2px 8px;
-  border:1.5px solid var(--ink);
-}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px}
+.pill-count{font-weight:700;padding:2px 8px;border:1.5px solid #1d2b24}
 .icon-btns{display:flex;gap:6px}
-.icon-btn{
-  font:700 12px "Space Mono",monospace;
-  padding:3px 8px;
-  border:1.5px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-}
-.icon-btn:hover{background:rgba(29,43,36,.08)}
-.hd{
-  text-align:center;
-  border-bottom:2px dashed var(--ink);
-  padding-bottom:14px;
-}
-#drum{
-  width:54px;
-  height:54px;
-  color:var(--t3);
-  display:block;
-  margin:0 auto 2px;
-}
-.shop{
-  font:400 34px/1.4 "Pacifico",cursive;
-  color:var(--t3);
-  margin:0 0 4px;
-}
-.tagline{
-  font-size:11px;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  opacity:.8;
-  margin:0 0 4px;
-}
+.icon-btn{font:700 12px inherit;padding:3px 8px;border:1.5px solid #1d2b24;background:#fcfcf7;color:#1d2b24;cursor:pointer}
+.hd{text-align:center;border-bottom:2px dashed #1d2b24;padding-bottom:12px}
+.shop{font:700 30px/1.2 Georgia,"Times New Roman",serif;color:#c4553a;margin:4px 0}
+.tagline{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 4px}
 .meta{margin:0;font-size:12px}
-
-.modes{
-  display:flex;
-  gap:6px;
-  margin:12px 0 8px;
-}
-.mode-btn{
-  flex:1;
-  font:700 12px "Space Mono",monospace;
-  padding:7px 8px;
-  border:1.5px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-}
-.mode-btn.active{
-  background:var(--ink);
-  color:var(--paper);
-}
-
-.topics{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:6px;
-  margin-bottom:10px;
-}
-@media (min-width:400px){
-  .topics{grid-template-columns:repeat(4,1fr)}
-}
-.top-btn{
-  font:700 11px "Space Mono",monospace;
-  padding:6px 4px;
-  border:1.5px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-  text-align:center;
-}
-.top-btn.active{
-  background:var(--t2);
-  border-color:var(--t2);
-  color:#fff;
-}
+.modes{display:flex;gap:6px;margin:12px 0 8px}
+.mode-btn{flex:1;font:700 12px inherit;padding:7px 8px;border:1.5px solid #1d2b24;background:#fcfcf7;color:#1d2b24;cursor:pointer}
+.mode-btn.active{background:#1d2b24;color:#fcfcf7}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+@media (min-width:400px){.topics{grid-template-columns:repeat(4,1fr)}}
+.top-btn{font:700 11px inherit;padding:6px 4px;border:1.5px solid #1d2b24;background:#fcfcf7;color:#1d2b24;cursor:pointer}
+.top-btn.active{background:#2f7a63;border-color:#2f7a63;color:#fff}
 .top-btn:disabled{opacity:.42;cursor:not-allowed}
-
-.daily-bar{
-  background:rgba(47,122,99,.1);
-  border-left:3px solid var(--t2);
-  padding:6px 10px;
-  font-size:12px;
-  margin-bottom:10px;
-}
-.daily-bar strong{color:var(--t2)}
-
-h2{margin:8px 0 4px;font-size:19px;line-height:1.25}
+.daily-bar{background:rgba(47,122,99,.12);border-left:3px solid #2f7a63;padding:6px 10px;font-size:12px;margin-bottom:10px}
+.daily-bar strong{color:#2f7a63}
+h2{margin:8px 0 4px;font-size:19px}
 .sub{margin:0 0 12px;font-size:13px;opacity:.9}
-
-.row{
-  display:flex;
-  gap:8px;
-  position:relative;
-  z-index:2;
-}
+.row{display:flex;gap:8px}
 #in{
-  -webkit-appearance:none;
-  appearance:none;
   flex:1;
   min-width:0;
-  font:400 16px/1.4 "Space Mono",monospace;
-  padding:9px 8px;
+  font:400 16px/1.4 inherit;
+  padding:9px 10px;
   color:#1d2b24;
   background:#ffffff;
-  border:1.5px solid #1d2b24;
+  border:2px solid #1d2b24;
   border-radius:0;
-  pointer-events:auto;
 }
-#in:focus{
-  outline:2px solid var(--t3);
-  outline-offset:-2px;
-}
-#in::placeholder{color:#6a7871;opacity:1}
-#in:disabled{background:#ecece4;opacity:.6;cursor:not-allowed}
-
-.go{
-  -webkit-appearance:none;
-  appearance:none;
-  font:700 14px "Space Mono",monospace;
-  padding:9px 14px;
-  border:1.5px solid var(--t3);
-  background:var(--t3);
-  color:#fff;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.go:hover:not(:disabled){filter:brightness(1.06)}
+#in:focus{outline:2px solid #c4553a;outline-offset:-2px}
+#in:disabled{background:#ecece4;opacity:.6}
+.go{font:700 14px inherit;padding:9px 14px;border:2px solid #c4553a;background:#c4553a;color:#fff;cursor:pointer;white-space:nowrap}
 .go:disabled{opacity:.45;cursor:default}
-
-#msg{
-  min-height:22px;
-  margin:8px 0 4px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--t3);
-}
-#msg.ok{color:var(--t2)}
+#msg{min-height:22px;margin:8px 0 4px;font-size:13px;font-weight:700;color:#c4553a}
+#msg.ok{color:#2f7a63}
 #msg.hint{color:#9a5b13}
-
 .suggest-wrap{margin:4px 0 8px}
 .suggest-btn{
   display:flex;
   align-items:center;
   gap:6px;
   width:100%;
-  font:700 13px "Space Mono",monospace;
+  font:700 13px inherit;
   padding:8px 10px;
-  border:2px dashed var(--t2);
+  border:2px dashed #2f7a63;
   background:rgba(47,122,99,.12);
-  color:var(--ink);
+  color:#1d2b24;
   cursor:pointer;
   text-align:left;
 }
-.suggest-btn:hover{
-  background:var(--t2);
-  color:#fff;
-  border-style:solid;
-}
-.suggest-btn small{
-  margin-left:auto;
-  font-weight:400;
-  font-size:11px;
-  opacity:.85;
-}
-
-.shake{animation:sh .35s}
-@keyframes sh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-
-.bill{list-style:none;margin:6px 0 0;padding:0}
-.bill li{
-  display:flex;
-  align-items:baseline;
-  gap:8px;
-  padding:7px 0;
-}
+.suggest-btn:hover{background:#2f7a63;color:#fff;border-style:solid}
+.suggest-btn small{margin-left:auto;font-weight:400;font-size:11px}
+.bill{list-style:none;margin:8px 0 0;padding:0}
+.bill li{display:flex;align-items:baseline;gap:8px;padding:7px 0}
 .bill .item-main{max-width:74%}
 .bill .nm{display:block;font-size:15px;font-weight:700}
-.bill small{display:block;font-size:11.5px;opacity:.82;line-height:1.35}
+.bill small{display:block;font-size:11.5px;opacity:.85}
 .bill i{flex:1;border-bottom:2px dotted #8a948e;transform:translateY(-4px);min-width:12px}
 .bill b{white-space:nowrap;font-size:15px}
-.tag{
-  display:inline-block;
-  margin-left:6px;
-  padding:0 5px;
-  border:1.5px solid var(--t2);
-  color:#1f5c4a;
-  font-size:11px;
-  font-weight:700;
-  vertical-align:middle;
-}
-.stamp{
-  display:inline-block;
-  color:var(--t3);
-  border:2px solid var(--t3);
-  padding:0 5px;
-  font-size:10.5px;
-  font-weight:700;
-  margin-left:6px;
-  vertical-align:middle;
-}
-.stamp.krillion{background:var(--t3);color:#fff}
-.bonus-row{color:var(--t2)}
-.bill .tot{
-  border-top:2px dashed var(--ink);
-  margin-top:8px;
-  padding-top:10px;
-  font-size:18px;
-  font-weight:700;
-}
-
-.mapbox{
-  display:none;
-  gap:14px;
-  align-items:center;
-  margin:14px 0 4px;
-  padding-top:12px;
-  border-top:2px dashed var(--ink);
-}
-.mapbox svg{width:46px;flex:none}
-.mapbox p{margin:0;font-size:13px;line-height:1.55}
-.mapbox strong{display:block;font-size:12px;text-transform:uppercase}
-
+.tag{display:inline-block;margin-left:6px;padding:0 5px;border:1.5px solid #2f7a63;color:#1f5c4a;font-size:11px;font-weight:700}
+.stamp{display:inline-block;color:#c4553a;border:2px solid #c4553a;padding:0 5px;font-size:10.5px;font-weight:700;margin-left:6px}
+.stamp.krillion{background:#c4553a;color:#fff}
+.bonus-row{color:#2f7a63}
+.bill .tot{border-top:2px dashed #1d2b24;margin-top:8px;padding-top:10px;font-size:18px;font-weight:700}
+.mapbox{display:none;gap:12px;align-items:center;margin:12px 0 4px;padding-top:10px;border-top:2px dashed #1d2b24;font-size:13px}
 #sum{margin-top:12px;font-weight:700;font-size:14px}
-.paid{
-  display:inline-block;
-  color:var(--t2);
-  border:3px solid var(--t2);
-  padding:1px 10px;
-  margin-bottom:6px;
-  font-size:15px;
-}
-.reveal-box{
-  margin-top:10px;
-  padding:10px;
-  border:1.5px dashed var(--ink);
-  background:rgba(29,43,36,.04);
-  font-weight:400;
-  font-size:12px;
-}
-.reveal-box strong{display:block;margin-bottom:4px}
-.reveal-list{margin:0;padding-left:16px}
-.reveal-list li{margin:3px 0}
+.paid{display:inline-block;color:#2f7a63;border:3px solid #2f7a63;padding:1px 10px;margin-bottom:6px;font-size:15px}
+.reveal-box{margin-top:10px;padding:10px;border:1.5px dashed #1d2b24;background:rgba(29,43,36,.04);font-weight:400;font-size:12px}
+.reveal-list{margin:4px 0 0;padding-left:16px}
+.btns{display:flex;gap:7px;margin-top:12px}
+.btns button{font:700 13px inherit;padding:8px 11px;border:2px solid #1d2b24;background:#fcfcf7;color:#1d2b24;cursor:pointer}
+.btns button.primary{background:#1d2b24;color:#fcfcf7}
+.foot{margin:18px 0 0;text-align:center;font-size:12px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="topbar">
+    <span class="pill-count" id="cnt">Đã ghi 0/7</span>
+    <div class="icon-btns">
+      <button type="button" class="icon-btn" id="thmBtn" title="Đổi nền sáng/tối">🌗</button>
+    </div>
+  </div>
+  <header class="hd">
+    <div class="shop">Ngõ Ngách</div>
+    <p class="tagline">Càng ngách · càng đắt giá</p>
+    <p class="meta">Cuối Ngõ 07 · Quầy Dì Tư<br><span id="dt"></span> · <span id="billNo">Bill Tự Do</span></p>
+  </header>
+  <div class="modes">
+    <button type="button" class="mode-btn active" id="mDaily">📅 Thực đơn hôm nay</button>
+    <button type="button" class="mode-btn" id="mFree">🎲 Gọi tự do</button>
+  </div>
+  <div class="topics">
+    <button type="button" class="top-btn active" data-t="food">🍜 Ẩm Thực</button>
+    <button type="button" class="top-btn" data-t="place">🗺️ Địa Danh</button>
+    <button type="button" class="top-btn" data-t="idiom">📜 Ca Dao</button>
+    <button type="button" class="top-btn" data-t="culture">🎶 Văn Hóa</button>
+  </div>
+  <div class="daily-bar" id="dailyBar"></div>
+  <h2 id="qTitle">Con muốn gọi món gì?</h2>
+  <p class="sub" id="qSub"></p>
+  <div class="row">
+    <input id="in" type="text" placeholder="Gõ câu trả lời..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button type="button" class="go" id="go">Ghi bill</button>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div class="suggest-wrap" id="sugBox"></div>
+  <ul class="bill" id="bill"></ul>
+  <div class="mapbox" id="mp"></div>
+  <div id="sum"></div>
+  <p class="foot" id="footNote">Cảm ơn quý khách · Hẹn gặp lại trong ngõ</p>
+</div>
 
-.btns{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-.btns
+<script>
+(function(){
+  var TIERS=["Đại trà đầu ngõ","Tưởng độc mà đông","Có học có biết","Hàng hiếm có gu","Ngách sâu chính hiệu","Độc nhất vô nhị"];
+  function tierIdx(r){return r<=12?0:r<=26?1:r<=44?2:r<=67?3:r<=89?4:5;}
+  var TOPICS={
+    food:{label:"Ẩm Thực",icon:"🍜",title:"Con muốn gọi món gì?",sub:"Gọi 7 món Việt Nam không trùng. Càng ít người nghĩ tới, Dì Tư tính tiền càng cao.",placeholder:"vd: phở, bánh bèo, cháo ấu tẩu…",mapTitle:"Bản đồ vị giác",buckets:{B:"Bắc",T:"Trung",N:"Nam"},comboName:"COMBO XUYÊN VIỆT",
+      say:["Món này bước ra đầu ngõ là đụng liền!","Tưởng lạ hả con? Ai vào đây cũng gọi món này để tỏ ra sành đó!","Có tìm hiểu ẩm thực vùng miền đó nha, bài bản phết!","Hàng hiếm có gu! Không phải ai cũng nghĩ tới đâu.","Ngách sâu chính hiệu! Con đúng là thổ địa thứ thiệt!","ĐỘC NHẤT VÔ NHỊ! Một trong triệu người mới biết, Dì Tư ngả nón!"],
+      raw:"phở|3|B|Nước dùng xương bò trứ danh|pho bo,pho ga\nbánh mì|4|K|Ổ mì giòn rụm kẹp nhân|banh mi thit\ncơm tấm|5|N|Hạt gạo tấm ăn kèm sườn bì chả|com suon\nchả giò|6|N|Cuốn bánh tráng chiên giòn rụm|nem ran\nbún chả|7|B|Thịt nướng than hoa chấm mắm chua ngọt|bun cha ha noi\ngỏi cuốn|9|N|Bánh tráng cuốn tôm thịt thanh mát|nem cuon\nbún bò huế|10|T|Nước dùng sả ruốc đậm đà xứ Huế|bun bo\nbánh chưng|11|B|Bánh vuông nếp đậu xanh ngày Tết\nbánh xèo|12|N|Bánh bột gạo nghệ tráng chảo giòn rụm\nbò kho|14|N|Thịt bò hầm ngũ vị ăn kèm bánh mì\nhủ tiếu|15|N|Sợi hủ tiếu dai thanh ngọt nước xương\nbún đậu mắm tôm|16|B|Mẹt bún lá đậu mơ rán giòn chả cốm|bun dau\nbánh tráng trộn|16|N|Ăn vặt Sài Gòn khô bò trứng cút\nthịt kho tàu|18|N|Thịt ba rọi kho nước dừa trứng vịt|thit kho trung\nchả cá lã vọng|20|B|Đặc sản cá lăng Hà Nội ăn kèm mắm tôm\nbánh cuốn|20|B|Bánh tráng hơi mỏng cuốn thịt băm\nmì quảng|23|T|Sợi mì vàng nghệ chan xâm xấp nước\nbún riêu|25|B|Bún gạch cua đồng chưng cà chua\ncà phê sữa đá|26|N|Cà phê phin đậm đặc quyện sữa đặc|bac xiu\nbánh mì que|28|B|Bánh mì nhỏ giòn rụm Hải Phòng|banh mi cay\nlẩu mắm|32|N|Tinh hoa sông nước miền Tây\ncơm gà hội an|32|T|Cơm vàng nghệ ăn kèm gà xé rau răm\ncà phê trứng|32|B|Cà phê phin đánh cùng lòng đỏ trứng gà\ncà phê muối|34|T|Cà phê pha kem muối mặn ngọt xứ Huế\nbánh tráng nướng|36|T|Pizza Đà Lạt nướng bếp than hồng\nbánh khọt|40|N|Bánh bột gạo chiên khuôn nhỏ Vũng Tàu\nbánh bèo|41|T|Chén bánh bột gạo hấp rắc tôm cháy\nbún thang|42|B|Bát bún cầu kỳ Hà Nội trứng thái chỉ\ncơm hến|44|T|Cơm nguội trộn hến xào mắm ruốc Huế\nbánh căn|44|T|Bánh bột gạo nướng khuôn đất nung\nbánh bột lọc|47|T|Bánh năng trong veo bọc nhân tôm thịt\ncao lầu|51|T|Sợi mì tro Hội An ăn với thịt xá xíu\nnem lụi|52|T|Thịt băm bọc sả nướng than chấm nước lèo\nchả mực|58|B|Chả mực giã tay giòn sần sật Hạ Long\nmiến lươn|60|B|Lươn đồng chiên giòn ăn kèm miến Nghệ An\nbánh đa cua|66|B|Bánh đa đỏ Hải Phòng nấu gạch cua bể\nbánh pía|67|N|Bánh ngàn lớp nhân sầu riêng Sóc Trăng\ncơm lam|68|B|Gạo nếp nướng trong ống tre nứa\nbánh ram ít|70|T|Đế ram chiên giòn nâng đỡ viên bánh ít dẻo\ncá nướng trui|71|N|Cá lóc xiên que cắm đất phủ rơm đốt chín\nbánh đúc nóng|74|B|Bánh bột gạo dẻo quánh chan nước mắm thịt băm\nbún nước lèo|77|N|Đặc sản Khmer Sóc Trăng nấu mắm bò hóc\nkẹo cu đơ|79|T|Kẹo lạc mật mía kẹp bánh đa Hà Tĩnh\nthịt trâu gác bếp|80|B|Thịt trâu hun khói mắc khén Tây Bắc\ncá kho làng vũ đại|84|B|Cá trắm đen kho niêu đất 12 tiếng Hà Nam\nthắng cố|86|B|Món hầm truyền thống vùng cao Hà Giang\nchả rươi|89|B|Đặc sản rươi đánh trứng vỏ quýt cuối thu\nbún quậy|91|T|Món bún tươi tự quậy nước chấm Phú Quốc\nbánh cống|93|N|Bánh đậu xanh tôm thịt chiên khuôn ống Sóc Trăng\npa pỉnh tộp|96|B|Cá suối gập đôi nhồi mắc khén nướng than\nnhút thanh chương|98|T|Xơ mít muối chua đặc sản xứ Nghệ\ncháo ấu tẩu|99|B|Cháo củ ấu tẩu hầm chân giò Hà Giang"},
+    place:{label:"Địa Danh",icon:"🗺️",title:"Con muốn ghé đâu?",sub:"Kể tên 7 tỉnh thành, vùng đất, hòn đảo hoặc thắng cảnh Việt Nam.",placeholder:"vd: Hội An, Y Tý, A Pa Chải…",mapTitle:"Bản đồ hành trình",buckets:{B:"Bắc",T:"Trung",N:"Nam"},comboName:"HÀNH TRÌNH XUYÊN VIỆT",
+      say:["Chỗ này cuối tuần người ta kéo tới nườm nượp!","Tưởng chọn chỗ ít người biết hả? Dân du lịch check-in mòn gót rồi!","Cung đường này đẹp và giàu bản sắc lắm nè.","Hàng hiếm có gu! Không phải ai cũng từng đặt chân tới.","Ngách sâu chính hiệu! Con đúng là dân xê dịch thứ thiệt!","ĐỘC NHẤT VÔ NHỊ! Tọa độ bí ẩn đến Dì Tư cũng nể phục!"],
+      raw:"hà nội|3|B|Thủ đô ngàn năm văn hiến\nsài gòn|3|N|Đô thị sôi động bậc nhất phương Nam|tp hcm,ho chi minh\nđà nẵng|4|T|Thành phố của những cây cầu bên sông Hàn\nđà lạt|5|T|Thành phố sương mù trên cao nguyên Lâm Viên\nphú quốc|6|N|Đảo ngọc lớn nhất Việt Nam\nnha trang|7|T|Vịnh biển nắng ấm xứ Trầm Hương\nhội an|8|T|Phố cổ đèn lồng bên dòng sông Hoài\nvịnh hạ long|9|B|Kỳ quan thiên nhiên hàng ngàn đảo đá vôi|ha long\nhuế|10|T|Cố đô trầm mặc bên dòng sông Hương\nvũng tàu|11|N|Thành phố biển quen thuộc cuối tuần\nsa pa|12|B|Thị trấn trong mây dưới chân Fansipan|sapa\nninh bình|14|B|Vùng đất cố đô Hoa Lư non nước hữu tình\ncần thơ|16|N|Thủ phủ miền Tây nổi tiếng chợ nổi Cái Răng\nhà giang|17|B|Cao nguyên đá địa đầu Tổ quốc\nquy nhơn|18|T|Thành phố biển bình yên xứ Nẫu\nmộc châu|21|B|Cao nguyên xanh mướt đồi chè hoa mận\ncôn đảo|23|N|Quần đảo thiêng liêng hoang sơ giữa biển khơi\ncát bà|24|B|Đảo ngọc xanh biếc vịnh Lan Hạ\nphú yên|26|T|Xứ hoa vàng trên cỏ xanh bình dị\nlý sơn|30|T|Đảo tỏi núi lửa giữa biển Quảng Ngãi\ntràng an|32|B|Quần thể hang động xuyên thủy Ninh Bình\ncà mau|36|N|Mảnh đất tận cùng cực Nam Tổ quốc\nphong nha|38|T|Vương quốc hang động giữa dãy Trường Sơn\nđiện biên phủ|39|B|Lòng chảo Mường Thanh lịch sử\nmù cang chải|43|B|Kỳ quan ruộng bậc thang Yên Bái\nfansipan|49|B|Nóc nhà Đông Dương cao 3.143m\nmăng đen|51|T|Đà Lạt thứ hai giữa rừng thông Kon Tum\nthác bản giốc|66|B|Thác nước hùng vĩ bậc nhất Đông Nam Á\ngành đá đĩa|67|T|Kỳ quan cột đá bazan xếp chồng Phú Yên\nđảo nam du|72|N|Quần đảo hoang sơ biển Kiên Giang\nđảo phú quý|73|T|Hòn đảo nắng gió cách Phan Thiết 56 hải lý\ntà xùa|75|B|Thiên đường săn mây sống lưng khủng long\npù luông|76|B|Khu bảo tồn thiên nhiên guồng nước Thanh Hóa\nyên tử|78|B|Non thiêng đất Phật Thiền phái Trúc Lâm\ntà đùng|81|T|Vịnh Hạ Long trên cao nguyên Đắk Nông\nrừng tràm trà sư|82|N|Khu rừng ngập nước bèo tấm An Giang\ny tý|84|B|Xã vùng cao mây phủ nhà trình tường đất\nbình liêu|85|B|Sống lưng khủng long cỏ lau biên giới\nmũi điện|86|T|Điểm đón ánh bình minh đầu tiên trên đất liền\nhang sơn đoòng|88|T|Hang động tự nhiên lớn nhất thế giới\nhoàng su phì|90|B|Ruộng bậc thang di sản phía tây Hà Giang\nlũng cú|92|B|Cột cờ thiêng liêng điểm cực Bắc Việt Nam\na pa chải|94|B|Ngã ba biên giới một con gà gáy ba nước nghe\nđảo thổ chu|96|N|Quần đảo tiền tiêu xa xôi nhất Tây Nam\ntà năng phan dũng|97|T|Cung đường trekking băng rừng vượt đồi\nhòn bà|99|T|Đỉnh núi sương mù bác sĩ Yersin nghiên cứu"},
+    idiom:{label:"Ca Dao",icon:"📜",title:"Con nhớ câu nào?",sub:"Gõ 7 câu tục ngữ, thành ngữ hoặc ca dao Việt Nam. Càng ít gặp, càng được giá.",placeholder:"vd: ăn quả nhớ kẻ trồng cây, dã tràng xe cát…",mapTitle:"Phổ lời xưa",buckets:{D:"Đời sống",C:"Đạo lý",M:"Hình tượng"},comboName:"TRỌN VẸN LỜI XƯA",
+      say:["Câu này ai học tiểu học cũng thuộc làu!","Tưởng độc lạ hả? Câu này ai chơi đố chữ cũng lôi ra đầu tiên!","Vẫn nhớ lời ông bà truyền lại, bài bản đó nha!","Hàng hiếm có gu! Dùng đúng lúc là đắt giá vô cùng.","Ngách sâu chính hiệu! Vốn tiếng Việt của con dày dặn dữ!","ĐỘC NHẤT VÔ NHỊ! Hiếm ai còn nhớ trọn vẹn câu cổ này!"],
+      raw:"ăn quả nhớ kẻ trồng cây|4|C|Lòng biết ơn những người đi trước\ncó công mài sắt có ngày nên kim|5|C|Kiên trì bền bỉ ắt sẽ thành công\nbầu ơi thương lấy bí cùng|6|C|Tinh thần đoàn kết đùm bọc lẫn nhau\nuống nước nhớ nguồn|7|C|Đạo lý nhớ về cội nguồn tổ tiên\ngần mực thì đen gần đèn thì sáng|8|C|Môi trường sống ảnh hưởng nhân cách\nđi một ngày đàng học một sàng khôn|9|D|Đi nhiều trải nghiệm mở mang tri thức\ntốt gỗ hơn tốt nước sơn|10|C|Phẩm chất bên trong quý hơn vẻ ngoài\nmột cây làm chẳng nên non|11|C|Sức mạnh của tinh thần tập thể\nlá lành đùm lá rách|12|C|Sự sẻ chia giúp đỡ lúc hoạn nạn\nđói cho sạch rách cho thơm|15|C|Giữ gìn phẩm giá dù nghèo khó\ngiấy rách phải giữ lấy lề|16|C|Giữ nề nếp đạo đức dù gặp khó khăn\nếch ngồi đáy giếng|17|M|Tầm nhìn hạn hẹp nhưng tự cao tự đại\nthầy bói xem voi|18|M|Nhìn nhận phiến diện một chiều\nđẽo cày giữa đường|19|M|Thiếu chính kiến ai nói gì cũng nghe\nnhập gia tùy tục|20|D|Đến nơi nào tôn trọng phong tục nơi đó\nkiến tha lâu cũng đầy tổ|28|M|Tích tiểu thành đại kiên nhẫn thành công\nnước đến chân mới nhảy|29|M|Trì hoãn đợi sát hạn mới lo làm\nđứng núi này trông núi nọ|30|M|Không bằng lòng với hiện tại\nqua cầu rút ván|34|M|Thái độ bạc bẽo sau khi đạt mục đích\nnuôi ong tay áo|35|M|Che chở kẻ xấu để rồi bị hại ngược\nliệu cơm gắp mắm|37|D|Cân đối chi tiêu tùy theo hoàn cảnh\ntrăm hay không bằng tay quen|38|D|Kinh nghiệm thực hành hơn lý thuyết\nlửa thử vàng gian nan thử sức|40|C|Khó khăn là thước đo bản lĩnh\ntre già măng mọc|41|M|Thế hệ sau tiếp nối thế hệ đi trước\ndậu đổ bìm leo|44|M|Thừa cơ người khác sa cơ để lấn lướt\nmật ngọt chết ruồi|48|M|Cảnh giác trước lời đường mật nịnh hót\nhữu xạ tự nhiên hương|53|C|Người có thực tài tự khắc được biết đến\ndã tràng xe cát|55|M|Công sức bỏ ra uổng phí không kết quả|da trang xe cat bien dong\ncon sâu làm rầu nồi canh|59|M|Một cá nhân làm xấu ảnh hưởng tập thể\ncưỡi ngựa xem hoa|61|M|Làm việc qua loa đại khái thiếu sâu sát\nđược voi đòi tiên|63|M|Được cái này lại đòi hỏi cái cao hơn\nki cóp cho cọp nó xơi|67|M|Tích góp vất vả để kẻ khác hưởng mất\ncháy nhà ra mặt chuột|71|M|Biến cố mới lộ rõ bản chất thật\nthả con săn sắt bắt con cá rô|75|M|Bỏ lợi nhỏ thu về lợi lớn hơn\nngậm bồ hòn làm ngọt|79|M|Chịu đựng nỗi ấm ức không thể nói ra\nvắt chanh bỏ vỏ|83|M|Lợi dụng xong giá trị rồi ruồng bỏ\ncõng rắn cắn gà nhà|85|M|Rước kẻ thù ngoài về hại người thân\nchưa đỗ ông nghè đã đe hàng tổng|88|D|Chưa thành đạt đã vội hách dịch\nnuôi lợn ăn cơm nằm nuôi tằm ăn cơm đứng|91|D|Nghề trồng dâu nuôi tằm vất vả từng giờ\nđược mùa chớ phụ ngô khoai|94|D|Lúc sung túc không quên thứ từng cứu đói\ntrống đánh xuôi kèn thổi ngược|96|M|Nội bộ bất đồng mỗi người một phách\nmột con ngựa đau cả tàu bỏ cỏ|98|M|Sự đồng cảm sẻ chia trong cộng đồng"},
+    culture:{label:"Văn Hóa",icon:"🎶",title:"Con nhắc tới gì?",sub:"Kể tên 7 nghệ sĩ, tác phẩm, trò chơi tuổi thơ hoặc biểu tượng văn hóa Việt.",placeholder:"vd: Trịnh Công Sơn, Ô ăn quan, Hát then…",mapTitle:"Phổ văn hóa",buckets:{D:"Tuổi thơ",C:"Di sản",M:"Đương đại"},comboName:"GIAO THOA VĂN HÓA",
+      say:["Cái này phủ sóng toàn quốc luôn!","Tưởng gu lạ hả? Ai chơi trò này cũng nhắc tới đầu tiên!","Một mảnh ký ức và di sản bài bản của người Việt.","Hàng hiếm có gu! Thưởng thức sâu sắc đó nha.","Ngách sâu chính hiệu! Con rành văn hóa Việt quá!","ĐỘC NHẤT VÔ NHỊ! Dì Tư ghi nhận con là kho lưu trữ sống!"],
+      raw:"sơn tùng m-tp|4|M|Ngôi sao nhạc pop nhiều kỷ lục V-pop|son tung,son tung mtp\ntrịnh công sơn|5|C|Nhạc sĩ tài hoa với gia tài tình ca|trinh cong son\nđen vâu|6|M|Rapper mộc mạc với những câu rap đời thường\nmắt biếc|7|M|Tác phẩm của Nguyễn Nhật Ánh\nmỹ tâm|8|M|Họa mi tóc nâu bền bỉ V-pop\ntruyện kiều|9|C|Kiệt tác thơ Nôm lục bát của Nguyễn Du\ndế mèn phiêu lưu ký|10|D|Văn học thiếu nhi kinh điển của Tô Hoài\ntáo quân|11|M|Chương trình hài kịch đêm Giao thừa\nô ăn quan|12|D|Trò chơi dân gian bày sỏi trên hai hàng ô\nđèn ông sao|14|D|Biểu tượng rước đèn đêm rằm tháng Tám\nmúa rối nước|16|C|Nghệ thuật sân khấu dân gian trên mặt nước\ncải lương|17|C|Loại hình kịch hát đặc trưng Nam Bộ\nhoàng thùy linh|18|M|Ca sĩ đưa văn học dân gian vào nhạc pop\nhà anh tuấn|19|M|Giọng ca tự sự những đêm nhạc giữa thiên nhiên\nkính vạn hoa|20|D|Bộ truyện dài tập gắn với tuổi học trò\nngọt|21|M|Ban nhạc indie rock tạo dấu ấn Hà Nội|ngot band\nvũ.|22|M|Hoàng tử indie Việt với những bản ballad trầm|vu\nquan họ|25|C|Làn điệu dân ca giao duyên vùng Kinh Bắc\nvăn cao|26|C|Tác giả Tiến quân ca bất hủ\ntò he|31|D|Đồ chơi nặn bằng bột gạo làng Xuân La\nđờn ca tài tử|35|C|Nghệ thuật đờn và ca miệt vườn Nam Bộ\nchèo|36|C|Sân khấu kịch hát dân gian Bắc Bộ\nca trù|38|C|Nghệ thuật thính phòng bác học cổ truyền\nnhã nhạc cung đình|39|C|Âm nhạc bác học triều Nguyễn ở Huế\nmck|46|M|Rapper nổi bật với album 99%|rpt mck\ntlinh|47|M|Nghệ sĩ Gen Z đa năng của làng rap Việt\nwren evans|48|M|Nghệ sĩ trẻ tư duy sản xuất pop R&B cá tính\ncá hồi hoang|50|M|Ban nhạc alternative rock từ Đà Lạt\nchillies|51|M|Ban nhạc pop rock với nhiều bản hit chữa lành\nlê cát trọng lý|53|M|Nghệ sĩ du ca mộc mạc với cây đàn guitar\nmùa len trâu|56|C|Bộ phim điện ảnh mùa nước nổi miền Tây\ntro tàn rực rỡ|61|M|Phim chuyển thể từ truyện Nguyễn Ngọc Tư\nbên trong vỏ kén vàng|63|M|Tác phẩm điện ảnh đoạt giải Camera d'Or Cannes\nchăn con công|65|D|Chiếc chăn vải hoa văn chim công thời bao cấp\nhát xẩm|75|C|Lối hát dân gian của nghệ nhân khiếm thị\nbài chòi|79|C|Trò chơi dân gian kết hợp hô thai miền Trung\ndạ cổ hoài lang|81|C|Bản nhạc bất hủ của Cao Văn Lầu\nsố đỏ|85|C|Tiểu thuyết trào phúng của Vũ Trọng Phụng\nvang bóng một thời|87|C|Tập truyện ngắn thanh tao của Nguyễn Tuân\nbức tranh đông hồ|91|C|Dòng tranh khắc gỗ dân gian Bắc Ninh|tranh dong ho\ntranh hàng trống|94|C|Dòng tranh dân gian tinh xảo Thăng Long xưa\nhát then|97|C|Di sản diễn xướng dân gian cùng đàn tính"}
+  };
+
+  function nz(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+  function iyFold(s){return s.replace(/y/g,"i");}
+  function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}return p[b.length];}
+
+  var TOTAL=0;
+  Object.keys(TOPICS).forEach(function(tk){
+    var T=TOPICS[tk];T.db=Object.create(null);T.list=[];var seen=Object.create(null);
+    T.raw.trim().split("\n").forEach(function(line){
+      var x=line.split("|");if(x.length<3)return;
+      var name=x[0].trim(),k0=nz(name);if(!k0||seen[k0])return;seen[k0]=true;
+      var o={n:name,r:+x[1],g:x[2].trim(),d:(x[3]||"").trim()};
+      T.list.push(o);T.db[k0]=o;T.db[iyFold(k0)]=o;
+      (x[4]||"").split(",").forEach(function(al){if(al.trim()){var ka=nz(al);if(ka&&!T.db[ka])T.db[ka]=o;if(ka&&!T.db[iyFold(ka)])T.db[iyFold(ka)]=o;}});
+    });
+    TOTAL+=T.list.length;
+  });
+
+  function lookupItem(tk,text){
+    var T=TOPICS[tk],k=nz(text);if(!k)return{status:"miss"};
+    if(T.db[k])return{status:"exact",item:T.db[k]};
+    var kf=iyFold(k);if(T.db[kf])return{status:"exact",item:T.db[kf]};
+    if(kf.length<3)return{status:"miss"};
+    var maxDist=kf.length>=10?2:1,best=null,bestD=maxDist+1;
+    for(var a in T.db){
+      if(Math.abs(a.length-kf.length)>maxDist)continue;
+      var d=lev(kf,a);
+      if(d<bestD){bestD=d;best=T.db[a];}
+      else if(d===bestD&&best&&T.db[a].r<best.r){best=T.db[a];}
+    }
+    if(!best)return{status:"miss"};
+    if(best.r>=68)return(bestD===1&&kf.length>=5)?{status:"spelling_hint"}:{status:"miss"};
+    return{status:"suggest",item:best};
+  }
+
+  var MAX=7,$=function(id){return document.getElementById(id);};
+  var state={mode:"daily",topic:"food",picks:[],pending:null};
+  var now=new Date(),epochDays=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+  var launchEpoch=Math.floor(Date.UTC(2026,10,1)/86400000),keys=Object.keys(TOPICS);
+  var DAILY={billNum:String(Math.max(1,epochDays-launchEpoch+1)).padStart(3,"0"),topic:keys[Math.abs(epochDays)%keys.length]};
+
+  $("dt").textContent=now.toLocaleDateString("vi-VN");
+  $("footNote").innerHTML="Kho lưu trữ Dì Tư: <strong>"+TOTAL+" mục</strong><br>Cảm ơn quý khách · Hẹn gặp lại trong ngõ";
+  function vnd(r){return(r*1000).toLocaleString("vi-VN")+"đ";}
+  function say(txt,tone){var m=$("msg");m.textContent=txt;m.className=tone||"";}
+  function clearSug(){state.pending=null;$("sugBox").innerHTML="";}
+
+  function acceptItem(found){
+    clearSug();
+    if(state.picks.some(function(p){return p.n===found.n;})){say("Con ghi mục này vào bill rồi nè!","err");return;}
+    state.picks.push(found);$("in").value="";
+    var T=TOPICS[state.topic];
+    say(state.picks.length>=MAX?"Đủ 7 mục rồi! Dì Tư chốt sổ xuất hóa đơn cho con đây.":T.say[tierIdx(found.r)],"ok");
+    render();
+    if(state.picks.length<MAX)$("in").focus();
+  }
+
+  function render(){
+    var T=TOPICS[state.topic],bKeys=Object.keys(T.buckets),counts={};bKeys.forEach(function(k){counts[k]=0;});
+    var sum=0,top=0;
+    state.picks.forEach(function(it){sum+=it.r;if(it.r>top)top=it.r;if(it.g==="K")bKeys.forEach(function(k){counts[k]++;});else if(counts[it.g]!==undefined)counts[it.g]++;});
+    var hasCombo=state.picks.length>0&&bKeys.every(function(k){return counts[k]>0;}),bonus=hasCombo?30:0,done=state.picks.length>=MAX;
+
+    $("cnt").textContent="Đã ghi "+state.picks.length+"/"+MAX;
+    $("mDaily").classList.toggle("active",state.mode==="daily");
+    $("mFree").classList.toggle("active",state.mode==="free");
+    document.querySelectorAll(".top-btn").forEach(function(btn){
+      var tk=btn.getAttribute("data-t");
+      btn.classList.toggle("active",tk===state.topic);
+      btn.disabled=(state.mode==="daily"&&tk!==DAILY.topic);
+    });
+    if(state.mode==="daily"){
+      $("billNo").textContent="Bill #"+DAILY.billNum;
+      $("dailyBar").style.display="block";
+      $("dailyBar").innerHTML="Chủ đề hôm nay: <strong>"+T.icon+" "+T.label+"</strong> · ("+T.list.length+" mục trong sổ)";
+    }else{$("billNo").textContent="Bill Tự Do";$("dailyBar").style.display="none";}
+
+    $("qTitle").textContent=T.title;$("qSub").textContent=T.sub;$("in").placeholder=T.placeholder;$("in").disabled=done;$("go").disabled=done;
+
+    var rows=state.picks.map(function(g){
+      var ti=tierIdx(g.r),badge=ti===5?'<span class="stamp krillion">ĐỘC BẢN</span>':(ti===4&&g.r===top?'<span class="stamp">NGÁCH SÂU</span>':"");
+      return '<li><span class="item-main"><span class="nm">'+g.n+'<span class="tag">'+(g.g==="K"?"Khắp":T.buckets[g.g])+'</span>'+badge+'</span><small>'+TIERS[ti]+(g.d?" · "+g.d:"")+'</small></span><i></i><b>'+vnd(g.r)+'</b></li>';
+    });
+    if(hasCombo)rows.push('<li class="bonus-row"><span class="item-main"><span class="nm">★ '+T.comboName+'</span><small>Đủ cả 3 nhánh trong một bill</small></span><i></i><b>+'+vnd(bonus)+'</b></li>');
+    if(state.picks.length)rows.push('<li class="tot"><span>TỔNG CỘNG</span><i></i><b>'+vnd(sum+bonus)+'</b></li>');
+    $("bill").innerHTML=rows.join("");
+
+    if(state.picks.length){
+      $("mp").style.display="flex";
+      $("mp").innerHTML="<strong>"+T.mapTitle+":</strong> "+bKeys.map(function(k){return T.buckets[k]+" ×"+counts[k];}).join(" · ");
+    }else{$("mp").style.display="none";}
+
+    if(done){
+      var picked={};state.picks.forEach(function(p){picked[p.n]=true;});
+      var gems=T.list.filter(function(x){return x.r>=85&&!picked[x.n];}).slice(0,3);
+      var gemsHtml=gems.length?'<div class="reveal-box"><strong>💡 Gợi ý ngách từ Dì Tư (bạn chưa gọi):</strong><ul class="reveal-list">'+gems.map(function(gm){return'<li><b>'+gm.n+'</b> ('+vnd(gm.r)+') — '+gm.d+'</li>';}).join("")+'</ul></div>':"";
+      $("sum").innerHTML='<span class="paid">ĐÃ THANH TOÁN</span><br>Dì Tư chốt sổ: “'+TIERS[tierIdx(top)]+'”.'+gemsHtml+'<div class="btns"><button type="button" class="primary" id="cpBtn">Chép bill</button><button type="button" id="rsBtn">Gọi lại</button></div>';
+      $("cpBtn").onclick=function(){
+        var txt="Ngõ Ngách ("+T.label+") · "+$("billNo").textContent+"\n"+state.picks.map(function(g,i){return(i+1)+". "+g.n+" … "+vnd(g.r);}).join("\n")+"\nTỔNG: "+vnd(sum+bonus);
+        if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){say("Đã chép bill vào bộ nhớ tạm!","ok");});
+      };
+      $("rsBtn").onclick=resetRound;
+    }else{$("sum").innerHTML="";}
+  }
+
+  function submit(){
+    if(state.picks.length>=MAX)return;
+    var trimmed=$("in").value.trim();if(!trimmed)return;
+    if(state.pending&&state.pending.rawInput===trimmed){acceptItem(state.pending.item);return;}
+    clearSug();
+    var res=lookupItem(state.topic,trimmed);
+    if(res.status==="exact"){acceptItem(res.item);return;}
+    if(res.status==="suggest"){
+      if(state.picks.some(function(p){return p.n===res.item.n;})){say("Con ghi mục này vào bill rồi nè!","err");return;}
+      say("Dì Tư nghi con gõ nhầm chính tả:","hint");
+      state.pending={item:res.item,rawInput:trimmed};
+      $("sugBox").innerHTML='<button type="button" class="suggest-btn" id="confirmSug"><span>👉 Ý con là: <u>'+res.item.n+'</u>?</span><small>Chạm hoặc nhấn Enter</small></button>';
+      $("confirmSug").onclick=function(){acceptItem(res.item);};
+      return;
+    }
+    if(res.status==="spelling_hint"){say("🔍 Suýt trúng hàng ngách sâu! Dì Tư thấy sai chính tả — con kiểm tra lại chữ nhé.","hint");return;}
+    say("Dì Tư chưa ghi nhận mục này trong sổ. Con thử gọi tên khác đi!","err");
+  }
+
+  function resetRound(){state.picks=[];clearSug();$("msg").textContent="";$("in").value="";render();$("in").focus();}
+
+  $("thmBtn").onclick=function(){document.body.classList.toggle("dark");};
+  $("go").onclick=submit;
+  $("in").addEventListener("keydown",function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==="Enter"){e.preventDefault();submit();}});
+  $("in").addEventListener("input",function(){if(state.pending&&$("in").value.trim()!==state.pending.rawInput){clearSug();$("msg").textContent="";}});
+  $("mDaily").onclick=function(){state.mode="daily";state.topic=DAILY.topic;resetRound();};
+  $("mFree").onclick=function(){state.mode="free";resetRound();};
+  document.querySelectorAll(".top-btn").forEach(function(btn){btn.onclick=function(){if(!btn.disabled){state.topic=btn.getAttribute("data-t");resetRound();}};});
+
+  state.topic=DAILY.topic;render();$("in").focus();
+})();
+</script>
+</body>
+</html>
