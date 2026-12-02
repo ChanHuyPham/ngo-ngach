@@ -1,746 +1,1704 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ngõ Ngách · càng ngách càng đắt giá</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --t1:#efe6cf;
-  --t2:#2f7a63;
-  --t3:#c4553a;
-  --ink:#1d2b24;
-  --paper:#fcfcf7;
-  --bg-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Crect width='76' height='76' fill='%23efe6cf'/%3E%3Cpolygon points='0,0 38,38 0,76' fill='%232f7a63'/%3E%3Cpolygon points='76,0 38,38 76,76' fill='%232f7a63'/%3E%3Ccircle cx='38' cy='38' r='8.5' fill='%23c4553a'/%3E%3C/svg%3E");
-}
-:root[data-theme="dark"]{
-  --t1:#17241f;
-  --t2:#1f4a3c;
-  --t3:#7a3524;
-  --bg-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Crect width='76' height='76' fill='%2317241f'/%3E%3Cpolygon points='0,0 38,38 0,76' fill='%231f4a3c'/%3E%3Cpolygon points='76,0 38,38 76,76' fill='%231f4a3c'/%3E%3Ccircle cx='38' cy='38' r='8.5' fill='%237a3524'/%3E%3C/svg%3E");
-}
-*,*::before,*::after{box-sizing:border-box}
-html,body{
-  margin:0;
-  padding:0;
-  min-height:100%;
-}
-body{
-  font:15px/1.5 "Space Mono",ui-monospace,Menlo,Consolas,monospace;
-  color:var(--ink);
-  background-color:var(--t1);
-  background-image:var(--bg-tile);
-  background-size:76px 76px;
-  padding:20px 12px 42px;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngõ Ngách — Hóa Đơn Khám Phá Việt Nam</title>
+  <style>
+    :root {
+      --bg: #f3ede0;
+      --paper: #fffdf8;
+      --paper-edge: #e5dcc8;
+      --ink: #1f1b16;
+      --muted: #6b6154;
+      --accent: #b8332a;
+      --accent-dark: #8e231c;
+      --gold: #c4871d;
+      --teal: #1d6f72;
+      --indigo: #394989;
+      --purple: #6b3fa0;
+      --crimson: #a81c45;
+      --mono: "Courier New", Courier, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-/* Pixelated Vietnamese symbols layer in background */
-.bg-pixels{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  overflow:hidden;
-}
-.px-sym{
-  position:absolute;
-  width:84px;
-  height:auto;
-  image-rendering:pixelated;
-  shape-rendering:crispEdges;
-  filter:drop-shadow(3px 4px 0 rgba(29,43,36,.28));
-  opacity:.92;
-  animation:pxFloat 6s ease-in-out infinite;
-}
-.px-sym.w-wide{width:98px}
-.px-1{top:6%;left:4%;--rot:-6deg;animation-delay:0s}
-.px-2{top:10%;right:4%;--rot:5deg;animation-delay:1.1s}
-.px-3{top:42%;left:3%;--rot:4deg;animation-delay:2.2s}
-.px-4{top:46%;right:3%;--rot:-5deg;animation-delay:.7s}
-.px-5{bottom:7%;left:5%;--rot:-4deg;animation-delay:1.8s}
-.px-6{bottom:6%;right:5%;--rot:6deg;animation-delay:2.9s}
+    * { box-sizing: border-box; }
 
-@keyframes pxFloat{
-  0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}
-  50%{transform:translateY(-6px) rotate(var(--rot,0deg))}
-}
-@media (max-width:660px){
-  .px-sym{width:54px;opacity:.85}
-  .px-sym.w-wide{width:64px}
-  .px-1{top:2%;left:1%}
-  .px-2{top:2%;right:1%}
-  .px-3{top:45%;left:-6px}
-  .px-4{top:48%;right:-6px}
-  .px-5{bottom:2%;left:1%}
-  .px-6{bottom:2%;right:1%}
-}
-@media (prefers-reduced-motion:reduce){
-  .px-sym{animation:none;transform:rotate(var(--rot,0deg))}
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #faf5eb 0%, var(--bg) 70%);
+      color: var(--ink);
+      font-family: var(--sans);
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+    }
 
-.paper{
-  display:block;
-  position:relative;
-  z-index:2;
-  max-width:450px;
-  margin:0 auto;
-  padding:20px 20px 34px;
-  background:var(--paper);
-  color:var(--ink);
-  box-shadow:0 14px 36px rgba(0,0,0,.22);
-}
-.paper::after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:-10px;
-  height:10px;
-  pointer-events:none;
-  background:
-    linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/16px 10px repeat-x,
-    linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/16px 10px repeat-x;
-}
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:6px;
-  font-size:12px;
-}
-.pill-count{
-  font-weight:700;
-  padding:2px 8px;
-  border:1.5px solid var(--ink);
-}
-.icon-btns{display:flex;gap:6px}
-.icon-btn{
-  font:700 12px "Space Mono",monospace;
-  padding:3px 8px;
-  border:1.5px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-}
-.icon-btn:hover{background:rgba(29,43,36,.08)}
-.hd{
-  text-align:center;
-  border-bottom:2px dashed var(--ink);
-  padding-bottom:14px;
-}
-#drum{
-  width:56px;
-  height:56px;
-  color:var(--t3);
-  display:block;
-  margin:0 auto 2px;
-}
-.shop{
-  font:400 35px/1.45 "Pacifico",cursive;
-  color:var(--t3);
-  margin:0 0 4px;
-}
-.tagline{
-  font-size:11px;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  opacity:.8;
-  margin:0 0 4px;
-}
-.meta{margin:0;font-size:12px}
+    .app {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
 
-.modes{
-  display:flex;
-  gap:6px;
-  margin:12px 0 8px;
-}
-.mode-btn{
-  flex:1;
-  font:700 12px "Space Mono",monospace;
-  padding:7px 8px;
-  border:1.5px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-}
-.mode-btn.active{
-  background:var(--ink);
-  color:var(--paper);
-}
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 1fr; }
+    }
 
-.topics{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:6px;
-  margin-bottom:10px;
-}
-@media (min-width:400px){
-  .topics{grid-template-columns:repeat(4,1fr)}
-}
-.top-btn{
-  font:700 11px "Space Mono",monospace;
-  padding:6px 4px;
-  border:1.5px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-  text-align:center;
-}
-.top-btn.active{
-  background:var(--t2);
-  border-color:var(--t2);
-  color:#fff;
-}
-.top-btn:disabled{opacity:.42;cursor:not-allowed}
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--paper-edge);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(31, 27, 22, 0.08);
+      padding: 20px;
+    }
 
-.daily-bar{
-  background:rgba(47,122,99,.12);
-  border-left:3px solid var(--t2);
-  padding:6px 10px;
-  font-size:12px;
-  margin-bottom:10px;
-}
-.daily-bar strong{color:var(--t2)}
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1.5px dashed var(--paper-edge);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
 
-h2{margin:8px 0 4px;font-size:19px;line-height:1.25}
-.sub{margin:0 0 12px;font-size:13px;opacity:.9}
+    .brand h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-.row{display:flex;gap:8px}
-#in{
-  -webkit-appearance:none;
-  appearance:none;
-  flex:1;
-  min-width:0;
-  font:400 16px/1.4 "Space Mono",monospace;
-  padding:9px 10px;
-  color:#1d2b24;
-  background:#ffffff;
-  border:2px solid #1d2b24;
-  border-radius:0;
-}
-#in:focus{outline:2px solid var(--t3);outline-offset:-2px}
-#in::placeholder{color:#6a7871;opacity:1}
-#in:disabled{background:#ecece4;opacity:.6;cursor:not-allowed}
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
 
-.go{
-  -webkit-appearance:none;
-  appearance:none;
-  font:700 14px "Space Mono",monospace;
-  padding:9px 14px;
-  border:2px solid var(--t3);
-  background:var(--t3);
-  color:#fff;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.go:hover:not(:disabled){filter:brightness(1.06)}
-.go:disabled{opacity:.45;cursor:default}
+    .controls-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-#msg{
-  min-height:22px;
-  margin:8px 0 4px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--t3);
-}
-#msg.ok{color:var(--t2)}
-#msg.hint{color:#9a5b13}
+    button.icon-btn {
+      background: #f5efe2;
+      border: 1px solid var(--paper-edge);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
 
-.suggest-wrap{margin:4px 0 8px}
-.suggest-btn{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  width:100%;
-  font:700 13px "Space Mono",monospace;
-  padding:8px 10px;
-  border:2px dashed var(--t2);
-  background:rgba(47,122,99,.12);
-  color:var(--ink);
-  cursor:pointer;
-  text-align:left;
-}
-.suggest-btn:hover{
-  background:var(--t2);
-  color:#fff;
-  border-style:solid;
-}
-.suggest-btn small{
-  margin-left:auto;
-  font-weight:400;
-  font-size:11px;
-  opacity:.85;
-}
+    button.icon-btn:hover { background: #ebe1ce; }
+    button.icon-btn:active { transform: scale(0.97); }
 
-.shake{animation:sh .35s}
-@keyframes sh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+    .topic-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
 
-.bill{list-style:none;margin:8px 0 0;padding:0}
-.bill li{
-  display:flex;
-  align-items:baseline;
-  gap:8px;
-  padding:7px 0;
-}
-.bill .item-main{max-width:74%}
-.bill .nm{display:block;font-size:15px;font-weight:700}
-.bill small{display:block;font-size:11.5px;opacity:.85;line-height:1.35}
-.bill i{flex:1;border-bottom:2px dotted #8a948e;transform:translateY(-4px);min-width:12px}
-.bill b{white-space:nowrap;font-size:15px}
-.tag{
-  display:inline-block;
-  margin-left:6px;
-  padding:0 5px;
-  border:1.5px solid var(--t2);
-  color:#1f5c4a;
-  font-size:11px;
-  font-weight:700;
-  vertical-align:middle;
-}
-.stamp{
-  display:inline-block;
-  color:var(--t3);
-  border:2px solid var(--t3);
-  padding:0 5px;
-  font-size:10.5px;
-  font-weight:700;
-  margin-left:6px;
-  vertical-align:middle;
-}
-.stamp.krillion{background:var(--t3);color:#fff}
-.bonus-row{color:var(--t2)}
-.bill .tot{
-  border-top:2px dashed var(--ink);
-  margin-top:8px;
-  padding-top:10px;
-  font-size:18px;
-  font-weight:700;
-}
+    .topic-tab {
+      border: 1.5px solid var(--paper-edge);
+      background: #faf6ed;
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
 
-.mapbox{
-  display:none;
-  gap:12px;
-  align-items:center;
-  margin:12px 0 4px;
-  padding-top:10px;
-  border-top:2px dashed var(--ink);
-  font-size:13px;
-}
-.mapbox svg{width:44px;flex:none}
-.mapbox p{margin:0;line-height:1.55}
-.mapbox strong{display:block;font-size:12px;text-transform:uppercase}
+    .topic-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
 
-#sum{margin-top:12px;font-weight:700;font-size:14px}
-.paid{
-  display:inline-block;
-  color:var(--t2);
-  border:3px solid var(--t2);
-  padding:1px 10px;
-  margin-bottom:6px;
-  font-size:15px;
-}
-.reveal-box{
-  margin-top:10px;
-  padding:10px;
-  border:1.5px dashed var(--ink);
-  background:rgba(29,43,36,.04);
-  font-weight:400;
-  font-size:12px;
-}
-.reveal-box strong{display:block;margin-bottom:4px}
-.reveal-list{margin:4px 0 0;padding-left:16px}
-.reveal-list li{margin:3px 0}
+    .prompt-box {
+      background: #fbf7ee;
+      border-left: 4px solid var(--accent);
+      padding: 13px 15px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
 
-.btns{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-.btns button{
-  font:700 13px "Space Mono",monospace;
-  padding:8px 11px;
-  border:2px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  cursor:pointer;
-}
-.btns button.primary{background:var(--ink);color:var(--paper)}
-.foot{margin:18px 0 0;text-align:center;font-size:12px;opacity:.8;line-height:1.5}
-</style>
+    .prompt-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .prompt-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .regions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .region-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--paper-edge);
+      color: var(--muted);
+      background: #f7f1e5;
+      transition: all 0.2s ease;
+    }
+
+    .region-pill.lit {
+      background: #e1f3ec;
+      border-color: #2b8a64;
+      color: #165c40;
+    }
+
+    .timer-pill {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f3ead8;
+      color: var(--ink);
+    }
+
+    .timer-pill.urgent {
+      background: #fde2e0;
+      color: var(--accent);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 13px 14px;
+      font-size: 1rem;
+      border: 2px solid #d5c9b1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-row input:focus { border-color: var(--accent); }
+
+    .input-row button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-row button:hover { background: var(--accent-dark); }
+    .input-row button:disabled, .input-row input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      min-height: 26px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback.ok { color: #1b6e4b; }
+    .feedback.err { color: var(--accent); }
+    .feedback.hint { color: #8a5a10; }
+
+    .suggest-btn {
+      background: #fff3d6;
+      border: 1px solid #d9a441;
+      color: #6e4505;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .legend {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px dashed var(--paper-edge);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .tier-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      background: #f5efe2;
+    }
+
+    /* Receipt Panel */
+    .receipt {
+      background: #fffef9;
+      border: 1.5px solid #dfd5c0;
+      border-radius: 12px;
+      padding: 20px 18px;
+      font-family: var(--mono);
+      position: relative;
+      box-shadow: 0 12px 30px rgba(31, 27, 22, 0.1);
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 1.5px dashed #c8bca4;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+    }
+
+    .receipt-header p {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .receipt-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 280px;
+    }
+
+    .receipt-item {
+      border-bottom: 1px dotted #dfd5c0;
+      padding-bottom: 8px;
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .item-note {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stamp {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .receipt-empty {
+      text-align: center;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      padding: 48px 12px;
+    }
+
+    .receipt-footer {
+      border-top: 1.5px dashed #c8bca4;
+      margin-top: 12px;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .total-row.grand {
+      font-size: 1.08rem;
+      color: var(--accent);
+      border-top: 1px solid #dfd5c0;
+      padding-top: 6px;
+    }
+
+    .receipt-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .receipt-actions button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      border: 1.5px solid var(--paper-edge);
+      background: #f5efe2;
+      color: var(--ink);
+    }
+
+    .receipt-actions button.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .missed-panel {
+      margin-top: 14px;
+      padding: 12px;
+      background: #faf5e8;
+      border-radius: 8px;
+      border: 1px solid var(--paper-edge);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+    }
+
+    .missed-panel h4 { margin: 0 0 6px; color: var(--accent); }
+    .missed-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .missed-tag {
+      background: #fff;
+      border: 1px solid #dfd5c0;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.76rem;
+    }
+  </style>
 </head>
 <body>
+  <main class="app">
+    <!-- LEFT: GAME CONSOLE -->
+    <section class="card">
+      <div class="brand">
+        <div>
+          <h1>🏮 NGÕ NGÁCH</h1>
+          <small>Kể tên càng độc lạ, hóa đơn càng giá trị</small>
+        </div>
+        <div class="controls-top">
+          <button class="icon-btn" id="btn-timer-mode" title="Bật/tắt đếm ngược 90 giây">⏱ Tự do</button>
+          <button class="icon-btn" id="btn-sound" title="Bật/tắt âm thanh">🔊 Tiếng</button>
+        </div>
+      </div>
 
-<!-- Pixelated Vietnamese Symbols Background -->
-<div class="bg-pixels" aria-hidden="true">
-  <!-- 1. Tháp Rùa (Hồ Gươm) -->
-  <svg class="px-sym px-1" viewBox="0 0 20 20" shape-rendering="crispEdges">
-    <rect x="9" y="1" width="2" height="1" fill="#e5b342"/>
-    <rect x="5" y="2" width="10" height="1" fill="#7a3524"/>
-    <rect x="6" y="3" width="8" height="1" fill="#a84830"/>
-    <rect x="7" y="4" width="6" height="2" fill="#e2dcc8"/>
-    <rect x="9" y="4" width="2" height="2" fill="#28362f"/>
-    <rect x="4" y="6" width="12" height="1" fill="#7a3524"/>
-    <rect x="5" y="7" width="10" height="1" fill="#a84830"/>
-    <rect x="6" y="8" width="8" height="2" fill="#e2dcc8"/>
-    <rect x="7" y="8" width="2" height="2" fill="#28362f"/>
-    <rect x="11" y="8" width="2" height="2" fill="#28362f"/>
-    <rect x="3" y="10" width="14" height="1" fill="#7a3524"/>
-    <rect x="4" y="11" width="12" height="1" fill="#a84830"/>
-    <rect x="5" y="12" width="10" height="3" fill="#d5ceb6"/>
-    <rect x="6" y="13" width="2" height="2" fill="#28362f"/>
-    <rect x="9" y="13" width="2" height="2" fill="#28362f"/>
-    <rect x="12" y="13" width="2" height="2" fill="#28362f"/>
-    <rect x="2" y="15" width="16" height="1" fill="#46965d"/>
-    <rect x="1" y="16" width="18" height="1" fill="#2f7a63"/>
-    <rect x="0" y="17" width="20" height="1" fill="#3c899e"/>
-    <rect x="2" y="18" width="5" height="1" fill="#7ec8d9"/>
-    <rect x="9" y="18" width="4" height="1" fill="#7ec8d9"/>
-    <rect x="15" y="18" width="4" height="1" fill="#7ec8d9"/>
-  </svg>
+      <div class="topic-tabs" id="topic-tabs"></div>
 
-  <!-- 2. Cầu Vàng (Đà Nẵng) -->
-  <svg class="px-sym w-wide px-2" viewBox="0 0 24 18" shape-rendering="crispEdges">
-    <rect x="3" y="3" width="18" height="1" fill="#ffe680"/>
-    <rect x="1" y="4" width="22" height="1" fill="#f5b800"/>
-    <rect x="0" y="5" width="24" height="1" fill="#cf8f00"/>
-    <!-- Left Stone Hand -->
-    <rect x="4" y="5" width="1" height="3" fill="#c4ccc8"/>
-    <rect x="6" y="5" width="1" height="3" fill="#c4ccc8"/>
-    <rect x="8" y="5" width="1" height="3" fill="#c4ccc8"/>
-    <rect x="4" y="8" width="5" height="4" fill="#9ea8a3"/>
-    <rect x="7" y="8" width="2" height="4" fill="#76807b"/>
-    <rect x="3" y="12" width="5" height="3" fill="#8b948f"/>
-    <rect x="2" y="15" width="5" height="2" fill="#6f7873"/>
-    <!-- Right Stone Hand -->
-    <rect x="15" y="5" width="1" height="3" fill="#c4ccc8"/>
-    <rect x="17" y="5" width="1" height="3" fill="#c4ccc8"/>
-    <rect x="19" y="5" width="1" height="3" fill="#c4ccc8"/>
-    <rect x="15" y="8" width="5" height="4" fill="#9ea8a3"/>
-    <rect x="15" y="8" width="2" height="4" fill="#76807b"/>
-    <rect x="16" y="12" width="5" height="3" fill="#8b948f"/>
-    <rect x="17" y="15" width="5" height="2" fill="#6f7873"/>
-    <!-- Cloud wisps -->
-    <rect x="0" y="11" width="3" height="1" fill="#fcfcf7"/>
-    <rect x="21" y="11" width="3" height="1" fill="#fcfcf7"/>
-  </svg>
+      <div class="prompt-box">
+        <div class="prompt-meta">
+          <span id="db-count">Kho dữ liệu: 0 đáp án</span>
+          <span id="progress-label">Tiến độ: 0 / 7</span>
+        </div>
+        <p class="prompt-text" id="prompt-text"></p>
+      </div>
 
-  <!-- 3. Bánh Mì -->
-  <svg class="px-sym px-3" viewBox="0 0 20 16" shape-rendering="crispEdges">
-    <rect x="4" y="3" width="12" height="1" fill="#c97a2b"/>
-    <rect x="2" y="4" width="16" height="2" fill="#e69c42"/>
-    <rect x="6" y="4" width="2" height="1" fill="#fbe0a1"/>
-    <rect x="7" y="5" width="2" height="1" fill="#fbe0a1"/>
-    <rect x="11" y="4" width="2" height="1" fill="#fbe0a1"/>
-    <rect x="12" y="5" width="2" height="1" fill="#fbe0a1"/>
-    <rect x="1" y="6" width="18" height="1" fill="#d98732"/>
-    <!-- Herbs & Chili -->
-    <rect x="3" y="7" width="4" height="1" fill="#4caf50"/>
-    <rect x="8" y="7" width="4" height="1" fill="#66bb6a"/>
-    <rect x="13" y="7" width="4" height="1" fill="#4caf50"/>
-    <rect x="4" y="8" width="3" height="1" fill="#e53935"/>
-    <rect x="8" y="8" width="4" height="1" fill="#ffa726"/>
-    <rect x="13" y="8" width="3" height="1" fill="#e53935"/>
-    <!-- Bottom Crust -->
-    <rect x="1" y="9" width="18" height="2" fill="#cc7729"/>
-    <rect x="2" y="11" width="16" height="1" fill="#a85b18"/>
-    <rect x="4" y="12" width="12" height="1" fill="#87450e"/>
-  </svg>
+      <div class="status-strip">
+        <div class="regions" id="region-pills">
+          <span class="region-pill" data-region="Bắc">Bắc</span>
+          <span class="region-pill" data-region="Trung">Trung</span>
+          <span class="region-pill" data-region="Nam">Nam</span>
+          <span class="region-pill" data-region="Biển Đảo">Biển Đảo</span>
+        </div>
+        <div class="timer-pill" id="timer-display">∞</div>
+      </div>
 
-  <!-- 4. Nón Lá -->
-  <svg class="px-sym px-4" viewBox="0 0 20 16" shape-rendering="crispEdges">
-    <rect x="9" y="2" width="2" height="1" fill="#cfa048"/>
-    <rect x="8" y="3" width="4" height="1" fill="#e8be6b"/>
-    <rect x="7" y="4" width="6" height="1" fill="#f5d489"/>
-    <rect x="6" y="5" width="8" height="1" fill="#e8be6b"/>
-    <rect x="5" y="6" width="10" height="1" fill="#f5d489"/>
-    <rect x="4" y="7" width="12" height="1" fill="#dba94f"/>
-    <rect x="3" y="8" width="14" height="1" fill="#f5d489"/>
-    <rect x="2" y="9" width="16" height="1" fill="#e8be6b"/>
-    <rect x="1" y="10" width="18" height="1" fill="#c48c33"/>
-    <!-- Red Silk Strap -->
-    <rect x="6" y="11" width="1" height="2" fill="#c4553a"/>
-    <rect x="7" y="13" width="1" height="1" fill="#c4553a"/>
-    <rect x="8" y="14" width="4" height="1" fill="#c4553a"/>
-    <rect x="12" y="13" width="1" height="1" fill="#c4553a"/>
-    <rect x="13" y="11" width="1" height="2" fill="#c4553a"/>
-  </svg>
+      <div class="input-row">
+        <input
+          type="text"
+          id="answer-input"
+          placeholder="Nhập tên địa danh (vd: Hải Dương, Kỳ Quan San, Cầu Vàng...)"
+          autocomplete="off"
+        />
+        <button id="submit-btn">Ghi Sổ</button>
+      </div>
 
-  <!-- 5. Bát Phở -->
-  <svg class="px-sym px-5" viewBox="0 0 18 18" shape-rendering="crispEdges">
-    <rect x="5" y="2" width="1" height="2" fill="#fcfcf7"/>
-    <rect x="6" y="1" width="1" height="1" fill="#fcfcf7"/>
-    <rect x="9" y="1" width="1" height="2" fill="#fcfcf7"/>
-    <rect x="13" y="2" width="1" height="2" fill="#fcfcf7"/>
-    <rect x="3" y="6" width="12" height="1" fill="#f7e6be"/>
-    <rect x="4" y="6" width="2" height="1" fill="#4caf50"/>
-    <rect x="7" y="6" width="3" height="1" fill="#b84335"/>
-    <rect x="11" y="6" width="2" height="1" fill="#4caf50"/>
-    <rect x="2" y="7" width="14" height="1" fill="#ffffff"/>
-    <rect x="2" y="8" width="14" height="2" fill="#e6f0f5"/>
-    <rect x="3" y="9" width="12" height="1" fill="#2c6eb5"/>
-    <rect x="3" y="10" width="12" height="2" fill="#cde0ea"/>
-    <rect x="5" y="11" width="2" height="1" fill="#2c6eb5"/>
-    <rect x="11" y="11" width="2" height="1" fill="#2c6eb5"/>
-    <rect x="4" y="12" width="10" height="2" fill="#b4cedb"/>
-    <rect x="6" y="14" width="6" height="2" fill="#98b6c7"/>
-  </svg>
+      <div class="feedback" id="feedback"></div>
 
-  <!-- 6. Hoa Sen -->
-  <svg class="px-sym px-6" viewBox="0 0 18 16" shape-rendering="crispEdges">
-    <rect x="8" y="2" width="2" height="1" fill="#f8bbd0"/>
-    <rect x="7" y="3" width="4" height="4" fill="#f06292"/>
-    <rect x="5" y="4" width="2" height="4" fill="#f8bbd0"/>
-    <rect x="11" y="4" width="2" height="4" fill="#f8bbd0"/>
-    <rect x="3" y="6" width="2" height="3" fill="#ec407a"/>
-    <rect x="13" y="6" width="2" height="3" fill="#ec407a"/>
-    <rect x="4" y="9" width="10" height="2" fill="#d81b60"/>
-    <rect x="2" y="11" width="14" height="2" fill="#388e5c"/>
-    <rect x="4" y="13" width="10" height="1" fill="#236143"/>
-  </svg>
-</div>
+      <div class="legend">
+        <span class="tier-chip" style="color:#5c5346">1k Phổ thông</span>
+        <span class="tier-chip" style="color:#1d6f72">5k Quen thuộc</span>
+        <span class="tier-chip" style="color:#394989">15k Đáng giá</span>
+        <span class="tier-chip" style="color:#b86b11">30k Hiếm gặp</span>
+        <span class="tier-chip" style="color:#6b3fa0">60k Ngõ ngách</span>
+        <span class="tier-chip" style="color:#a81c45">100k Độc bản</span>
+      </div>
+    </section>
 
-<div class="paper">
-  <div class="topbar">
-    <span class="pill-count" id="cnt">Đã ghi 0/7</span>
-    <div class="icon-btns">
-      <button type="button" class="icon-btn" id="sndBtn" title="Bật/Tắt âm thanh">🔊</button>
-      <button type="button" class="icon-btn" id="thmBtn" title="Đổi nền sáng/tối">🌗</button>
-    </div>
-  </div>
-  <header class="hd">
-    <svg id="drum" viewBox="0 0 64 64" role="img" aria-label="Hoa văn trống đồng"></svg>
-    <div class="shop">Ngõ Ngách</div>
-    <p class="tagline">Càng ngách · càng đắt giá</p>
-    <p class="meta">Cuối Ngõ 07 · Quầy Dì Tư<br><span id="dt"></span> · <span id="billNo">Bill Tự Do</span></p>
-  </header>
-  <div class="modes">
-    <button type="button" class="mode-btn active" id="mDaily">📅 Thực đơn hôm nay</button>
-    <button type="button" class="mode-btn" id="mFree">🎲 Gọi tự do</button>
-  </div>
-  <div class="topics">
-    <button type="button" class="top-btn active" data-t="food">🍜 Ẩm Thực</button>
-    <button type="button" class="top-btn" data-t="place">🗺️ Địa Danh</button>
-    <button type="button" class="top-btn" data-t="idiom">📜 Ca Dao</button>
-    <button type="button" class="top-btn" data-t="culture">🎶 Văn Hóa</button>
-  </div>
-  <div class="daily-bar" id="dailyBar"></div>
-  <h2 id="qTitle">Con muốn gọi món gì?</h2>
-  <p class="sub" id="qSub"></p>
-  <div class="row">
-    <input id="in" type="text" placeholder="Gõ câu trả lời..." autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button type="button" class="go" id="go">Ghi bill</button>
-  </div>
-  <div id="msg" role="status" aria-live="polite"></div>
-  <div class="suggest-wrap" id="sugBox"></div>
-  <ul class="bill" id="bill"></ul>
-  <div class="mapbox" id="mp"></div>
-  <div id="sum"></div>
-  <p class="foot" id="footNote">Cảm ơn quý khách · Hẹn gặp lại trong ngõ</p>
-</div>
+    <!-- RIGHT: THERMAL RECEIPT -->
+    <aside class="receipt">
+      <div class="receipt-header">
+        <h2>HÓA ĐƠN NGÕ NGÁCH</h2>
+        <p id="receipt-subtitle">CHỦ ĐỀ: ĐỊA DANH VIỆT NAM • 7 MỤC</p>
+      </div>
 
-<script>
-(function(){
-  var TIERS=["Đại trà đầu ngõ","Tưởng độc mà đông","Có học có biết","Hàng hiếm có gu","Ngách sâu chính hiệu","Độc nhất vô nhị"];
-  function tierIdx(r){return r<=12?0:r<=26?1:r<=44?2:r<=67?3:r<=89?4:5;}
-  var TOPICS={
-    food:{label:"Ẩm Thực",icon:"🍜",title:"Con muốn gọi món gì?",sub:"Gọi 7 món Việt Nam không trùng. Càng ít người nghĩ tới, Dì Tư tính tiền càng cao.",placeholder:"vd: phở, bánh bèo, cháo ấu tẩu…",mapTitle:"Bản đồ vị giác",buckets:{B:"Bắc",T:"Trung",N:"Nam"},comboName:"COMBO XUYÊN VIỆT",
-      say:["Món này bước ra đầu ngõ là đụng liền!","Tưởng lạ hả con? Ai vào đây cũng gọi món này để tỏ ra sành đó!","Có tìm hiểu ẩm thực vùng miền đó nha, bài bản phết!","Hàng hiếm có gu! Không phải ai cũng nghĩ tới đâu.","Ngách sâu chính hiệu! Con đúng là thổ địa thứ thiệt!","ĐỘC NHẤT VÔ NHỊ! Một trong triệu người mới biết, Dì Tư ngả nón!"],
-      raw:"phở|3|B|Nước dùng xương bò trứ danh|pho bo,pho ga\nbánh mì|4|K|Ổ mì giòn rụm kẹp nhân|banh mi thit\ncơm tấm|5|N|Hạt gạo tấm ăn kèm sườn bì chả|com suon\nchả giò|6|N|Cuốn bánh tráng chiên giòn rụm|nem ran\nbún chả|7|B|Thịt nướng than hoa chấm mắm chua ngọt|bun cha ha noi\ngỏi cuốn|9|N|Bánh tráng cuốn tôm thịt thanh mát|nem cuon\nbún bò huế|10|T|Nước dùng sả ruốc đậm đà xứ Huế|bun bo\nbánh chưng|11|B|Bánh vuông nếp đậu xanh ngày Tết\nbánh xèo|12|N|Bánh bột gạo nghệ tráng chảo giòn rụm\nbò kho|14|N|Thịt bò hầm ngũ vị ăn kèm bánh mì\nhủ tiếu|15|N|Sợi hủ tiếu dai thanh ngọt nước xương\nbún đậu mắm tôm|16|B|Mẹt bún lá đậu mơ rán giòn chả cốm|bun dau\nbánh tráng trộn|16|N|Ăn vặt Sài Gòn khô bò trứng cút\nthịt kho tàu|18|N|Thịt ba rọi kho nước dừa trứng vịt|thit kho trung\nchả cá lã vọng|20|B|Đặc sản cá lăng Hà Nội ăn kèm mắm tôm\nbánh cuốn|20|B|Bánh tráng hơi mỏng cuốn thịt băm\nmì quảng|23|T|Sợi mì vàng nghệ chan xâm xấp nước\nbún riêu|25|B|Bún gạch cua đồng chưng cà chua\ncà phê sữa đá|26|N|Cà phê phin đậm đặc quyện sữa đặc|bac xiu\nbánh mì que|28|B|Bánh mì nhỏ giòn rụm Hải Phòng|banh mi cay\nlẩu mắm|32|N|Tinh hoa sông nước miền Tây\ncơm gà hội an|32|T|Cơm vàng nghệ ăn kèm gà xé rau răm\ncà phê trứng|32|B|Cà phê phin đánh cùng lòng đỏ trứng gà\ncà phê muối|34|T|Cà phê pha kem muối mặn ngọt xứ Huế\nbánh tráng nướng|36|T|Pizza Đà Lạt nướng bếp than hồng\nbánh khọt|40|N|Bánh bột gạo chiên khuôn nhỏ Vũng Tàu\nbánh bèo|41|T|Chén bánh bột gạo hấp rắc tôm cháy\nbún thang|42|B|Bát bún cầu kỳ Hà Nội trứng thái chỉ\ncơm hến|44|T|Cơm nguội trộn hến xào mắm ruốc Huế\nbánh căn|44|T|Bánh bột gạo nướng khuôn đất nung\nbánh bột lọc|47|T|Bánh năng trong veo bọc nhân tôm thịt\ncao lầu|51|T|Sợi mì tro Hội An ăn với thịt xá xíu\nnem lụi|52|T|Thịt băm bọc sả nướng than chấm nước lèo\nchả mực|58|B|Chả mực giã tay giòn sần sật Hạ Long\nmiến lươn|60|B|Lươn đồng chiên giòn ăn kèm miến Nghệ An\nbánh đa cua|66|B|Bánh đa đỏ Hải Phòng nấu gạch cua bể\nbánh pía|67|N|Bánh ngàn lớp nhân sầu riêng Sóc Trăng\ncơm lam|68|B|Gạo nếp nướng trong ống tre nứa\nbánh ram ít|70|T|Đế ram chiên giòn nâng đỡ viên bánh ít dẻo\ncá nướng trui|71|N|Cá lóc xiên que cắm đất phủ rơm đốt chín\nbánh đúc nóng|74|B|Bánh bột gạo dẻo quánh chan nước mắm thịt băm\nbún nước lèo|77|N|Đặc sản Khmer Sóc Trăng nấu mắm bò hóc\nkẹo cu đơ|79|T|Kẹo lạc mật mía kẹp bánh đa Hà Tĩnh\nthịt trâu gác bếp|80|B|Thịt trâu hun khói mắc khén Tây Bắc\ncá kho làng vũ đại|84|B|Cá trắm đen kho niêu đất 12 tiếng Hà Nam\nthắng cố|86|B|Món hầm truyền thống vùng cao Hà Giang\nchả rươi|89|B|Đặc sản rươi đánh trứng vỏ quýt cuối thu\nbún quậy|91|T|Món bún tươi tự quậy nước chấm Phú Quốc\nbánh cống|93|N|Bánh đậu xanh tôm thịt chiên khuôn ống Sóc Trăng\npa pỉnh tộp|96|B|Cá suối gập đôi nhồi mắc khén nướng than\nnhút thanh chương|98|T|Xơ mít muối chua đặc sản xứ Nghệ\ncháo ấu tẩu|99|B|Cháo củ ấu tẩu hầm chân giò Hà Giang"},
-    place:{label:"Địa Danh",icon:"🗺️",title:"Con muốn ghé đâu?",sub:"Kể tên 7 tỉnh thành, vùng đất, hòn đảo hoặc thắng cảnh Việt Nam.",placeholder:"vd: Hội An, Y Tý, A Pa Chải…",mapTitle:"Bản đồ hành trình",buckets:{B:"Bắc",T:"Trung",N:"Nam"},comboName:"HÀNH TRÌNH XUYÊN VIỆT",
-      say:["Chỗ này cuối tuần người ta kéo tới nườm nượp!","Tưởng chọn chỗ ít người biết hả? Dân du lịch check-in mòn gót rồi!","Cung đường này đẹp và giàu bản sắc lắm nè.","Hàng hiếm có gu! Không phải ai cũng từng đặt chân tới.","Ngách sâu chính hiệu! Con đúng là dân xê dịch thứ thiệt!","ĐỘC NHẤT VÔ NHỊ! Tọa độ bí ẩn đến Dì Tư cũng nể phục!"],
-      raw:"hà nội|3|B|Thủ đô ngàn năm văn hiến\nsài gòn|3|N|Đô thị sôi động bậc nhất phương Nam|tp hcm,ho chi minh\nđà nẵng|4|T|Thành phố của những cây cầu bên sông Hàn\nđà lạt|5|T|Thành phố sương mù trên cao nguyên Lâm Viên\nphú quốc|6|N|Đảo ngọc lớn nhất Việt Nam\nnha trang|7|T|Vịnh biển nắng ấm xứ Trầm Hương\nhội an|8|T|Phố cổ đèn lồng bên dòng sông Hoài\nvịnh hạ long|9|B|Kỳ quan thiên nhiên hàng ngàn đảo đá vôi|ha long\nhuế|10|T|Cố đô trầm mặc bên dòng sông Hương\nvũng tàu|11|N|Thành phố biển quen thuộc cuối tuần\nsa pa|12|B|Thị trấn trong mây dưới chân Fansipan|sapa\nninh bình|14|B|Vùng đất cố đô Hoa Lư non nước hữu tình\ncần thơ|16|N|Thủ phủ miền Tây nổi tiếng chợ nổi Cái Răng\nhà giang|17|B|Cao nguyên đá địa đầu Tổ quốc\nquy nhơn|18|T|Thành phố biển bình yên xứ Nẫu\nmộc châu|21|B|Cao nguyên xanh mướt đồi chè hoa mận\ncôn đảo|23|N|Quần đảo thiêng liêng hoang sơ giữa biển khơi\ncát bà|24|B|Đảo ngọc xanh biếc vịnh Lan Hạ\nphú yên|26|T|Xứ hoa vàng trên cỏ xanh bình dị\nlý sơn|30|T|Đảo tỏi núi lửa giữa biển Quảng Ngãi\ntràng an|32|B|Quần thể hang động xuyên thủy Ninh Bình\ncà mau|36|N|Mảnh đất tận cùng cực Nam Tổ quốc\nphong nha|38|T|Vương quốc hang động giữa dãy Trường Sơn\nđiện biên phủ|39|B|Lòng chảo Mường Thanh lịch sử\nmù cang chải|43|B|Kỳ quan ruộng bậc thang Yên Bái\nfansipan|49|B|Nóc nhà Đông Dương cao 3.143m\nmăng đen|51|T|Đà Lạt thứ hai giữa rừng thông Kon Tum\nthác bản giốc|66|B|Thác nước hùng vĩ bậc nhất Đông Nam Á\ngành đá đĩa|67|T|Kỳ quan cột đá bazan xếp chồng Phú Yên\nđảo nam du|72|N|Quần đảo hoang sơ biển Kiên Giang\nđảo phú quý|73|T|Hòn đảo nắng gió cách Phan Thiết 56 hải lý\ntà xùa|75|B|Thiên đường săn mây sống lưng khủng long\npù luông|76|B|Khu bảo tồn thiên nhiên guồng nước Thanh Hóa\nyên tử|78|B|Non thiêng đất Phật Thiền phái Trúc Lâm\ntà đùng|81|T|Vịnh Hạ Long trên cao nguyên Đắk Nông\nrừng tràm trà sư|82|N|Khu rừng ngập nước bèo tấm An Giang\ny tý|84|B|Xã vùng cao mây phủ nhà trình tường đất\nbình liêu|85|B|Sống lưng khủng long cỏ lau biên giới\nmũi điện|86|T|Điểm đón ánh bình minh đầu tiên trên đất liền\nhang sơn đoòng|88|T|Hang động tự nhiên lớn nhất thế giới\nhoàng su phì|90|B|Ruộng bậc thang di sản phía tây Hà Giang\nlũng cú|92|B|Cột cờ thiêng liêng điểm cực Bắc Việt Nam\na pa chải|94|B|Ngã ba biên giới một con gà gáy ba nước nghe\nđảo thổ chu|96|N|Quần đảo tiền tiêu xa xôi nhất Tây Nam\ntà năng phan dũng|97|T|Cung đường trekking băng rừng vượt đồi\nhòn bà|99|T|Đỉnh núi sương mù bác sĩ Yersin nghiên cứu"},
-    idiom:{label:"Ca Dao",icon:"📜",title:"Con nhớ câu nào?",sub:"Gõ 7 câu tục ngữ, thành ngữ hoặc ca dao Việt Nam. Càng ít gặp, càng được giá.",placeholder:"vd: ăn quả nhớ kẻ trồng cây, dã tràng xe cát…",mapTitle:"Phổ lời xưa",buckets:{D:"Đời sống",C:"Đạo lý",M:"Hình tượng"},comboName:"TRỌN VẸN LỜI XƯA",
-      say:["Câu này ai học tiểu học cũng thuộc làu!","Tưởng độc lạ hả? Câu này ai chơi đố chữ cũng lôi ra đầu tiên!","Vẫn nhớ lời ông bà truyền lại, bài bản đó nha!","Hàng hiếm có gu! Dùng đúng lúc là đắt giá vô cùng.","Ngách sâu chính hiệu! Vốn tiếng Việt của con dày dặn dữ!","ĐỘC NHẤT VÔ NHỊ! Hiếm ai còn nhớ trọn vẹn câu cổ này!"],
-      raw:"ăn quả nhớ kẻ trồng cây|4|C|Lòng biết ơn những người đi trước\ncó công mài sắt có ngày nên kim|5|C|Kiên trì bền bỉ ắt sẽ thành công\nbầu ơi thương lấy bí cùng|6|C|Tinh thần đoàn kết đùm bọc lẫn nhau\nuống nước nhớ nguồn|7|C|Đạo lý nhớ về cội nguồn tổ tiên\ngần mực thì đen gần đèn thì sáng|8|C|Môi trường sống ảnh hưởng nhân cách\nđi một ngày đàng học một sàng khôn|9|D|Đi nhiều trải nghiệm mở mang tri thức\ntốt gỗ hơn tốt nước sơn|10|C|Phẩm chất bên trong quý hơn vẻ ngoài\nmột cây làm chẳng nên non|11|C|Sức mạnh của tinh thần tập thể\nlá lành đùm lá rách|12|C|Sự sẻ chia giúp đỡ lúc hoạn nạn\nđói cho sạch rách cho thơm|15|C|Giữ gìn phẩm giá dù nghèo khó\ngiấy rách phải giữ lấy lề|16|C|Giữ nề nếp đạo đức dù gặp khó khăn\nếch ngồi đáy giếng|17|M|Tầm nhìn hạn hẹp nhưng tự cao tự đại\nthầy bói xem voi|18|M|Nhìn nhận phiến diện một chiều\nđẽo cày giữa đường|19|M|Thiếu chính kiến ai nói gì cũng nghe\nnhập gia tùy tục|20|D|Đến nơi nào tôn trọng phong tục nơi đó\nkiến tha lâu cũng đầy tổ|28|M|Tích tiểu thành đại kiên nhẫn thành công\nnước đến chân mới nhảy|29|M|Trì hoãn đợi sát hạn mới lo làm\nđứng núi này trông núi nọ|30|M|Không bằng lòng với hiện tại\nqua cầu rút ván|34|M|Thái độ bạc bẽo sau khi đạt mục đích\nnuôi ong tay áo|35|M|Che chở kẻ xấu để rồi bị hại ngược\nliệu cơm gắp mắm|37|D|Cân đối chi tiêu tùy theo hoàn cảnh\ntrăm hay không bằng tay quen|38|D|Kinh nghiệm thực hành hơn lý thuyết\nlửa thử vàng gian nan thử sức|40|C|Khó khăn là thước đo bản lĩnh\ntre già măng mọc|41|M|Thế hệ sau tiếp nối thế hệ đi trước\ndậu đổ bìm leo|44|M|Thừa cơ người khác sa cơ để lấn lướt\nmật ngọt chết ruồi|48|M|Cảnh giác trước lời đường mật nịnh hót\nhữu xạ tự nhiên hương|53|C|Người có thực tài tự khắc được biết đến\ndã tràng xe cát|55|M|Công sức bỏ ra uổng phí không kết quả|da trang xe cat bien dong\ncon sâu làm rầu nồi canh|59|M|Một cá nhân làm xấu ảnh hưởng tập thể\ncưỡi ngựa xem hoa|61|M|Làm việc qua loa đại khái thiếu sâu sát\nđược voi đòi tiên|63|M|Được cái này lại đòi hỏi cái cao hơn\nki cóp cho cọp nó xơi|67|M|Tích góp vất vả để kẻ khác hưởng mất\ncháy nhà ra mặt chuột|71|M|Biến cố mới lộ rõ bản chất thật\nthả con săn sắt bắt con cá rô|75|M|Bỏ lợi nhỏ thu về lợi lớn hơn\nngậm bồ hòn làm ngọt|79|M|Chịu đựng nỗi ấm ức không thể nói ra\nvắt chanh bỏ vỏ|83|M|Lợi dụng xong giá trị rồi ruồng bỏ\ncõng rắn cắn gà nhà|85|M|Rước kẻ thù ngoài về hại người thân\nchưa đỗ ông nghè đã đe hàng tổng|88|D|Chưa thành đạt đã vội hách dịch\nnuôi lợn ăn cơm nằm nuôi tằm ăn cơm đứng|91|D|Nghề trồng dâu nuôi tằm vất vả từng giờ\nđược mùa chớ phụ ngô khoai|94|D|Lúc sung túc không quên thứ từng cứu đói\ntrống đánh xuôi kèn thổi ngược|96|M|Nội bộ bất đồng mỗi người một phách\nmột con ngựa đau cả tàu bỏ cỏ|98|M|Sự đồng cảm sẻ chia trong cộng đồng"},
-    culture:{label:"Văn Hóa",icon:"🎶",title:"Con nhắc tới gì?",sub:"Kể tên 7 nghệ sĩ, tác phẩm, trò chơi tuổi thơ hoặc biểu tượng văn hóa Việt.",placeholder:"vd: Trịnh Công Sơn, Ô ăn quan, Hát then…",mapTitle:"Phổ văn hóa",buckets:{D:"Tuổi thơ",C:"Di sản",M:"Đương đại"},comboName:"GIAO THOA VĂN HÓA",
-      say:["Cái này phủ sóng toàn quốc luôn!","Tưởng gu lạ hả? Ai chơi trò này cũng nhắc tới đầu tiên!","Một mảnh ký ức và di sản bài bản của người Việt.","Hàng hiếm có gu! Thưởng thức sâu sắc đó nha.","Ngách sâu chính hiệu! Con rành văn hóa Việt quá!","ĐỘC NHẤT VÔ NHỊ! Dì Tư ghi nhận con là kho lưu trữ sống!"],
-      raw:"sơn tùng m-tp|4|M|Ngôi sao nhạc pop nhiều kỷ lục V-pop|son tung,son tung mtp\ntrịnh công sơn|5|C|Nhạc sĩ tài hoa với gia tài tình ca|trinh cong son\nđen vâu|6|M|Rapper mộc mạc với những câu rap đời thường\nmắt biếc|7|M|Tác phẩm của Nguyễn Nhật Ánh\nmỹ tâm|8|M|Họa mi tóc nâu bền bỉ V-pop\ntruyện kiều|9|C|Kiệt tác thơ Nôm lục bát của Nguyễn Du\ndế mèn phiêu lưu ký|10|D|Văn học thiếu nhi kinh điển của Tô Hoài\ntáo quân|11|M|Chương trình hài kịch đêm Giao thừa\nô ăn quan|12|D|Trò chơi dân gian bày sỏi trên hai hàng ô\nđèn ông sao|14|D|Biểu tượng rước đèn đêm rằm tháng Tám\nmúa rối nước|16|C|Nghệ thuật sân khấu dân gian trên mặt nước\ncải lương|17|C|Loại hình kịch hát đặc trưng Nam Bộ\nhoàng thùy linh|18|M|Ca sĩ đưa văn học dân gian vào nhạc pop\nhà anh tuấn|19|M|Giọng ca tự sự những đêm nhạc giữa thiên nhiên\nkính vạn hoa|20|D|Bộ truyện dài tập gắn với tuổi học trò\nngọt|21|M|Ban nhạc indie rock tạo dấu ấn Hà Nội|ngot band\nvũ.|22|M|Hoàng tử indie Việt với những bản ballad trầm|vu\nquan họ|25|C|Làn điệu dân ca giao duyên vùng Kinh Bắc\nvăn cao|26|C|Tác giả Tiến quân ca bất hủ\ntò he|31|D|Đồ chơi nặn bằng bột gạo làng Xuân La\nđờn ca tài tử|35|C|Nghệ thuật đờn và ca miệt vườn Nam Bộ\nchèo|36|C|Sân khấu kịch hát dân gian Bắc Bộ\nca trù|38|C|Nghệ thuật thính phòng bác học cổ truyền\nnhã nhạc cung đình|39|C|Âm nhạc bác học triều Nguyễn ở Huế\nmck|46|M|Rapper nổi bật với album 99%|rpt mck\ntlinh|47|M|Nghệ sĩ Gen Z đa năng của làng rap Việt\nwren evans|48|M|Nghệ sĩ trẻ tư duy sản xuất pop R&B cá tính\ncá hồi hoang|50|M|Ban nhạc alternative rock từ Đà Lạt\nchillies|51|M|Ban nhạc pop rock với nhiều bản hit chữa lành\nlê cát trọng lý|53|M|Nghệ sĩ du ca mộc mạc với cây đàn guitar\nmùa len trâu|56|C|Bộ phim điện ảnh mùa nước nổi miền Tây\ntro tàn rực rỡ|61|M|Phim chuyển thể từ truyện Nguyễn Ngọc Tư\nbên trong vỏ kén vàng|63|M|Tác phẩm điện ảnh đoạt giải Camera d'Or Cannes\nchăn con công|65|D|Chiếc chăn vải hoa văn chim công thời bao cấp\nhát xẩm|75|C|Lối hát dân gian của nghệ nhân khiếm thị\nbài chòi|79|C|Trò chơi dân gian kết hợp hô thai miền Trung\ndạ cổ hoài lang|81|C|Bản nhạc bất hủ của Cao Văn Lầu\nsố đỏ|85|C|Tiểu thuyết trào phúng của Vũ Trọng Phụng\nvang bóng một thời|87|C|Tập truyện ngắn thanh tao của Nguyễn Tuân\nbức tranh đông hồ|91|C|Dòng tranh khắc gỗ dân gian Bắc Ninh|tranh dong ho\ntranh hàng trống|94|C|Dòng tranh dân gian tinh xảo Thăng Long xưa\nhát then|97|C|Di sản diễn xướng dân gian cùng đàn tính"}
-  };
+      <ul class="receipt-list" id="receipt-list">
+        <li class="receipt-empty">
+          Chưa có mục nào trên hóa đơn.<br />
+          Hãy nhập 7 địa danh Việt Nam để hoàn thành lượt chơi!
+        </li>
+      </ul>
 
-  function nz(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
-  function iyFold(s){return s.replace(/y/g,"i");}
-  function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}return p[b.length];}
+      <div class="receipt-footer">
+        <div class="total-row">
+          <span>Tạm tính (<span id="count-items">0</span>/7):</span>
+          <span id="subtotal-val">0đ</span>
+        </div>
+        <div class="total-row" id="combo-row" style="color:#6b6154">
+          <span>Combo Xuyên Việt (3 miền):</span>
+          <span id="combo-val">0đ</span>
+        </div>
+        <div class="total-row grand">
+          <span>TỔNG CỘNG:</span>
+          <span id="total-val">0đ</span>
+        </div>
+      </div>
 
-  var TOTAL=0;
-  Object.keys(TOPICS).forEach(function(tk){
-    var T=TOPICS[tk];T.db=Object.create(null);T.list=[];var seen=Object.create(null);
-    T.raw.trim().split("\n").forEach(function(line){
-      var x=line.split("|");if(x.length<3)return;
-      var name=x[0].trim(),k0=nz(name);if(!k0||seen[k0])return;seen[k0]=true;
-      var o={n:name,r:+x[1],g:x[2].trim(),d:(x[3]||"").trim()};
-      T.list.push(o);T.db[k0]=o;T.db[iyFold(k0)]=o;
-      (x[4]||"").split(",").forEach(function(al){if(al.trim()){var ka=nz(al);if(ka&&!T.db[ka])T.db[ka]=o;if(ka&&!T.db[iyFold(ka)])T.db[iyFold(ka)]=o;}});
+      <div class="receipt-actions">
+        <button id="btn-reset">↻ Chơi Lại</button>
+        <button class="primary" id="btn-export">📸 Xuất Ảnh PNG</button>
+      </div>
+
+      <div class="missed-panel" id="missed-panel" style="display:none">
+        <h4>Gợi ý ngõ ngách hiếm gặp (60k – 100k):</h4>
+        <div class="missed-tags" id="missed-tags"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // KHO DỮ LIỆU NGÕ NGÁCH — ĐỊNH DẠNG PIPE-DELIMITED:
+    // name|rarity_k|group|short_note|aliases
+    // =========================================================================
+    const TOPICS = {
+      diadanh: {
+        label: "Địa Danh (525+)",
+        prompt: "Kể tên 7 tỉnh thành, vùng đất, hòn đảo hoặc thắng cảnh Việt Nam.",
+        raw: `
+Hà Nội|1|Bắc|Thủ đô nghìn năm văn hiến|Thủ đô Hà Nội
+Thành phố Hồ Chí Minh|1|Nam|Đô thị sôi động bậc nhất phương Nam|TP.HCM,TPHCM,Sài Gòn
+Hải Phòng|1|Bắc|Thành phố cảng hoa phượng đỏ|Đất Cảng
+Đà Nẵng|1|Trung|Thành phố đáng sống bên sông Hàn|
+Cần Thơ|1|Nam|Thủ phủ Tây Đô miền sông nước|Tây Đô
+An Giang|5|Nam|Vùng đất Bảy Núi và mùa nước nổi|
+Bà Rịa - Vũng Tàu|5|Nam|Tỉnh duyên hải cửa ngõ Đông Nam Bộ|Bà Rịa Vũng Tàu
+Bắc Giang|5|Bắc|Vùng vải thiều Lục Ngạn và chốn tổ Yên Tử|
+Bắc Kạn|5|Bắc|Tỉnh miền núi Đông Bắc với hồ Ba Bể|Bắc Cạn
+Bạc Liêu|5|Nam|Quê hương dạ cổ hoài lang và điện gió|
+Bắc Ninh|5|Bắc|Cái nôi dân ca quan họ Kinh Bắc|Kinh Bắc
+Bến Tre|5|Nam|Xứ dừa trù phú giữa bốn cù lao|Xứ Dừa
+Bình Định|5|Trung|Đất võ trời văn miền duyên hải Nam Trung Bộ|Đất Võ
+Bình Dương|5|Nam|Thủ phủ công nghiệp vùng Đông Nam Bộ|
+Bình Phước|5|Nam|Thủ phủ điều và núi Bà Rá Đông Nam Bộ|
+Bình Thuận|5|Trung|Xứ sở thanh long, đồi cát và biển xanh|
+Cà Mau|5|Nam|Tỉnh cực Nam địa đầu Tổ quốc|
+Cao Bằng|5|Bắc|Phên dậu Đông Bắc với thác Bản Giốc, Pác Bó|
+Đắk Lắk|5|Trung|Thủ phủ cà phê giữa đại ngàn Tây Nguyên|Đắc Lắc
+Đắk Nông|5|Trung|Vùng đất công viên địa chất toàn cầu Tây Nguyên|Đắc Nông
+Điện Biên|5|Bắc|Chảo lửa Điện Biên Phủ lừng lẫy năm châu|
+Đồng Nai|5|Nam|Vùng đất Biên Hòa - Trấn Biên trù phú|
+Đồng Tháp|5|Nam|Đất sen hồng giữa lòng Đồng Tháp Mười|Đất Sen Hồng
+Gia Lai|5|Trung|Phố núi cao nguyên với Biển Hồ thơ mộng|
+Hà Giang|5|Bắc|Cao nguyên đá địa đầu cực Bắc Tổ quốc|
+Hà Nam|5|Bắc|Vùng núi Đọi sông Châu cửa ngõ Nam Hà Nội|
+Hà Tĩnh|5|Trung|Đất học Hồng Lam khúc ruột miền Trung|
+Hải Dương|5|Bắc|Xứ Đông văn hiến nổi tiếng bánh đậu xanh|Xứ Đông
+Hậu Giang|5|Nam|Tỉnh trung tâm tiểu vùng Tây sông Hậu|
+Hòa Bình|5|Bắc|Cửa ngõ Tây Bắc, cái nôi văn hóa Mường|
+Hưng Yên|5|Bắc|Nhãn lồng Phố Hiến trứ danh đồng bằng Bắc Bộ|
+Khánh Hòa|5|Trung|Xứ trầm hương biển yến Nam Trung Bộ|Xứ Trầm Hương
+Kiên Giang|5|Nam|Vùng biển đảo Tây Nam với Phú Quốc, Hà Tiên|
+Kon Tum|5|Trung|Ngã ba Đông Dương nơi đại ngàn Bắc Tây Nguyên|
+Lai Châu|5|Bắc|Miền biên viễn Tây Bắc với nhiều đỉnh núi cao|
+Lâm Đồng|5|Trung|Cao nguyên ngàn hoa và đồi chè B'Lao|
+Lạng Sơn|5|Bắc|Xứ Lạng biên cương với ải Chi Lăng, Mẫu Sơn|Xứ Lạng
+Lào Cai|5|Bắc|Nơi con sông Hồng chảy vào đất Việt|
+Long An|5|Nam|Cửa ngõ nối TP.HCM với Đồng bằng sông Cửu Long|
+Nam Định|5|Bắc|Đất học Thành Nam và đền Trần linh thiêng|Thành Nam
+Nghệ An|5|Trung|Quê hương Chủ tịch Hồ Chí Minh xứ Nghệ|Xứ Nghệ
+Ninh Bình|5|Bắc|Cố đô Hoa Lư và quần thể danh thắng Tràng An|
+Ninh Thuận|5|Trung|Vùng nắng gió Phan Rang với tháp Chăm cổ|
+Phú Thọ|5|Bắc|Đất Tổ cội nguồn vua Hùng dựng nước|Đất Tổ
+Phú Yên|5|Trung|Xứ hoa vàng cỏ xanh duyên hải Nam Trung Bộ|
+Quảng Bình|5|Trung|Vương quốc hang động kỳ vĩ miền Trung|
+Quảng Nam|5|Trung|Đất Quảng với hai di sản Hội An và Mỹ Sơn|Đất Quảng
+Quảng Ngãi|5|Trung|Núi Ấn sông Trà và đảo tiền tiêu Lý Sơn|
+Quảng Ninh|5|Bắc|Vùng mỏ Đông Bắc và kỳ quan vịnh Hạ Long|
+Quảng Trị|5|Trung|Mảnh đất anh hùng đôi bờ Hiền Lương - Bến Hải|
+Sóc Trăng|5|Nam|Vùng giao thoa văn hóa Kinh - Khmer - Hoa|
+Sơn La|5|Bắc|Miền cao nguyên Mộc Châu và thủy điện sông Đà|
+Tây Ninh|5|Nam|Vùng đất thánh địa và nóc nhà Nam Bộ Bà Đen|
+Thái Bình|5|Bắc|Quê lúa đồng bằng châu thổ sông Hồng|Quê Lúa
+Thái Nguyên|5|Bắc|Đệ nhất danh trà thủ phủ trung du Bắc Bộ|
+Thanh Hóa|5|Trung|Xứ Thanh địa linh nhân kiệt cầu Hàm Rồng|Xứ Thanh
+Thừa Thiên Huế|5|Trung|Vùng đất kinh kỳ bên dòng sông Hương|Thừa Thiên - Huế
+Tiền Giang|5|Nam|Vương quốc trái cây miệt vườn sông Tiền|
+Trà Vinh|5|Nam|Thành phố trong rừng với hơn 140 ngôi chùa Khmer|
+Tuyên Quang|5|Bắc|Thủ đô kháng chiến giữa núi rừng Việt Bắc|
+Vĩnh Long|5|Nam|Vùng đất chín rồng nằm giữa sông Tiền và sông Hậu|
+Vĩnh Phúc|5|Bắc|Vùng danh thắng Tam Đảo và Tây Thiên|
+Yên Bái|5|Bắc|Vùng ruộng bậc thang Mù Cang Chải Tây Bắc|
+Đà Lạt|5|Trung|Thành phố ngàn hoa trên cao nguyên Lâm Viên|Thành phố ngàn hoa
+Nha Trang|5|Trung|Hòn ngọc Viễn Đông của biển Đông|
+Sa Pa|5|Bắc|Thị trấn trong sương dưới chân Fansipan|Sapa
+Hội An|5|Trung|Đô thị cổ đèn lồng bên sông Hoài|Phố cổ Hội An
+Cố đô Huế|5|Trung|Quần thể di tích kinh đô triều Nguyễn|Huế,Kinh thành Huế
+Vũng Tàu|5|Nam|Thành phố biển nổi tiếng sát TP.HCM|
+Phan Thiết|5|Trung|Thành phố biển thủ phủ resort Bình Thuận|
+Quy Nhơn|5|Trung|Thành phố thi ca bên bờ biển Bình Định|
+Buôn Ma Thuột|5|Trung|Thành phố thủ phủ cà phê Tây Nguyên|
+Pleiku|5|Trung|Phố núi cao nguyên Gia Lai|
+Biên Hòa|5|Nam|Thành phố công nghiệp lịch sử bên sông Đồng Nai|
+Thủ Đức|5|Nam|Thành phố sáng tạo phía Đông TP.HCM|
+Vinh|5|Trung|Thành phố Đỏ bên dòng sông Lam|
+Móng Cái|5|Bắc|Thành phố địa đầu biên giới Đông Bắc|
+Điện Biên Phủ|5|Bắc|Thành phố lịch sử lòng chảo Mường Thanh|
+Hạ Long|5|Bắc|Thành phố di sản bên bờ vịnh kỳ quan|
+Cẩm Phả|15|Bắc|Thành phố vùng than Quảng Ninh|
+Uông Bí|15|Bắc|Thành phố cửa ngõ non thiêng Yên Tử|
+Tam Kỳ|15|Trung|Tỉnh lỵ Quảng Nam bên hồ Phú Ninh|
+Tuy Hòa|15|Trung|Thành phố tháp Nhạn bên cửa biển Đà Rằng|
+Phan Rang - Tháp Chàm|15|Trung|Thành phố nắng gió tỉnh Ninh Thuận|Phan Rang
+Bảo Lộc|15|Trung|Thủ phủ trà B'Lao của Lâm Đồng|
+Cam Ranh|15|Trung|Thành phố vịnh nước sâu Khánh Hòa|
+Châu Đốc|15|Nam|Thành phố biên giới bên núi Sam An Giang|
+Hà Tiên|15|Nam|Đất thơ Tao Đàn Chiêu Anh Các bên vịnh Thái Lan|
+Rạch Giá|15|Nam|Thành phố biển lấn biển tỉnh Kiên Giang|
+Mỹ Tho|15|Nam|Đô thị cổ bên bờ sông Tiền|
+Sa Đéc|15|Nam|Thành phố hoa bên dòng Sa Giang|
+Cao Lãnh|15|Nam|Thành phố thủ phủ đất sen hồng Đồng Tháp|
+Long Xuyên|15|Nam|Đô thị sầm uất bên bờ sông Hậu|
+Tam Đảo|15|Bắc|Thị trấn mờ sương trên dãy núi Tam Đảo|
+Mộc Châu|15|Bắc|Thảo nguyên xanh mát của Sơn La|
+Mai Châu|15|Bắc|Thung lũng bản Lác yên bình ở Hòa Bình|
+Đồng Văn|15|Bắc|Thị trấn cổ giữa cao nguyên đá Hà Giang|
+Mèo Vạc|30|Bắc|Vùng biên viễn hùng vĩ bên đèo Mã Pí Lèng|
+Hoàng Su Phì|30|Bắc|Kỳ quan ruộng bậc thang phía Tây Hà Giang|
+Mù Cang Chải|15|Bắc|Danh thắng ruộng bậc thang bậc nhất Yên Bái|
+Bắc Hà|30|Bắc|Cao nguyên trắng nổi tiếng phiên chợ vùng cao|
+Bình Liêu|30|Bắc|Sống lưng khủng long nơi biên giới Quảng Ninh|
+Pù Luông|30|Trung|Thung lũng ruộng bậc thang xanh mướt Thanh Hóa|
+Măng Đen|30|Trung|Đà Lạt thứ hai giữa rừng thông Kon Tum|
+Buôn Đôn|30|Trung|Vùng đất huyền thoại thuần dưỡng voi rừng|
+Đất Mũi|15|Nam|Mảnh đất cực Nam thiêng liêng của Tổ quốc|Mũi Cà Mau
+Cần Giờ|15|Nam|Khu dự trữ sinh quyển rừng ngập mặn TP.HCM|Rừng ngập mặn Cần Giờ
+Quần đảo Trường Sa|15|Biển Đảo|Quần đảo tiền tiêu thiêng liêng giữa Biển Đông|Trường Sa
+Quần đảo Hoàng Sa|15|Biển Đảo|Quần đảo máu thịt của Việt Nam giữa Biển Đông|Hoàng Sa
+Đảo Phú Quốc|5|Biển Đảo|Đảo Ngọc lớn nhất Việt Nam tại Kiên Giang|Phú Quốc,Đảo Ngọc
+Côn Đảo|15|Biển Đảo|Quần đảo lịch sử và thiên đường biển Bà Rịa - Vũng Tàu|Quần đảo Côn Sơn
+Đảo Cát Bà|15|Biển Đảo|Hòn ngọc vịnh Bắc Bộ thuộc Hải Phòng|Cát Bà
+Đảo Lý Sơn|15|Biển Đảo|Vương quốc tỏi và dấu tích núi lửa Quảng Ngãi|Lý Sơn,Cù Lao Ré
+Đảo Bạch Long Vĩ|60|Biển Đảo|Đảo xa bờ nhất vịnh Bắc Bộ của Hải Phòng|Bạch Long Vĩ
+Đảo Cô Tô|15|Biển Đảo|Quần đảo xanh ngọc vùng biển Quảng Ninh|Cô Tô
+Đảo Quan Lạn|30|Biển Đảo|Hòn đảo hoang sơ trên vịnh Bái Tử Long|Quan Lạn
+Đảo Minh Châu|30|Biển Đảo|Bãi cát trắng mịn như kem ở Vân Đồn|Minh Châu
+Đảo Tuần Châu|15|Biển Đảo|Cửa ngõ du lịch vịnh Hạ Long|Tuần Châu
+Đảo Cái Bầu|60|Biển Đảo|Hòn đảo lớn nhất huyện Vân Đồn Quảng Ninh|Cái Bầu
+Đảo Ngọc Vừng|60|Biển Đảo|Hòn đảo bình yên giữa vịnh Bái Tử Long|Ngọc Vừng
+Đảo Vĩnh Thực|100|Biển Đảo|Hòn đảo biên giới ở Móng Cái Quảng Ninh|Vĩnh Thực
+Đảo Cái Chiên|60|Biển Đảo|Đảo xanh hoang sơ huyện Hải Hà Quảng Ninh|Cái Chiên
+Đảo Ti Tốp|30|Biển Đảo|Hòn đảo ngắm toàn cảnh vịnh Hạ Long từ trên cao|Ti Tốp
+Đảo Cát Hải|30|Biển Đảo|Hòn đảo cửa ngõ ra quần đảo Cát Bà|Cát Hải
+Đảo Hòn Dấu|30|Biển Đảo|Hòn đảo nhỏ có ngọn hải đăng trăm tuổi ở Đồ Sơn|Hòn Dấu
+Đảo Cồn Cỏ|60|Biển Đảo|Đảo anh hùng tiền tiêu vùng biển Quảng Trị|Cồn Cỏ
+Cù Lao Chàm|15|Biển Đảo|Khu dự trữ sinh quyển thế giới ngoài khơi Hội An|Đảo Cù Lao Chàm
+Đảo Tam Hải|60|Biển Đảo|Xã đảo yên bình với ghềnh Bàn Than ở Quảng Nam|Tam Hải
+Đảo Bé Lý Sơn|30|Biển Đảo|Đảo An Bình nước trong vắt cạnh đảo Lớn Lý Sơn|Đảo Bé,Đảo An Bình
+Đảo Kỳ Co|15|Biển Đảo|Thiên đường biển nước hai màu ở Quy Nhơn|Kỳ Co,Bãi Kỳ Co
+Cù Lao Xanh|30|Biển Đảo|Hòn ngọc xanh của biển Bình Định|Đảo Vân Phi
+Đảo Hòn Khô|30|Biển Đảo|Hòn đảo có con đường đi bộ giữa biển ở Nhơn Hải|Hòn Khô
+Đảo Điệp Sơn|30|Biển Đảo|Cụm đảo nổi tiếng với con đường cát xuyên biển|Điệp Sơn
+Đảo Bình Ba|30|Biển Đảo|Đảo tôm hùm nổi tiếng vịnh Cam Ranh|Bình Ba
+Đảo Bình Hưng|30|Biển Đảo|Hòn ngọc thô nước trong nhìn thấy đáy ở Cam Ranh|Bình Hưng
+Đảo Hòn Tre|15|Biển Đảo|Hòn đảo lớn nhất vịnh Nha Trang|Hòn Tre
+Đảo Hòn Mun|30|Biển Đảo|Khu bảo tồn biển đa dạng sinh học ở Nha Trang|Hòn Mun
+Đảo Hòn Tằm|30|Biển Đảo|Đảo nghỉ dưỡng xanh mát trên vịnh Nha Trang|Hòn Tằm
+Đảo Yến Hòn Nội|60|Biển Đảo|Hòn đảo có bãi tắm đôi độc nhất vô nhị ở Khánh Hòa|Hòn Nội
+Đảo Hòn Khói|100|Biển Đảo|Vùng bán đảo và cánh đồng muối Ninh Hòa|Hòn Khói
+Đảo Phú Quý|30|Biển Đảo|Hòn đảo trù phú ngoài khơi Phan Thiết Bình Thuận|Phú Quý,Cù Lao Thu
+Cù Lao Câu|60|Biển Đảo|Hòn đảo đá kỳ thú ngoài khơi Tuy Phong Bình Thuận|Đảo Hòn Cau Bình Thuận
+Đảo Hòn Bà Vũng Tàu|30|Biển Đảo|Ngôi miếu nhỏ giữa biển khi thủy triều rút ở Vũng Tàu|Đảo Hòn Bà
+Đảo Bảy Cạnh|60|Biển Đảo|Đảo bảo tồn rùa biển lớn thứ hai ở Côn Đảo|Hòn Bảy Cạnh
+Đảo Hòn Cau Côn Đảo|100|Biển Đảo|Hòn đảo xanh nguyên sơ thuộc quần đảo Côn Đảo|Hòn Cau
+Quần đảo Nam Du|30|Biển Đảo|Quần đảo hoang sơ tuyệt đẹp ở Kiên Giang|Nam Du
+Quần đảo Hải Tặc|60|Biển Đảo|Quần đảo gắn với truyền thuyết cướp biển Hà Tiên|Đảo Hải Tặc
+Quần đảo Bà Lụa|60|Biển Đảo|Vịnh Hạ Long phương Nam của Kiên Giang|Bà Lụa
+Đảo Hòn Sơn|30|Biển Đảo|Hòn đảo có đỉnh Ma Thiên Lãnh giữa vịnh Thái Lan|Hòn Sơn,Hòn Sơn Rái
+Đảo Hòn Nghệ|100|Biển Đảo|Hòn đảo yên bình với tượng Phật cao 20m ở Kiên Lương|Hòn Nghệ
+Đảo Thổ Chu|100|Biển Đảo|Quần đảo tiền tiêu cực Tây Nam của Tổ quốc|Thổ Chu,Thổ Châu
+Đảo Hòn Khoai|100|Biển Đảo|Cụm đảo lịch sử gắn với khởi nghĩa Phan Ngọc Hiển ở Cà Mau|Hòn Khoai
+Đảo Hòn Chuối|100|Biển Đảo|Đảo tiền tiêu nhỏ bé vùng biển Trần Văn Thời Cà Mau|Hòn Chuối
+Đảo Hòn Mê|100|Biển Đảo|Cụm đảo tiền tiêu ngoài khơi Nghi Sơn Thanh Hóa|Hòn Mê
+Đảo Hòn Ngư|100|Biển Đảo|Cặp đảo song sinh trước bãi biển Cửa Lò Nghệ An|Hòn Ngư
+Đảo Mắt|100|Biển Đảo|Hòn đảo tiền tiêu ngoài khơi vùng biển Nghệ An|Hòn Mắt
+Đảo Trường Sa Lớn|100|Biển Đảo|Trung tâm hành chính của quần đảo Trường Sa|Trường Sa Lớn
+Đảo Song Tử Tây|100|Biển Đảo|Hòn đảo cực Bắc của quần đảo Trường Sa|Song Tử Tây
+Đảo Sinh Tồn|100|Biển Đảo|Hòn đảo tiền tiêu kiên cường giữa Trường Sa|Sinh Tồn
+Đảo Nam Yết|100|Biển Đảo|Hòn đảo rợp bóng dừa xanh giữa quần đảo Trường Sa|Nam Yết
+Đảo Sơn Ca|100|Biển Đảo|Hòn đảo chim ca giữa cụm Sinh Tồn Trường Sa|Sơn Ca
+Đảo An Bang|100|Biển Đảo|Hòn đảo sóng lớn bậc nhất quần đảo Trường Sa|An Bang
+Đảo Phan Vinh|100|Biển Đảo|Hòn đảo mang tên người anh hùng tàu Không số|Phan Vinh
+Đảo Tiên Nữ|100|Biển Đảo|Điểm đóng quân cực Đông của Việt Nam tại Trường Sa|Tiên Nữ
+Đảo Phú Lâm|100|Biển Đảo|Đảo lớn nhất thuộc quần đảo Hoàng Sa|Phú Lâm
+Đảo Tri Tôn|100|Biển Đảo|Hòn đảo cực Nam của quần đảo Hoàng Sa|Tri Tôn
+Bán đảo Sơn Trà|15|Trung|Lá phổi xanh ôm trọn vịnh Đà Nẵng|Sơn Trà
+Đỉnh Fansipan|5|Bắc|Nóc nhà Đông Dương cao 3.143m tại Lào Cai|Fansipan,Phan Xi Păng
+Đỉnh Kỳ Quan San|60|Bắc|Nóc nhà thứ tư Việt Nam (3.046m) với biển mây kỳ vĩ|Kỳ Quan San,Bạch Mộc Lương Tử
+Đỉnh Pu Ta Leng|60|Bắc|Đỉnh núi cao thứ ba Việt Nam (3.049m) rực rỡ đỗ quyên|Pu Ta Leng
+Đỉnh Phu Si Lung|100|Bắc|Nóc nhà biên giới Lai Châu cao 3.083m đầy thử thách|Phu Si Lung,Pu Si Lung
+Đỉnh Tà Xùa|30|Bắc|Thiên đường săn mây và sống lưng khủng long Sơn La|Tà Xùa
+Đỉnh Tà Chì Nhù|60|Bắc|Thiên đường hoa chi pâu tím trên độ cao 2.979m|Tà Chì Nhù
+Đỉnh Nhìu Cồ San|60|Bắc|Đỉnh sừng trâu hùng vĩ giữa đại ngàn Bát Xát|Nhìu Cồ San
+Đỉnh Lảo Thẩn|60|Bắc|Nóc nhà Y Tý săn mây đón bình minh tuyệt đẹp|Lảo Thẩn
+Đỉnh Ngũ Chỉ Sơn|60|Bắc|Năm ngón tay đá sừng sững giữa mây trời Sa Pa|Ngũ Chỉ Sơn
+Đỉnh Lùng Cúng|100|Bắc|Đỉnh núi hoang sơ bậc nhất vùng Mù Cang Chải|Lùng Cúng
+Đỉnh Nam Kang Ho Tao|100|Bắc|Cung trekking hiểm trở bậc nhất dãy Hoàng Liên Sơn|Nam Kang Ho Tao
+Đỉnh Khang Su Văn|100|Bắc|Đỉnh núi biên giới cao nhất tỉnh Lai Châu|Khang Su Văn
+Đỉnh Tây Côn Lĩnh|60|Bắc|Nóc nhà Đông Bắc linh thiêng của tỉnh Hà Giang|Tây Côn Lĩnh
+Đỉnh Chiêu Lầu Thi|60|Bắc|Chín tầng thang mây ở Hoàng Su Phì Hà Giang|Chiêu Lầu Thi
+Đỉnh Mẫu Sơn|30|Bắc|Vùng núi cao quanh năm mây phủ ở Lạng Sơn|Mẫu Sơn
+Núi Yên Tử|15|Bắc|Đất tổ Thiền phái Trúc Lâm tại Quảng Ninh|Yên Tử,Đỉnh Yên Tử
+Núi Ba Vì|15|Bắc|Ngọn núi thiêng Tản Viên Sơn trấn giữ phía Tây Hà Nội|Ba Vì
+Núi Tản Viên|60|Bắc|Đỉnh núi gắn với truyền thuyết Sơn Tinh - Thủy Tinh|Tản Viên
+Núi Hàm Lợn|30|Bắc|Nóc nhà Sóc Sơn điểm cắm trại quen thuộc gần Hà Nội|Hàm Lợn
+Núi Trầm|60|Bắc|Cao nguyên đá thu nhỏ ngay ngoại thành Chương Mỹ|
+Núi Bài Thơ|30|Bắc|Ngọn núi đá vôi lưu dấu thơ vua Lê Thánh Tông bên vịnh Hạ Long|Bài Thơ
+Núi Non Nước|30|Bắc|Ngọn núi Dục Thúy Sơn bên ngã ba sông Đáy Ninh Bình|
+Núi Hồng Lĩnh|30|Trung|Biểu tượng núi Hồng sông Lam của đất Hà Tĩnh|Hồng Lĩnh
+Núi Ngự Bình|30|Trung|Bức bình phong thiên nhiên của kinh thành Huế|Ngự Bình
+Núi Bạch Mã|30|Trung|Đỉnh núi quanh năm mát mẻ giữa Huế và Đà Nẵng|Bạch Mã
+Ngũ Hành Sơn|15|Trung|Năm ngọn núi Kim Mộc Thủy Hỏa Thổ ở Đà Nẵng|Non Nước Đà Nẵng
+Núi Bà Nà|15|Trung|Đỉnh núi chúa khí hậu bốn mùa trong một ngày ở Đà Nẵng|Bà Nà
+Đỉnh Bàn Cờ|60|Trung|Điểm cao trên bán đảo Sơn Trà ngắm trọn Đà Nẵng|
+Đỉnh Ngọc Linh|60|Trung|Nóc nhà Tây Nguyên nơi sinh trưởng sâm quý quốc bảo|Ngọc Linh,Núi Ngọc Linh
+Núi lửa Chư Đăng Ya|30|Trung|Miệng núi lửa triệu năm rực vàng hoa dã quỳ ở Gia Lai|Chư Đăng Ya
+Đỉnh Chư Yang Sin|60|Trung|Nóc nhà tỉnh Đắk Lắk hùng vĩ giữa đại ngàn|Chư Yang Sin
+Đỉnh Langbiang|15|Trung|Nóc nhà cao nguyên Đà Lạt gắn với chuyện tình huyền thoại|Langbiang,Núi Lang Biang
+Đỉnh Bidoup|60|Trung|Đỉnh núi cao nhất tỉnh Lâm Đồng (2.287m)|Bidoup
+Núi Bà Đen|15|Nam|Nóc nhà Nam Bộ cao 986m tại Tây Ninh|Bà Đen
+Núi Chứa Chan|60|Nam|Ngọn núi cao thứ hai Nam Bộ tại Đồng Nai|Chứa Chan,Núi Gia Lào
+Núi Bà Rá|30|Nam|Ngọn núi biểu tượng của vùng đất Bình Phước|Bà Rá
+Núi Tà Cú|30|Nam|Ngọn núi có tượng Phật nhập niết bàn dài 49m ở Bình Thuận|Tà Cú
+Núi Cấm|30|Nam|Ngọn núi cao nhất vùng Thất Sơn An Giang|Thiên Cấm Sơn
+Núi Sam|30|Nam|Ngọn núi linh thiêng tại Châu Đốc An Giang|
+Núi Sập|60|Nam|Ngọn núi đẹp vùng Thoại Sơn An Giang|
+Núi Thị Vải|60|Nam|Ngọn núi danh thắng gắn với thiền viện ở Phú Mỹ|Thị Vải
+Núi Dinh|60|Nam|Dãy núi xanh mát với nhiều suối đá ở Bà Rịa|
+Núi Pha Luông|60|Bắc|Nóc nhà Mộc Châu sừng sững nơi biên giới Việt - Lào|Pha Luông
+Cao nguyên đá Đồng Văn|15|Bắc|Công viên địa chất toàn cầu UNESCO đầu tiên tại Việt Nam|Cao nguyên Đồng Văn
+Cao nguyên Mộc Châu|15|Bắc|Cao nguyên xanh mướt đồi chè và mùa hoa mận trắng|
+Cao nguyên Sìn Hồ|60|Bắc|Nóc nhà của Lai Châu bồng bềnh trong mây|Sìn Hồ
+Cao nguyên Lâm Viên|30|Trung|Cao nguyên ôn đới ôm trọn thành phố Đà Lạt|Lâm Viên
+Cao nguyên Di Linh|60|Trung|Vùng cao nguyên cà phê trù phú tỉnh Lâm Đồng|Di Linh
+Cao nguyên M'Nông|60|Trung|Vùng cao nguyên hùng vĩ của tỉnh Đắk Nông|M'Nông
+Cao nguyên Vân Hòa|100|Trung|Cao nguyên sương mù được ví như Đà Lạt của Phú Yên|Vân Hòa
+Đèo Hải Vân|15|Trung|Thiên hạ đệ nhất hùng quan nối Huế và Đà Nẵng|Hải Vân
+Đèo Mã Pí Lèng|15|Bắc|Vua của các cung đèo Việt Nam trên con đường Hạnh Phúc|Mã Pí Lèng,Mã Pì Lèng
+Đèo Ô Quy Hồ|30|Bắc|Cung đèo dài và hùng vĩ nối Lào Cai với Lai Châu|Ô Quy Hồ
+Đèo Khau Phạ|30|Bắc|Cung đèo sừng trời uốn lượn qua ruộng bậc thang Yên Bái|Khau Phạ
+Đèo Pha Đin|30|Bắc|Cung đèo lịch sử ranh giới giữa Sơn La và Điện Biên|Pha Đin
+Đèo Đá Trắng|60|Bắc|Con đèo phủ trắng đá vôi như tuyết ở Hòa Bình|Đèo Thung Khe,Thung Khe
+Đèo Ngang|60|Trung|Con đèo đi vào thơ Bà Huyện Thanh Quan nối Hà Tĩnh - Quảng Bình|
+Đèo Cả|30|Trung|Con đèo hiểm trở nối hai tỉnh Phú Yên và Khánh Hòa|
+Đèo Cù Mông|60|Trung|Cung đèo uốn lượn ranh giới Bình Định và Phú Yên|Cù Mông
+Đèo Ngoạn Mục|60|Trung|Con đèo dốc đứng nối Ninh Thuận lên cao nguyên Đà Lạt|Ngoạn Mục,Đèo Sông Pha
+Đèo Prenn|30|Trung|Cửa ngõ rừng thông thơ mộng dẫn vào trung tâm Đà Lạt|Prenn
+Đèo Bảo Lộc|30|Trung|Cung đèo huyền thoại nối Đông Nam Bộ lên cao nguyên Lâm Đồng|Bảo Lộc
+Đèo Violăk|100|Trung|Cung đèo mây phủ nối Quảng Ngãi và Kon Tum|Violăk
+Đèo Lò Xo|100|Trung|Cung đèo Trường Sơn hiểm trở nối Quảng Nam và Kon Tum|Lò Xo
+Đèo Gia Bắc|100|Trung|Con đèo xuyên rừng nối Phan Thiết lên Di Linh|Gia Bắc
+Vịnh Hạ Long|1|Bắc|Di sản thiên nhiên thế giới với hàng nghìn đảo đá vôi kỳ vĩ|Vịnh Ha Long
+Vịnh Lan Hạ|15|Bắc|Vịnh biển xanh ngọc bích phía Đông đảo Cát Bà|Lan Hạ
+Vịnh Bái Tử Long|15|Bắc|Vùng vịnh hoang sơ tuyệt đẹp phía Đông Bắc Hạ Long|Bái Tử Long
+Vịnh Lăng Cô|15|Trung|Một trong những vịnh biển đẹp nhất thế giới ở Huế|Lăng Cô
+Vịnh Vũng Rô|100|Trung|Vịnh biển lịch sử gắn với đường Hồ Chí Minh trên biển ở Phú Yên|Vũng Rô
+Vịnh Xuân Đài|60|Trung|Vịnh biển thơ mộng dưới chân đèo Cù Mông Phú Yên|Xuân Đài
+Vịnh Vân Phong|60|Trung|Vịnh biển hoang sơ rộng lớn phía Bắc Khánh Hòa|Vân Phong
+Vịnh Ninh Vân|60|Trung|Vịnh biển biệt lập tuyệt đẹp ở Ninh Hòa Khánh Hòa|Ninh Vân
+Vịnh Nha Trang|15|Trung|Vịnh biển nổi tiếng với hệ thống đảo san hô rực rỡ|
+Vịnh Cam Ranh|30|Trung|Vịnh biển nước sâu kín gió bậc nhất Đông Nam Á|Bán đảo Cam Ranh
+Vịnh Vĩnh Hy|30|Trung|Vịnh biển xanh ngắt tựa bức tranh sơn thủy ở Ninh Thuận|Vĩnh Hy
+Biển Trà Cổ|30|Bắc|Bãi biển trữ tình đầu tiên nơi địa đầu Móng Cái|Trà Cổ
+Biển Đồ Sơn|15|Bắc|Khu nghỉ mát biển lâu đời nổi tiếng của Hải Phòng|Đồ Sơn
+Biển Cát Cò|30|Bắc|Cụm bãi tắm xanh trong nép bên vách núi Cát Bà|Cát Cò
+Biển Vô Cực Thái Bình|30|Bắc|Bãi biển phản chiếu bầu trời như gương ở Thái Thụy|Biển Quang Lang
+Biển Quất Lâm|30|Bắc|Bãi biển nổi tiếng của huyện Giao Thủy Nam Định|Quất Lâm
+Biển Hải Thịnh|30|Bắc|Bãi biển Thịnh Long yên bình ở Hải Hậu Nam Định|Hải Thịnh
+Biển Sầm Sơn|15|Trung|Bãi biển sôi động nổi tiếng bậc nhất xứ Thanh|Sầm Sơn
+Biển Hải Tiến|60|Trung|Bãi biển hoang sơ dài 12km ở Hoằng Hóa Thanh Hóa|Hải Tiến
+Biển Cửa Lò|15|Trung|Bãi biển cát trắng mịn nổi tiếng của Nghệ An|Cửa Lò
+Biển Thiên Cầm|30|Trung|Bãi biển hình cánh cung đàn trời của Hà Tĩnh|Thiên Cầm
+Biển Nhật Lệ|30|Trung|Bãi biển thơ mộng bên cửa sông Nhật Lệ Đồng Hới|Nhật Lệ
+Biển Đá Nhảy|30|Trung|Bãi biển độc đáo với quần thể đá muôn hình ở Quảng Bình|Đá Nhảy
+Biển Cửa Tùng|60|Trung|Nữ hoàng của các bãi tắm vùng Vĩnh Linh Quảng Trị|Cửa Tùng
+Biển Thuận An|30|Trung|Bãi biển quen thuộc gần trung tâm thành phố Huế|Thuận An
+Biển Cảnh Dương|60|Trung|Bãi biển cắm trại tuyệt đẹp gần chân đèo Hải Vân Huế|Cảnh Dương
+Biển Mỹ Khê|15|Trung|Một trong những bãi biển quyến rũ nhất hành tinh ở Đà Nẵng|Mỹ Khê
+Biển Non Nước|30|Trung|Bãi biển trải dài dưới chân danh thắng Ngũ Hành Sơn|
+Biển An Bàng|30|Trung|Bãi biển yên bình top đầu châu Á gần phố cổ Hội An|An Bàng
+Biển Cửa Đại|30|Trung|Bãi biển nổi tiếng của đô thị cổ Hội An|Cửa Đại
+Biển Tam Thanh|60|Trung|Bãi biển gắn với làng bích họa Tam Kỳ Quảng Nam|Tam Thanh
+Biển Sa Huỳnh|30|Trung|Bãi biển cát vàng gắn với nền văn hóa cổ Sa Huỳnh|Sa Huỳnh
+Biển Bãi Xép|60|Trung|Phim trường Hoa vàng trên cỏ xanh tuyệt đẹp ở Phú Yên|Bãi Xép
+Biển Dốc Lết|30|Trung|Bãi biển cát trắng thoải nông ở Ninh Hòa Khánh Hòa|Dốc Lết
+Biển Bãi Dài|30|Trung|Bãi biển nguyên sơ trải dài từ Cam Lâm đến Nha Trang|Bãi Dài
+Biển Ninh Chữ|30|Trung|Bãi biển hình vòng cung thơ mộng của Ninh Thuận|Ninh Chữ
+Biển Cà Ná|30|Trung|Bãi biển giao hòa giữa núi đá và đại dương ở Ninh Thuận|Cà Ná
+Biển Mũi Né|15|Trung|Thủ phủ resort nổi tiếng với đồi cát bay Bình Thuận|Mũi Né
+Biển Lagi|30|Trung|Vùng biển bình yên với mũi Kê Gà và Dinh Thầy Thím|La Gi
+Biển Hồ Tràm|30|Nam|Dải biển nguyên sơ giữa Long Hải và Bình Châu|Hồ Tràm
+Biển Hồ Cốc|30|Nam|Bãi biển hoang sơ thơ mộng sát rừng nguyên sinh Xuyên Mộc|Hồ Cốc
+Biển Long Hải|30|Nam|Bãi biển thanh bình dưới chân đèo Nước Ngọt Bà Rịa|Long Hải
+Bãi Sao Phú Quốc|100|Biển Đảo|Bãi biển cát trắng mịn như kem nổi tiếng nhất Phú Quốc|Bãi Sao
+Bãi Trường|60|Biển Đảo|Bãi biển dài nhất Phú Quốc ngắm hoàng hôn tuyệt đẹp|
+Biển Mũi Nai|60|Nam|Bãi biển cát nâu độc đáo tại thành phố Hà Tiên|Mũi Nai
+Mũi Đôi|100|Trung|Cực Đông trên đất liền đón ánh bình minh đầu tiên Việt Nam|Mũi Đại Lãnh,Mũi Điện
+Mũi Nghinh Phong|100|Nam|Mũi đất vươn ra biển với Cổng Trời nổi tiếng Vũng Tàu|Nghinh Phong
+Mũi Kê Gà|30|Trung|Mũi đất đá hoa cương độc đáo ở Hàm Thuận Nam|Kê Gà
+Mũi Dinh|100|Trung|Mũi đất hoang sơ với tiểu sa mạc cát trắng ở Ninh Thuận|
+Mũi Vi Rồng|100|Trung|Ghềnh đá hình rồng vươn ra biển ở Phù Mỹ Bình Định|Vi Rồng
+Gành Đá Đĩa|15|Trung|Kỳ quan đá bazan xếp chồng độc nhất vô nhị ở Phú Yên|Ghềnh Đá Đĩa
+Ghềnh Ráng Tiên Sa|30|Trung|Quần thể bãi đá trứng và mộ thi sĩ Hàn Mặc Tử ở Quy Nhơn|Ghềnh Ráng
+Eo Gió|30|Trung|Eo biển hút gió kỳ vĩ tại bán đảo Phương Mai Quy Nhơn|
+Hòn Chồng|30|Trung|Quần thể đá xếp chồng tự nhiên bên bờ biển Nha Trang|
+Hòn Trống Mái|30|Bắc|Biểu tượng du lịch nổi tiếng giữa vịnh Hạ Long|Hòn Gà Chọi
+Hòn Phụ Tử|100|Nam|Danh thắng biểu tượng vùng biển Kiên Lương Kiên Giang|
+Phá Tam Giang|60|Trung|Hệ đầm phá nước lợ lớn nhất Đông Nam Á ở Huế|Đầm phá Tam Giang
+Đầm Lập An|60|Trung|Tuyệt tình cốc dưới chân đèo Hải Vân ở Lăng Cô|Lập An
+Đầm Ô Loan|60|Trung|Đầm nước lợ nổi tiếng với đặc sản sò huyết ở Phú Yên|Ô Loan
+Đầm Vân Long|30|Bắc|Vịnh không sóng và khu bảo tồn voọc mông trắng Ninh Bình|Vân Long
+Hang Sơn Đoòng|15|Trung|Hang động tự nhiên lớn nhất thế giới tại Quảng Bình|Sơn Đoòng
+Động Phong Nha|15|Trung|Kỳ quan đệ nhất động với dòng sông ngầm tuyệt mỹ|Phong Nha
+Động Thiên Đường|15|Trung|Hoàng cung trong lòng đất dài hơn 31km ở Quảng Bình|Thiên Đường
+Hang Én|60|Trung|Hang động lớn thứ ba thế giới trên đường vào Sơn Đoòng|
+Hang Va|100|Trung|Hang động nổi tiếng với hệ thống tháp nón thạch nhũ độc đáo|
+Hệ thống hang động Tú Làn|100|Trung|Quần thể hang động nguyên sơ kỳ vĩ ở Minh Hóa Quảng Bình|Tú Làn,Hang Tú Làn
+Hang Tối|60|Trung|Điểm khám phá hang động kết hợp tắm bùn tự nhiên ở Phong Nha|
+Động Tiên Sơn|30|Trung|Động khô kỳ ảo nằm ngay phía trên động Phong Nha|Tiên Sơn
+Hang Sửng Sốt|30|Bắc|Hang động rộng và đẹp bậc nhất trên đảo Bồ Hòn Hạ Long|Sửng Sốt
+Động Thiên Cung|30|Bắc|Hang động lộng lẫy nhũ đá gần hang Đầu Gỗ vịnh Hạ Long|Thiên Cung
+Hang Đầu Gỗ|30|Bắc|Hang động gắn với truyền thuyết cọc gỗ Bạch Đằng ở Hạ Long|Đầu Gỗ
+Hang Luồn|60|Bắc|Hang xuyên thủy nổi tiếng chèo thuyền nan ở vịnh Hạ Long|
+Động Tam Thanh|30|Bắc|Danh thắng đệ nhất bát cảnh xứ Lạng|
+Động Nhị Thanh|60|Bắc|Hang động ghi dấu bút tích danh nhân Ngô Thì Sĩ ở Lạng Sơn|Nhị Thanh
+Động Ngườm Ngao|30|Bắc|Hang động thạch nhũ kỳ ảo gần thác Bản Giốc Cao Bằng|Ngườm Ngao
+Động Hua Mạ|60|Bắc|Hang động kỳ vĩ bên hồ Ba Bể Bắc Kạn|Hua Mạ
+Hang Pác Bó|15|Bắc|Cội nguồn cách mạng bên suối Lê-nin và núi Các Mác|Pác Bó
+Hang Múa|15|Bắc|Điểm ngắm toàn cảnh Tam Cốc từ đỉnh núi Ngọa Long|
+Động Am Tiên|60|Bắc|Tuyệt tình cốc non nước hữu tình giữa cố đô Hoa Lư|Am Tiên,Tuyệt Tình Cốc Ninh Bình
+Động Từ Thức|100|Trung|Hang động gắn với truyền thuyết Từ Thức gặp tiên ở Nga Sơn|Từ Thức
+Động Pu Sam Cáp|60|Bắc|Quần thể hang động được mệnh danh Tây Bắc đệ nhất động|Pu Sam Cáp
+Hang Rái|30|Trung|Thềm san hô cổ độc đáo bên vịnh Vĩnh Hy Ninh Thuận|
+Thác Bản Giốc|15|Bắc|Thác nước biên giới hùng vĩ và đẹp bậc nhất Việt Nam|Bản Giốc
+Thác Dải Yếm|30|Bắc|Dải lụa trắng mềm mại giữa cao nguyên Mộc Châu|Dải Yếm
+Thác Bạc|60|Bắc|Ngọn thác trắng xóa nổi tiếng trên đường lên đèo Ô Quy Hồ|
+Thác Tình Yêu|60|Bắc|Ngọn thác thơ mộng bắt nguồn từ đỉnh Fansipan Sa Pa|
+Thác Tác Tình|60|Bắc|Ngọn thác huyền thoại dưới chân dãy Hoàng Liên ở Tam Đường|Tác Tình
+Thác Mây|100|Trung|Thác nước chín bậc tình yêu kỳ thú ở Thạch Thành Thanh Hóa|
+Thác Hiêu|60|Trung|Con thác róc rách giữa khu bảo tồn Pù Luông Thanh Hóa|
+Thác K50|100|Trung|Thác Hang Én hùng vĩ giữa rừng Kon Chư Răng Gia Lai|Thác Hang Én Gia Lai
+Thác Dray Nur|30|Trung|Ngọn thác hùng vĩ bậc nhất trên dòng sông Sêrêpốk|Dray Nur
+Thác Dray Sáp|30|Trung|Thác Khói huyền thoại của đại ngàn Đắk Nông|Dray Sáp
+Thác Pongour|30|Trung|Nam thiên đệ nhất thác bảy tầng đá ở Đức Trọng Lâm Đồng|Pongour
+Thác Datanla|30|Trung|Thác nước nổi tiếng với đường trượt máng xuyên rừng ở Đà Lạt|Datanla
+Thác Cam Ly|60|Trung|Ngọn thác đi vào thi ca ngay giữa lòng Đà Lạt|Cam Ly
+Thác Voi|100|Trung|Thác Liêng Rơwoa hùng vĩ ở thị trấn Nam Ban Lâm Đồng|
+Thác Đambri|30|Trung|Ngọn thác cao hơn 60m kỳ vĩ tại Bảo Lộc Lâm Đồng|Đambri,Đamb'ri
+Thác Yang Bay|100|Trung|Thác nước giữa rừng nguyên sinh Khánh Vĩnh Khánh Hòa|Yang Bay
+Hồ Hoàn Kiếm|5|Bắc|Trái tim của thủ đô Hà Nội gắn với truyền thuyết trả gươm|Hồ Gươm
+Hồ Tây|5|Bắc|Hồ nước tự nhiên lớn nhất nội thành Hà Nội|
+Hồ Ba Bể|15|Bắc|Hồ nước ngọt tự nhiên trên núi lớn nhất Việt Nam|Ba Bể
+Hồ Thác Bà|30|Bắc|Hạ Long trên núi của tỉnh Yên Bái|Thác Bà
+Hồ Núi Cốc|30|Bắc|Vùng hồ huyền thoại câu chuyện tình Công - Cốc ở Thái Nguyên|Núi Cốc
+Hồ Đại Lải|60|Bắc|Hồ nước xanh mát dưới chân dãy Tam Đảo Vĩnh Phúc|Đại Lải
+Hồ Hòa Bình|30|Bắc|Vùng lòng hồ sông Đà hùng vĩ như vịnh Hạ Long trên cạn|
+Hồ Thang Hen|30|Bắc|Hồ nước xanh ngọc bích giữa núi đá Trà Lĩnh Cao Bằng|Thang Hen
+Hồ Na Hang|30|Bắc|Vùng hồ non nước hữu tình nơi hội tụ sông Gâm và sông Năng|Na Hang
+Hồ Tuyền Lâm|30|Trung|Hồ nước thơ mộng bao quanh bởi rừng thông Đà Lạt|Tuyền Lâm
+Hồ Xuân Hương|15|Trung|Viên ngọc xanh nằm ngay trung tâm thành phố Đà Lạt|Xuân Hương
+Hồ Tà Đùng|30|Trung|Vịnh Hạ Long của Tây Nguyên với hàng chục hòn đảo nhỏ|Tà Đùng
+Biển Hồ Pleiku|30|Trung|Đôi mắt Pleiku hình thành từ miệng núi lửa cổ|Hồ T'Nưng,T'Nưng
+Hồ Lắk|30|Trung|Hồ nước ngọt tự nhiên lớn nhất Tây Nguyên ở Đắk Lắk|
+Hồ Trị An|30|Nam|Hồ thủy điện rộng lớn điểm cắm trại nổi tiếng Đồng Nai|Trị An
+Hồ Dầu Tiếng|30|Nam|Hồ thủy lợi nhân tạo lớn nhất Việt Nam ở Tây Ninh|Dầu Tiếng
+Sông Nho Quế|15|Bắc|Dòng sông xanh ngọc uốn lượn dưới chân đèo Mã Pí Lèng|Nho Quế
+Hẻm Tu Sản|60|Bắc|Hẻm vực sâu nhất Đông Nam Á trên dòng sông Nho Quế|Tu Sản
+Sông Hương|15|Trung|Dòng sông thơ mộng chảy qua lòng cố đô Huế|
+Sông Hàn|15|Trung|Dòng sông biểu tượng với những cây cầu hiện đại ở Đà Nẵng|
+Sông Hồng|30|Bắc|Dòng sông Mẹ bồi đắp nền văn minh châu thổ Bắc Bộ|
+Sông Đà|30|Bắc|Dòng sông hung bạo và trữ tình của vùng Tây Bắc|
+Sông Mê Kông|30|Nam|Dòng Cửu Long trù phú nuôi dưỡng đồng bằng Nam Bộ|Sông Cửu Long
+Suối Cửa Tử|60|Bắc|Con suối trekking hoang sơ 7 tầng thác ở Đại Từ Thái Nguyên|Cửa Tử
+Suối cá thần Cẩm Lương|30|Trung|Dòng suối kỳ lạ với hàng nghìn cá thần ở Cẩm Thủy Thanh Hóa|Cẩm Lương
+Suối Nước Moọc|60|Trung|Dòng suối xanh ngọc bích mát lạnh giữa rừng Phong Nha|Nước Moọc
+Vườn quốc gia Phong Nha - Kẻ Bàng|15|Trung|Di sản thiên nhiên thế giới hai lần được UNESCO vinh danh|Phong Nha - Kẻ Bàng
+Vườn quốc gia Cúc Phương|15|Bắc|Vườn quốc gia đầu tiên của Việt Nam|Cúc Phương
+Vườn quốc gia Ba Vì|30|Bắc|Rừng nguyên sinh và đền Thượng trên đỉnh Ba Vì|
+Vườn quốc gia Tam Đảo|30|Bắc|Khu rừng đa dạng sinh học trải dài qua ba tỉnh Bắc Bộ|
+Vườn quốc gia Hoàng Liên|60|Bắc|Khu bảo tồn hệ sinh thái núi cao quanh đỉnh Fansipan|Hoàng Liên
+Vườn quốc gia Xuân Thủy|30|Bắc|Khu Ramsar đầu tiên của Đông Nam Á tại Giao Thủy Nam Định|Xuân Thủy
+Vườn quốc gia Bạch Mã|30|Trung|Khu rừng nguyên sinh nối dãy Trường Sơn ra biển ở Huế|
+Vườn quốc gia Yok Đôn|30|Trung|Vườn quốc gia lớn thứ hai Việt Nam nổi tiếng rừng khộp|Yok Đôn
+Vườn quốc gia Cát Tiên|30|Nam|Khu dự trữ sinh quyển rừng nhiệt đới rộng lớn ở Nam Bộ|Nam Cát Tiên,Cát Tiên
+Vườn quốc gia Tràm Chim|30|Nam|Vương quốc sếu đầu đỏ giữa vùng Đồng Tháp Mười|Tràm Chim
+Quần thể danh thắng Tràng An|15|Bắc|Di sản hỗn hợp văn hóa và thiên nhiên thế giới tại Ninh Bình|Tràng An
+Tam Cốc - Bích Động|15|Bắc|Nam thiên đệ nhị động với ba hang xuyên thủy tuyệt đẹp|Tam Cốc,Bích Động
+Rừng tràm Trà Sư|30|Nam|Khu rừng tràm ngập nước xanh mướt bèo tấm ở An Giang|Trà Sư
+Rừng dừa Bảy Mẫu|30|Trung|Miền Tây thu nhỏ giữa lòng phố cổ Hội An|Rừng dừa Cẩm Thanh
+Bàu Trắng|30|Trung|Tiểu sa mạc Sahara bên hồ sen nở rộ ở Bình Thuận|
+Thung lũng Mường Hoa|30|Bắc|Thung lũng ruộng bậc thang và bãi đá cổ kỳ bí ở Sa Pa|Mường Hoa
+Thung lũng Tình Yêu|30|Trung|Danh thắng lãng mạn nổi tiếng bậc nhất Đà Lạt|
+Đồi chè Cầu Đất|100|Trung|Biển mây và đồi chè trăm tuổi của thành phố Đà Lạt|Cầu Đất
+Đồi chè Long Cốc|30|Bắc|Ốc đảo chè xanh mướt hình bát úp ở Tân Sơn Phú Thọ|Long Cốc
+Hoàng thành Thăng Long|5|Bắc|Di sản văn hóa thế giới trung tâm quyền lực nghìn năm Hà Nội|
+Kinh thành Huế|5|Trung|Hoàng cung triều Nguyễn bên bờ Bắc sông Hương|Đại Nội Huế,Hoàng thành Huế
+Thành nhà Hồ|15|Trung|Tòa thành đá độc đáo di sản thế giới tại Vĩnh Lộc Thanh Hóa|
+Thành Cổ Loa|60|Bắc|Tòa thành xoáy trôn ốc kinh đô nước Âu Lạc thời An Dương Vương|Cổ Loa
+Thành cổ Quảng Trị|15|Trung|Chứng tích lịch sử 81 ngày đêm mùa hè đỏ lửa 1972|
+Thành cổ Sơn Tây|60|Bắc|Tòa thành đá ong cổ kính xứ Đoài Hà Nội|
+Thành cổ Điện Hải|60|Trung|Pháo đài phòng thủ lịch sử bên cửa biển Đà Nẵng|Điện Hải
+Thành cổ Diên Khánh|60|Trung|Tòa thành kiến trúc Vauban cổ kính tại Khánh Hòa|Diên Khánh
+Cố đô Hoa Lư|15|Bắc|Kinh đô đầu tiên của nhà nước phong kiến tập quyền Việt Nam|Hoa Lư
+Phố cổ Hà Nội|5|Bắc|Khu phố 36 phố phường mang hồn cốt Thăng Long xưa|36 phố phường
+Phố cổ Đồng Văn|30|Bắc|Khu phố cổ trình tường gần trăm tuổi giữa cao nguyên đá|
+Làng cổ Đường Lâm|15|Bắc|Đất hai vua với những ngôi nhà đá ong cổ kính xứ Đoài|Đường Lâm
+Làng cổ Phước Tích|60|Trung|Ngôi làng cổ hơn 500 năm tuổi bên dòng sông Ô Lâu Huế|Phước Tích
+Làng gốm Bát Tràng|15|Bắc|Làng nghề gốm sứ truyền thống nổi tiếng bên sông Hồng|Bát Tràng
+Làng lụa Vạn Phúc|30|Bắc|Làng nghề dệt lụa tơ tằm nghìn năm tuổi ở Hà Đông|Vạn Phúc
+Làng tranh Đông Hồ|30|Bắc|Cái nôi dòng tranh dân gian khắc gỗ Thuận Thành Bắc Ninh|Đông Hồ
+Làng hoa Sa Đéc|30|Nam|Thủ phủ hoa kiểng hơn trăm năm tuổi của Đồng Tháp|
+Dinh Độc Lập|5|Nam|Hội trường Thống Nhất di tích quốc gia đặc biệt tại TP.HCM|Hội trường Thống Nhất
+Dinh Vua Mèo|30|Bắc|Dinh thự họ Vương kiến trúc độc đáo giữa thung lũng Sà Phìn|Dinh thự họ Vương
+Dinh Hoàng A Tưởng|60|Bắc|Tòa dinh thự Á - Âu cổ kính giữa cao nguyên trắng Bắc Hà|Hoàng A Tưởng
+Dinh Bảo Đại|100|Trung|Dinh III giữa rừng thông nơi làm việc của vị hoàng đế cuối cùng|Dinh III Đà Lạt
+Bạch Dinh|30|Nam|Tòa biệt thự trắng cổ kính bên sườn núi Lớn Vũng Tàu|
+Lăng Chủ tịch Hồ Chí Minh|5|Bắc|Công trình lịch sử thiêng liêng tại quảng trường Ba Đình|Lăng Bác
+Phủ Chủ tịch|30|Bắc|Nơi ở và làm việc của Chủ tịch Hồ Chí Minh tại Hà Nội|
+Khu di tích Kim Liên|15|Trung|Quê nội và quê ngoại Chủ tịch Hồ Chí Minh tại Nam Đàn Nghệ An|Làng Sen
+Khu di tích Tân Trào|30|Bắc|Thủ đô khu giải phóng với đình Tân Trào và lán Nà Nưa|Tân Trào
+Bến Nhà Rồng|15|Nam|Nơi Bác Hồ ra đi tìm đường cứu nước năm 1911|
+Cột cờ Lũng Cú|15|Bắc|Điểm đánh dấu chủ quyền thiêng liêng nơi cực Bắc Hà Giang|Lũng Cú
+Cột cờ Hà Nội|30|Bắc|Kỳ đài cổ kính biểu tượng lịch sử của thủ đô Hà Nội|
+Ô Quan Chưởng|60|Bắc|Cửa ô cổ duy nhất còn lại của kinh thành Thăng Long xưa|
+Văn Miếu - Quốc Tử Giám|5|Bắc|Trường đại học đầu tiên của Việt Nam|Văn Miếu,Quốc Tử Giám
+Thánh địa Mỹ Sơn|5|Trung|Quần thể đền tháp Chăm Pa cổ kính di sản văn hóa thế giới|Mỹ Sơn
+Đền Hùng|15|Bắc|Quần thể di tích tâm linh thờ các vua Hùng trên núi Nghĩa Lĩnh|
+Đền Ngọc Sơn|15|Bắc|Ngôi đền cổ trên đảo Ngọc giữa hồ Hoàn Kiếm|Tháp Rùa
+Đền Quán Thánh|60|Bắc|Một trong Thăng Long tứ trấn bên bờ hồ Tây|Quán Thánh
+Đền Sóc|60|Bắc|Nơi thờ Phù Đổng Thiên Vương Thánh Gióng ở Sóc Sơn|Đền Gióng Sóc Sơn
+Đền Trần Nam Định|15|Bắc|Nơi thờ các vua Trần nổi tiếng lễ khai ấn đầu xuân|Đền Trần
+Phủ Dầy|60|Bắc|Trung tâm thực hành tín ngưỡng thờ Mẫu Tam phủ ở Nam Định|
+Đền Kiếp Bạc|30|Bắc|Nơi thờ Hưng Đạo Đại Vương Trần Quốc Tuấn ở Chí Linh|Kiếp Bạc
+Đền Cửa Ông|30|Bắc|Ngôi đền linh thiêng thờ Hưng Nhượng Đại Vương bên vịnh Bái Tử Long|Cửa Ông
+Đền Bà Chúa Kho|30|Bắc|Ngôi đền nổi tiếng lễ vay vốn đầu năm tại Bắc Ninh|Bà Chúa Kho
+Đền Đô|30|Bắc|Nơi thờ tám vị vua triều Lý tại Từ Sơn Bắc Ninh|
+Đền Cuông|100|Trung|Ngôi đền cổ thờ An Dương Vương dưới chân núi Mộ Dạ Nghệ An|
+Miếu Bà Chúa Xứ Núi Sam|30|Nam|Trung tâm hành hương tâm linh lớn bậc nhất miền Tây|Miếu Bà Chúa Xứ
+Chùa Một Cột|5|Bắc|Ngôi chùa kiến trúc hoa sen độc đáo nhất Việt Nam|Chùa Diên Hựu
+Chùa Trấn Quốc|15|Bắc|Ngôi chùa cổ nhất Thăng Long trên bán đảo hồ Tây|Trấn Quốc
+Chùa Hương|5|Bắc|Quần thể danh thắng tâm linh Hương Sơn ở Mỹ Đức Hà Nội|
+Chùa Thầy|60|Bắc|Ngôi chùa cổ gắn với thiền sư Từ Đạo Hạnh dưới chân núi Sài Sơn|
+Chùa Tây Phương|60|Bắc|Ngôi chùa nổi tiếng với bộ tượng La Hán gỗ mít tuyệt tác|Tây Phương
+Chùa Bút Tháp|30|Bắc|Ngôi chùa cổ Bắc Ninh lưu giữ tượng Phật nghìn mắt nghìn tay|Bút Tháp
+Chùa Dâu|30|Bắc|Ngôi chùa cổ nhất Việt Nam trung tâm Phật giáo Luy Lâu|
+Chùa Vĩnh Nghiêm|30|Bắc|Chốn tổ Thiền phái Trúc Lâm lưu giữ mộc bản di sản thế giới|Vĩnh Nghiêm
+Chùa Bái Đính|5|Bắc|Quần thể chùa lớn bậc nhất Đông Nam Á tại Ninh Bình|Bái Đính
+Chùa Tam Chúc|15|Bắc|Quần thể du lịch tâm linh hùng vĩ bên hồ Lục Nhạc Hà Nam|Tam Chúc
+Chùa Keo|15|Bắc|Tuyệt tác kiến trúc gỗ cổ truyền tại Vũ Thư Thái Bình|
+Chùa Côn Sơn|30|Bắc|Danh lam cổ tự gắn với danh nhân Nguyễn Trãi ở Hải Dương|Côn Sơn
+Chùa Đồng Yên Tử|30|Bắc|Ngôi chùa bằng đồng tọa lạc trên đỉnh thiêng Yên Tử|Chùa Đồng
+Chùa Ba Vàng|30|Bắc|Ngôi chùa có chính điện lớn tọa lạc trên núi Thành Đẳng Uông Bí|Ba Vàng
+Chùa Thiên Mụ|5|Trung|Biểu tượng tâm linh cổ kính bên đồi Hà Khê sông Hương|Chùa Linh Mụ
+Chùa Linh Ứng Sơn Trà|15|Trung|Ngôi chùa có tượng Phật Quan Âm cao 67m hướng ra biển Đà Nẵng|Chùa Linh Ứng
+Chùa Cầu Hội An|5|Trung|Cây cầu mái che biểu tượng kiến trúc của phố cổ Hội An|Chùa Cầu,Lai Viễn Kiều
+Chùa Long Sơn|100|Trung|Ngôi chùa có tượng Kim Thân Phật Tổ trắng uy nghi ở Nha Trang|Long Sơn
+Chùa Linh Phước|100|Trung|Chùa Ve Chai kiến trúc khảm sành sứ độc đáo tại Đà Lạt|Chùa Ve Chai
+Thiền viện Trúc Lâm Đà Lạt|30|Trung|Thiền viện thanh tịnh bên hồ Tuyền Lâm Đà Lạt|
+Chùa Vĩnh Tràng|30|Nam|Ngôi chùa kết hợp kiến trúc Á - Âu nổi tiếng ở Mỹ Tho|Vĩnh Tràng
+Chùa Bà Thiên Hậu|30|Nam|Ngôi miếu cổ kính bậc nhất của cộng đồng người Hoa Chợ Lớn|
+Chùa Dơi|30|Nam|Ngôi chùa Khmer cổ kính có hàng nghìn con dơi trú ngụ ở Sóc Trăng|
+Chùa Som Rong|30|Nam|Ngôi chùa Khmer nổi tiếng với tượng Phật nằm khổng lồ ở Sóc Trăng|Som Rong
+Tòa Thánh Tây Ninh|30|Nam|Công trình kiến trúc tôn giáo đặc sắc của đạo Cao Đài|
+Tháp Bà Ponagar|15|Trung|Quần thể đền tháp Chăm Pa cổ kính bên cửa sông Cái Nha Trang|Tháp Ponagar,Ponagar
+Tháp Nhạn|30|Trung|Ngọn tháp Chăm cổ kính biểu tượng của thành phố Tuy Hòa|
+Tháp Đôi Quy Nhơn|30|Trung|Cụm hai ngọn tháp Chăm độc đáo ngay giữa lòng Quy Nhơn|Tháp Đôi
+Tháp Bánh Ít|30|Trung|Quần thể bốn ngọn tháp Chăm cổ trên đồi cao Tuy Phước|Bánh Ít
+Tháp Po Klong Garai|30|Trung|Cụm tháp Chăm hùng vĩ và nguyên vẹn bậc nhất tại Ninh Thuận|Po Klong Garai
+Tháp Po Sah Inư|100|Trung|Nhóm di tích đền tháp Chăm cổ trên đồi Bà Nài Phan Thiết|Po Sah Inư
+Nhà thờ Lớn Hà Nội|15|Bắc|Nhà thờ Chính tòa Thánh Giuse kiến trúc Gothic cổ kính Hà Nội|
+Nhà thờ Đức Bà Sài Gòn|5|Nam|Biểu tượng kiến trúc gạch đỏ giữa trung tâm TP.HCM|Nhà thờ Đức Bà
+Nhà thờ Đá Phát Diệm|15|Bắc|Quần thể nhà thờ Công giáo kiến trúc đình chùa Việt độc nhất vô nhị|Nhà thờ Phát Diệm,Phát Diệm
+Nhà thờ Đá Sa Pa|30|Bắc|Dấu ấn kiến trúc Pháp cổ bằng đá ngay quảng trường trung tâm Sa Pa|Nhà thờ Sa Pa
+Nhà thờ Núi Nha Trang|100|Trung|Nhà thờ Chính tòa Kitô Vua xây bằng đá chẻ trên đồi Hoàng Lân|Nhà thờ Đá Nha Trang
+Nhà thờ Con Gà Đà Lạt|100|Trung|Nhà thờ Chính tòa Đà Lạt lớn nhất thành phố ngàn hoa|
+Nhà thờ Tân Định|30|Nam|Ngôi nhà thờ màu hồng nổi tiếng kiến trúc Gothic ở Quận 3|
+Nhà thờ Gỗ Kon Tum|30|Trung|Nhà thờ hơn trăm tuổi làm hoàn toàn bằng gỗ cà chít ở Tây Nguyên|
+Nhà thờ Mằng Lăng|60|Trung|Nhà thờ cổ lưu giữ cuốn sách chữ Quốc ngữ đầu tiên ở Phú Yên|Mằng Lăng
+Lăng Tự Đức|15|Trung|Khiêm Lăng thơ mộng bậc nhất trong các lăng tẩm triều Nguyễn|
+Lăng Minh Mạng|15|Trung|Hiếu Lăng uy nghiêm chuẩn mực kiến trúc phong thủy cố đô Huế|
+Lăng Khải Định|15|Trung|Ứng Lăng tinh xảo kết hợp kiến trúc Đông - Tây ở Huế|
+Địa đạo Củ Chi|5|Nam|Mê cung dưới lòng đất anh hùng vùng đất thép thành đồng|Củ Chi
+Địa đạo Vịnh Mốc|15|Trung|Làng hầm kỳ tích dưới lòng đất vùng giới tuyến Quảng Trị|Vịnh Mốc
+Nhà tù Hỏa Lò|15|Bắc|Di tích lịch sử ngay giữa lòng thủ đô Hà Nội|Hỏa Lò
+Nhà tù Côn Đảo|100|Biển Đảo|Chứng tích lịch sử thiêng liêng trên hòn đảo anh hùng|
+Nhà tù Sơn La|30|Bắc|Di tích cách mạng gắn với cây đào Tô Hiệu giữa núi rừng Tây Bắc|
+Nhà tù Phú Quốc|100|Biển Đảo|Nhà lao Cây Dừa di tích lịch sử đặc biệt trên đảo Ngọc|
+Đồi A1|60|Bắc|Cứ điểm phòng ngự kiên cố bậc nhất trong chiến dịch Điện Biên Phủ|
+Hầm Đờ Cát|60|Bắc|Sở chỉ huy tập đoàn cứ điểm Điện Biên Phủ của thực dân Pháp|Hầm De Castries
+Ngã ba Đồng Lộc|15|Trung|Địa chỉ đỏ bất tử của mười nữ thanh niên xung phong Hà Tĩnh|Đồng Lộc
+Cầu Hiền Lương|15|Trung|Cây cầu lịch sử bắc qua sông Bến Hải vĩ tuyến 17|Sông Bến Hải
+Cầu Vàng|1|Trung|Cây cầu đôi bàn tay khổng lồ nổi tiếng toàn cầu tại Bà Nà Hills|Cầu Bàn Tay,Golden Bridge
+Cầu Rồng|5|Trung|Cây cầu biểu tượng phun lửa và nước bắc qua sông Hàn Đà Nẵng|
+Cầu Sông Hàn|15|Trung|Cây cầu quay đầu tiên do kỹ sư Việt Nam thiết kế tại Đà Nẵng|
+Cầu Thuận Phước|15|Trung|Cây cầu dây võng bắc qua cửa biển vịnh Đà Nẵng|Thuận Phước
+Cầu Trần Thị Lý|15|Trung|Cây cầu hình cánh buồm căng gió trên sông Hàn Đà Nẵng|Trần Thị Lý
+Cầu Long Biên|5|Bắc|Chứng nhân lịch sử hơn một thế kỷ bắc qua sông Hồng Hà Nội|
+Cầu Thê Húc|60|Bắc|Cây cầu gỗ sơn son dẫn vào đền Ngọc Sơn hồ Hoàn Kiếm|
+Cầu Nhật Tân|15|Bắc|Cây cầu dây văng năm nhịp tháp biểu tượng cửa ngõ Nội Bài|
+Cầu Chương Dương|15|Bắc|Cây cầu lớn đầu tiên do kỹ sư Việt Nam tự thiết kế bắc qua sông Hồng|
+Cầu Bãi Cháy|30|Bắc|Cây cầu dây văng nối Hòn Gai và Bãi Cháy bên vịnh Cửa Lục|Bãi Cháy
+Cầu Trường Tiền|5|Trung|Cây cầu sáu vài mười hai nhịp duyên dáng bắc qua sông Hương|Cầu Tràng Tiền
+Cầu Ngói Thanh Toàn|60|Trung|Cây cầu thượng gia hạ kiều cổ kính ở Hương Thủy Huế|
+Cầu Ba Son|30|Nam|Cây cầu dây văng biểu tượng mới nối Quận 1 và Thủ Thiêm|Cầu Thủ Thiêm 2
+Cầu Phú Mỹ|30|Nam|Cây cầu dây văng lớn nhất TP.HCM bắc qua sông Sài Gòn|
+Cầu Ánh Sao|30|Nam|Cây cầu đi bộ lung linh ánh sáng tại khu đô thị Phú Mỹ Hưng|
+Cầu Cần Thơ|30|Nam|Cây cầu dây văng nhịp chính dài nhất Đông Nam Á khi khánh thành|
+Cầu Mỹ Thuận|30|Nam|Cây cầu dây văng đầu tiên của Việt Nam bắc qua sông Tiền|
+Cầu Kính Rồng Mây|60|Bắc|Cây cầu kính trên độ cao hơn 2.200m tại cổng trời Ô Quy Hồ|
+Cầu Kính Bạch Long|60|Bắc|Cầu kính đi bộ dài nhất thế giới tại cao nguyên Mộc Châu|
+Cầu Hôn Phú Quốc|60|Biển Đảo|Biểu tượng kiến trúc nghệ thuật ngắm hoàng hôn tại thị trấn Hoàng Hôn|Kiss Bridge
+Chợ Bến Thành|1|Nam|Ngôi chợ biểu tượng hơn trăm tuổi giữa trung tâm Sài Gòn|Bến Thành
+Chợ Đồng Xuân|5|Bắc|Ngôi chợ đầu mối sầm uất lâu đời nhất khu phố cổ Hà Nội|Đồng Xuân
+Chợ Hàn|15|Trung|Ngôi chợ đặc sản nổi tiếng bên bờ sông Hàn Đà Nẵng|
+Chợ Cồn|15|Trung|Thiên đường ẩm thực đường phố sầm uất nhất Đà Nẵng|
+Chợ Đông Ba|15|Trung|Ngôi chợ truyền thống lớn nhất cố đô Huế bên sông Hương|Đông Ba
+Chợ Đà Lạt|30|Trung|Ngôi chợ trung tâm nổi tiếng với chợ đêm Âm Phủ Đà Lạt|
+Chợ Bình Tây|30|Nam|Ngôi chợ kiến trúc Á Đông đặc sắc ở trung tâm Chợ Lớn|Chợ Lớn
+Chợ Nổi Cái Răng|5|Nam|Văn hóa chợ nổi trên sông đặc trưng bậc nhất Cần Thơ|Cái Răng
+Chợ Nổi Phong Điền|60|Nam|Chợ nổi truyền thống mộc mạc của người dân miệt vườn Cần Thơ|Phong Điền
+Chợ Nổi Ngã Bảy|60|Nam|Chợ nổi Phụng Hiệp nổi tiếng đi vào bài vọng cổ Tình anh bán chiếu|Ngã Bảy
+Chợ Nổi Cái Bè|30|Nam|Chợ nổi đầu mối trái cây vùng giáp ranh Tiền Giang - Vĩnh Long|Cái Bè
+Chợ Tình Khâu Vai|60|Bắc|Phiên chợ phong lưu độc đáo mỗi năm họp một lần ở Mèo Vạc|Khâu Vai
+Tòa nhà Landmark 81|30|Nam|Tòa nhà chọc trời cao nhất Việt Nam bên bờ sông Sài Gòn|Landmark 81
+Tòa tháp Bitexco|30|Nam|Tòa tháp hình búp sen biểu tượng hiện đại của TP.HCM|Bitexco
+Tòa nhà Keangnam Landmark 72|30|Bắc|Tổ hợp cao ốc biểu tượng phía Tây thủ đô Hà Nội|Keangnam,Landmark 72
+Tòa nhà Lotte Center Hà Nội|30|Bắc|Tòa tháp lấy cảm hứng từ tà áo dài Việt Nam tại Ba Đình|Lotte Center
+Nhà hát Lớn Hà Nội|5|Bắc|Công trình kiến trúc tân cổ điển tráng lệ tại quảng trường Cách mạng tháng Tám|
+Nhà hát Thành phố Hồ Chí Minh|30|Nam|Nhà hát Lớn Sài Gòn kiến trúc Pháp cổ kính trên đường Đồng Khởi|Nhà hát Lớn Sài Gòn
+Bưu điện Trung tâm Sài Gòn|5|Nam|Kiệt tác kiến trúc Pháp cổ kính ngay cạnh nhà thờ Đức Bà|Bưu điện Thành phố
+Bảo tàng Dân tộc học Việt Nam|15|Bắc|Không gian trưng bày văn hóa 54 dân tộc anh em tại Hà Nội|
+Bảo tàng Chứng tích Chiến tranh|30|Nam|Bảo tàng lịch sử thu hút đông đảo du khách quốc tế tại TP.HCM|
+Bảo tàng Quảng Ninh|15|Bắc|Viên ngọc đen kiến trúc hiện đại bên bờ vịnh Hạ Long|
+Bảo tàng Điêu khắc Chăm|15|Trung|Nơi lưu giữ bộ sưu tập cổ vật Chăm Pa lớn nhất Việt Nam ở Đà Nẵng|
+Biệt thự Hằng Nga|30|Trung|Ngôi nhà quái dị Crazy House kiến trúc độc lạ nổi tiếng Đà Lạt|Crazy House
+Bà Nà Hills|5|Trung|Quần thể du lịch nghỉ dưỡng trên đỉnh núi Chúa Đà Nẵng|Sun World Ba Na Hills
+VinWonders Nha Trang|30|Trung|Quần thể vui chơi giải trí trên đảo Hòn Tre Nha Trang|Vinpearl Land Nha Trang
+Khu du lịch Đại Nam|30|Nam|Quần thể văn hóa du lịch quy mô lớn tại Bình Dương|
+Khu du lịch Suối Tiên|30|Nam|Công viên văn hóa giải trí chủ đề truyền thuyết dân gian ở Thủ Đức|Suối Tiên
+Ga Đà Lạt|15|Trung|Nhà ga cổ đẹp nhất Đông Dương với tuyến đường sắt răng cưa|
+Phố đi bộ Nguyễn Huệ|30|Nam|Quảng trường đi bộ sôi động giữa trung tâm Quận 1 TP.HCM|
+Hải đăng Kê Gà|30|Trung|Ngọn hải đăng cổ và cao bậc nhất Việt Nam tại Bình Thuận|
+Hải đăng Đại Lãnh|100|Trung|Ngọn hải đăng cổ kính đón bình minh sớm trên mũi Điện Phú Yên|
+Hải đăng Long Châu|100|Biển Đảo|Mắt ngọc Long Châu hơn trăm tuổi soi đường trên vịnh Bắc Bộ|
+Nhà giàn DK1|100|Biển Đảo|Cột mốc chủ quyền thép sừng sững trên thềm lục địa phía Nam|
+Tượng Chúa Kitô Vua|30|Nam|Tượng Chúa dang tay trên đỉnh núi Nhỏ nhìn ra biển Vũng Tàu|Tượng Chúa Dang Tay
+        `
+      },
+      amthuc: {
+        label: "Ẩm Thực",
+        prompt: "Kể tên 7 món ăn hoặc thức uống đặc trưng của ẩm thực Việt Nam.",
+        raw: `
+Phở bò|1|Bắc|Quốc hồn quốc túy ẩm thực Việt với nước dùng ninh xương thơm thảo quả|Phở,Phở Hà Nội
+Bánh mì|1|Nam|Món ăn đường phố Việt Nam trứ danh thế giới|Bánh mì Việt Nam
+Bún chả|5|Bắc|Chả nướng than hoa ăn cùng bún rối và nước mắm chua ngọt Hà Nội|
+Bún bò Huế|5|Trung|Món bún cay nồng đậm đà hương sả và mắm ruốc cố đô|
+Cơm tấm|5|Nam|Cơm tấm sườn bì chả đặc trưng buổi sáng Sài Gòn|Cơm tấm Sài Gòn
+Gỏi cuốn|5|Nam|Món cuốn thanh mát với tôm thịt, rau sống và tương chấm|
+Bánh xèo|5|Trung|Bánh tráng chảo giòn rụm vàng ươm nhân tôm thịt giá đỗ|
+Cao lầu|15|Trung|Sợi mì vàng dai ăn cùng thịt xá xíu và rau Trà Quế Hội An|
+Mì Quảng|15|Trung|Món mì đậm đà nước dùng ít chan đặc trưng xứ Quảng|
+Chả cá Lã Vọng|15|Bắc|Cá lăng tẩm nghệ nướng chảo cùng thì là và hành hoa Hà Nội|Chả cá Hà Nội
+Bánh cuốn|15|Bắc|Lớp bánh tráng mỏng tang nhân thịt mộc nhĩ thơm hành phi|Bánh cuốn Thanh Trì
+Bún đậu mắm tôm|15|Bắc|Mẹt bún lá, đậu rán giòn, chả cốm chấm mắm tôm đánh bông|
+Cà phê trứng|15|Bắc|Lớp kem trứng béo ngậy phủ trên cà phê phin đậm đà Hà Nội|
+Cơm hến|30|Trung|Món ăn dân dã đậm vị cay nồng vùng Cồn Hến xứ Huế|
+Bánh bột lọc|30|Trung|Bánh bột năng trong veo gói nhân tôm thịt rim đậm đà|
+Bánh khọt|30|Nam|Những chiếc bánh nhỏ giòn rụm nhân tôm tươi vùng Vũng Tàu|
+Hủ tiếu Nam Vang|30|Nam|Nước dùng ngọt thanh cùng tôm, thịt bằm, trứng cút Sài Gòn|Hủ tiếu
+Bánh căn|30|Trung|Bánh bột gạo nướng khuôn đất nung đặc trưng Đà Lạt và Ninh Thuận|
+Nem nướng Nha Trang|30|Trung|Nem lụi nướng thơm lừng cuốn bánh tráng chiên giòn và sốt tương|
+Thắng cố|60|Bắc|Món đặc sản truyền thống vùng cao nguyên đá Hà Giang|
+Cháo ấu tẩu|60|Bắc|Món cháo củ ấu tẩu bùi đắng bổ dưỡng đặc trưng Hà Giang|
+Nộm hoa chuối|60|Bắc|Món gỏi dân dã giòn sần sật đậm vị lạc rang vừng thơm|
+Bánh đa cua|30|Bắc|Sợi bánh đa đỏ dai mềm cùng gạch cua đồng béo ngậy Hải Phòng|
+Chả mực Hạ Long|30|Bắc|Chả mực giã tay giòn sần sật trứ danh vùng biển Quảng Ninh|Chả mực
+Xôi xéo|30|Bắc|Xôi nếp vàng nghệ phủ đậu xanh đồ mịn và hành phi giòn|
+Cốm làng Vòng|30|Bắc|Hạt cốm non xanh mướt thơm hương sữa lúa mùa thu Hà Nội|Cốm Hà Nội
+Bánh đậu xanh|30|Bắc|Đặc sản ngọt thanh tan nơi đầu lưỡi của đất Hải Dương|
+Bánh pía|30|Nam|Bánh ngàn lớp nhân sầu riêng trứng muối trứ danh Sóc Trăng|
+Lẩu mắm|60|Nam|Tinh hoa ẩm thực khẩn hoang miền Tây đậm đà hương mắm cá linh|
+Cá kho làng Vũ Đại|60|Bắc|Niêu cá trắm đen kho riềng gừng suốt 12 tiếng ở Hà Nam|
+Bánh ít lá gai|60|Trung|Bánh dẻo thơm hương lá gai nhân đậu xanh dừa Bình Định|
+Bún sứa|60|Trung|Món bún thanh ngọt nước dùng cá liệt vùng biển Nha Trang|
+Trà sen Tây Hồ|100|Bắc|Thức trà ướp gạo sen Bách Diệp tinh tế bậc nhất kinh kỳ|Trà sen
+Rượu cần|60|Trung|Thức uống gắn kết cộng đồng bên bếp lửa nhà sàn Tây Nguyên|
+Bánh hỏi lòng heo|100|Trung|Món ăn sáng trứ danh của vùng đất võ Bình Định - Phú Yên|
+        `
+      },
+      cadao: {
+        label: "Ca Dao & Thành Ngữ",
+        prompt: "Kể tên 7 câu ca dao, tục ngữ hoặc thành ngữ quen thuộc của Việt Nam.",
+        raw: `
+Uống nước nhớ nguồn|1|Bắc|Đạo lý biết ơn cội nguồn và thế hệ đi trước|
+Ăn quả nhớ kẻ trồng cây|1|Bắc|Lời răn dạy ghi nhớ công ơn người tạo dựng thành quả|
+Có công mài sắt có ngày nên kim|5|Bắc|Khuyên răn lòng kiên trì bền bỉ ắt sẽ thành công|
+Bầu ơi thương lấy bí cùng|5|Trung|Tinh thần đoàn kết tương thân tương ái của người Việt|
+Một cây làm chẳng nên non|5|Bắc|Sức mạnh của tập thể và sự đồng lòng chung sức|
+Gần mực thì đen gần đèn thì sáng|5|Bắc|Ảnh hưởng của môi trường sống và bạn bè đối với nhân cách|
+Đi một ngày đàng học một sàng khôn|15|Bắc|Khuyến khích mở mang tầm mắt và trải nghiệm thực tế|
+Tốt gỗ hơn tốt nước sơn|15|Bắc|Đề cao phẩm chất bên trong hơn vẻ hào nhoáng bề ngoài|
+Lá lành đùm lá rách|15|Trung|Truyền thống đùm bọc giúp đỡ nhau lúc hoạn nạn|
+Chị ngã em nâng|15|Bắc|Tình cảm gắn bó keo sơn giữa anh chị em trong gia đình|
+Đói cho sạch rách cho thơm|30|Trung|Giữ gìn phẩm giá liêm khiết dù trong hoàn cảnh thiếu thốn|
+Cái nết đánh chết cái đẹp|30|Bắc|Đức hạnh và tính cách quý giá hơn nhan sắc bên ngoài|
+Đường vô xứ Nghệ quanh quanh|30|Trung|Câu ca dao nổi tiếng ca ngợi non xanh nước biếc miền Trung|
+Gió đưa cành trúc la đà|30|Bắc|Câu ca dao gợi nhắc tiếng chuông Trấn Vũ và canh gà Thọ Xương|
+Đồng Đăng có phố Kỳ Lừa|60|Bắc|Câu ca dao nổi tiếng về danh thắng xứ Lạng biên cương|
+Trong đầm gì đẹp bằng sen|15|Nam|Bài ca dao ca ngợi vẻ đẹp thanh cao thuần khiết của hoa sen|
+Công cha như núi Thái Sơn|5|Bắc|Lời nhắc nhở công lao sinh thành dưỡng dục của cha mẹ|
+Học ăn học nói học gói học mở|30|Bắc|Bài học về phép ứng xử tinh tế trong đời sống hằng ngày|
+Lời nói chẳng mất tiền mua|15|Bắc|Khuyên con người chọn lời hay ý đẹp để giao tiếp với nhau|
+Thuận vợ thuận chồng tát biển Đông cũng cạn|30|Nam|Sức mạnh của sự hòa thuận đồng lòng trong gia đình|
+Thương người như thể thương thân|15|Bắc|Lòng nhân ái biết đồng cảm với nỗi đau của đồng loại|
+Kiến tha lâu cũng đầy tổ|60|Nam|Tích tiểu thành đại, kiên nhẫn tích lũy sẽ đạt kết quả lớn|
+        `
+      },
+      vanhoa: {
+        label: "Văn Hóa & Di Sản",
+        prompt: "Kể tên 7 lễ hội, loại hình nghệ thuật hoặc nét văn hóa truyền thống Việt Nam.",
+        raw: `
+Áo dài|1|Trung|Trang phục truyền thống tôn vinh vẻ đẹp duyên dáng của người Việt|Áo dài Việt Nam
+Múa rối nước|5|Bắc|Loại hình sân khấu dân gian độc đáo trên mặt nước đồng bằng Bắc Bộ|
+Dân ca Quan họ|5|Bắc|Di sản văn hóa phi vật thể đại diện của nhân loại vùng Kinh Bắc|Quan họ Bắc Ninh
+Nhã nhạc cung đình Huế|15|Trung|Âm nhạc bác học cung đình triều Nguyễn di sản UNESCO|Nhã nhạc
+Không gian văn hóa Cồng chiêng Tây Nguyên|15|Trung|Di sản kiệt tác truyền khẩu và phi vật thể của đại ngàn|Cồng chiêng Tây Nguyên
+Đờn ca tài tử|15|Nam|Loại hình nghệ thuật đờn và ca đặc trưng vùng sông nước Nam Bộ|Đờn ca tài tử Nam Bộ
+Ca trù|30|Bắc|Nghệ thuật hát ả đào tinh tế được UNESCO vinh danh|Hát ca trù
+Hát Xoan|30|Bắc|Lối hát thờ cửa đình cổ xưa gắn với tín ngưỡng thờ cúng Hùng Vương|Hát Xoan Phú Thọ
+Hát Chèo|15|Bắc|Sân khấu kịch hát dân gian đậm chất trữ tình vùng đồng bằng Bắc Bộ|Chèo
+Nghệ thuật Bài Chòi|30|Trung|Trò chơi dân gian và nghệ thuật diễn xướng đặc sắc miền Trung|Bài Chòi
+Lễ hội Đền Hùng|5|Bắc|Giỗ Tổ Hùng Vương mùng 10 tháng 3 âm lịch hằng năm|Giỗ Tổ Hùng Vương
+Lễ hội Chùa Hương|15|Bắc|Lễ hội hành hương du xuân kéo dài bậc nhất miền Bắc|
+Lễ hội Gióng|30|Bắc|Lễ hội tái hiện chiến công Thánh Gióng đánh giặc Ân ở Sóc Sơn và Phù Đổng|Hội Gióng
+Lễ hội Lim|30|Bắc|Ngày hội giao duyên hát quan họ nổi tiếng ở Tiên Du Bắc Ninh|Hội Lim
+Lễ hội Đua bò Bảy Núi|60|Nam|Lễ hội văn hóa thể thao độc đáo của đồng bào Khmer An Giang|Đua bò Bảy Núi
+Lễ hội Nghinh Ông|30|Nam|Lễ hội cầu ngư tôn kính cá Ông của ngư dân vùng duyên hải|Lễ hội Cầu Ngư
+Lễ hội Katê|60|Trung|Lễ hội dân gian lớn nhất trong năm của đồng bào Chăm Ninh Thuận|Katê
+Tết Nguyên Đán|1|Bắc|Lễ hội cổ truyền lớn nhất và thiêng liêng nhất của dân tộc Việt Nam|Tết Cổ Truyền
+Tết Trung Thu|5|Bắc|Tết trông trăng rước đèn phá cỗ của thiếu nhi Việt Nam|
+Tín ngưỡng thờ cúng Hùng Vương|30|Bắc|Di sản văn hóa phi vật thể biểu tượng tinh thần đại đoàn kết dân tộc|
+Thực hành Tín ngưỡng thờ Mẫu Tam phủ|60|Bắc|Di sản văn hóa phi vật thể với nghi lễ chầu văn đặc sắc|Thờ Mẫu
+Nón lá|5|Trung|Biểu tượng mộc mạc gắn liền với đời sống người phụ nữ Việt Nam|Nón bài thơ
+Tranh dân gian Đông Hồ|30|Bắc|Dòng tranh khắc gỗ in trên giấy điệp óng ánh sắc màu tự nhiên|Tranh Đông Hồ
+Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành Thăng Long xưa|
+        `
+      }
+    };
+
+    // =========================================================================
+    // ENGINE CHUẨN HÓA & TÌM KIẾM MỜ (LEVENSHTEIN)
+    // =========================================================================
+    const MAX_ITEMS = 7;
+    const COMBO_BONUS = 30; // +30k Combo Xuyên Việt
+
+    const TIERS = {
+      1:   { label: "1.000đ",   stamp: "PHỔ THÔNG",  color: "#5c5346" },
+      5:   { label: "5.000đ",   stamp: "QUEN THUỘC", color: "#1d6f72" },
+      15:  { label: "15.000đ",  stamp: "ĐÁNG GIÁ",   color: "#394989" },
+      30:  { label: "30.000đ",  stamp: "HIẾM GẶP",   color: "#b86b11" },
+      60:  { label: "60.000đ",  stamp: "NGÕ NGÁCH",  color: "#6b3fa0" },
+      100: { label: "100.000đ", stamp: "ĐỘC BẢN",    color: "#a81c45" }
+    };
+
+    function removeDiacritics(str) {
+      return str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D");
+    }
+
+    function normalizeText(str) {
+      return str
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizeAscii(str) {
+      return normalizeText(removeDiacritics(str));
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          const cost = b[i - 1] === a[j - 1] ? 0 : 1;
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return matrix[b.length][a.length];
+    }
+
+    function parseTopic(topicKey) {
+      const topic = TOPICS[topicKey];
+      const entries = [];
+      const exactMap = new Map();
+      const asciiMap = new Map();
+      const seenNames = new Set();
+
+      topic.raw
+        .trim()
+        .split("\n")
+        .map(l => l.trim())
+        .filter(Boolean)
+        .forEach((line, idx) => {
+          const parts = line.split("|");
+          const name = (parts[0] || "").trim();
+          const rarity = parseInt(parts[1], 10) || 5;
+          const group = (parts[2] || "Bắc").trim();
+          const note = (parts[3] || "").trim();
+          const aliases = (parts[4] || "")
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          const normName = normalizeText(name);
+          if (!name || seenNames.has(normName)) return;
+          seenNames.add(normName);
+
+          const entry = { id: idx, name, rarity, group, note, aliases };
+          entries.push(entry);
+
+          const variants = [name, ...aliases];
+          variants.forEach(v => {
+            const kExact = normalizeText(v);
+            const kAscii = normalizeAscii(v);
+            if (kExact && !exactMap.has(kExact)) exactMap.set(kExact, entry);
+            if (kAscii && !asciiMap.has(kAscii)) asciiMap.set(kAscii, entry);
+          });
+        });
+
+      return { ...topic, key: topicKey, entries, exactMap, asciiMap };
+    }
+
+    // =========================================================================
+    // WEB AUDIO (TACTILE RECEIPT & STAMP SOUNDS)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.09, type = "triangle", gainVal = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function playAcceptSound(rarity) {
+      if (rarity >= 60) {
+        playTone(523.25, 0.08, "sine", 0.1);
+        setTimeout(() => playTone(659.25, 0.08, "sine", 0.1), 70);
+        setTimeout(() => playTone(1046.5, 0.18, "triangle", 0.12), 140);
+      } else if (rarity >= 15) {
+        playTone(440, 0.07, "triangle", 0.09);
+        setTimeout(() => playTone(659.25, 0.12, "triangle", 0.1), 65);
+      } else {
+        playTone(520, 0.08, "triangle", 0.08);
+      }
+    }
+
+    function playErrorSound() {
+      playTone(180, 0.14, "sawtooth", 0.06);
+    }
+
+    function playFinishSound() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.16, "triangle", 0.1), i * 85);
+      });
+    }
+
+    // =========================================================================
+    // TRẠNG THÁI GAME & GIAO DIỆN
+    // =========================================================================
+    let currentTopic = parseTopic("diadanh");
+    let picked = [];
+    let timedMode = false;
+    let timeLeft = 90;
+    let timerInterval = null;
+    let roundFinished = false;
+
+    const elTabs = document.getElementById("topic-tabs");
+    const elPrompt = document.getElementById("prompt-text");
+    const elDbCount = document.getElementById("db-count");
+    const elProgress = document.getElementById("progress-label");
+    const elInput = document.getElementById("answer-input");
+    const elSubmit = document.getElementById("submit-btn");
+    const elFeedback = document.getElementById("feedback");
+    const elReceiptList = document.getElementById("receipt-list");
+    const elReceiptSub = document.getElementById("receipt-subtitle");
+    const elCountItems = document.getElementById("count-items");
+    const elSubtotal = document.getElementById("subtotal-val");
+    const elComboRow = document.getElementById("combo-row");
+    const elComboVal = document.getElementById("combo-val");
+    const elTotalVal = document.getElementById("total-val");
+    const elTimerDisplay = document.getElementById("timer-display");
+    const elMissedPanel = document.getElementById("missed-panel");
+    const elMissedTags = document.getElementById("missed-tags");
+
+    function formatVND(kAmount) {
+      if (!kAmount) return "0đ";
+      return (kAmount * 1000).toLocaleString("vi-VN") + "đ";
+    }
+
+    function renderTabs() {
+      elTabs.innerHTML = "";
+      Object.keys(TOPICS).forEach(key => {
+        const btn = document.createElement("button");
+        btn.className = "topic-tab" + (currentTopic.key === key ? " active" : "");
+        btn.textContent = TOPICS[key].label;
+        btn.onclick = () => switchTopic(key);
+        elTabs.appendChild(btn);
+      });
+    }
+
+    function switchTopic(key) {
+      currentTopic = parseTopic(key);
+      resetRound();
+    }
+
+    function resetRound() {
+      clearInterval(timerInterval);
+      picked = [];
+      roundFinished = false;
+      timeLeft = 90;
+      elInput.disabled = false;
+      elSubmit.disabled = false;
+      elInput.value = "";
+      elFeedback.textContent = "";
+      elFeedback.className = "feedback";
+      elMissedPanel.style.display = "none";
+
+      renderTabs();
+      elPrompt.textContent = currentTopic.prompt;
+      elDbCount.textContent = `Kho dữ liệu: ${currentTopic.entries.length} đáp án`;
+      elReceiptSub.textContent = `CHỦ ĐỀ: ${currentTopic.label.toUpperCase()} • ${MAX_ITEMS} MỤC`;
+
+      if (timedMode) {
+        elTimerDisplay.textContent = `${timeLeft}s`;
+        elTimerDisplay.classList.remove("urgent");
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          elTimerDisplay.textContent = `${timeLeft}s`;
+          if (timeLeft <= 15) elTimerDisplay.classList.add("urgent");
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            endRound("Hết giờ! Hóa đơn đã được chốt.");
+          }
+        }, 1000);
+      } else {
+        elTimerDisplay.textContent = "∞";
+        elTimerDisplay.classList.remove("urgent");
+      }
+
+      renderReceipt();
+      elInput.focus();
+    }
+
+    function computeCombo() {
+      const groups = new Set(picked.map(item => item.group));
+      const has3Mainland = groups.has("Bắc") && groups.has("Trung") && groups.has("Nam");
+      const has3Diverse = groups.size >= 3;
+      return has3Mainland || has3Diverse ? COMBO_BONUS : 0;
+    }
+
+    function renderReceipt() {
+      elProgress.textContent = `Tiến độ: ${picked.length} / ${MAX_ITEMS}`;
+      elCountItems.textContent = picked.length;
+
+      // Update regional pills
+      const activeGroups = new Set(picked.map(x => x.group));
+      document.querySelectorAll(".region-pill").forEach(pill => {
+        const reg = pill.getAttribute("data-region");
+        pill.classList.toggle("lit", activeGroups.has(reg));
+      });
+
+      if (picked.length === 0) {
+        elReceiptList.innerHTML = `
+          <li class="receipt-empty">
+            Chưa có mục nào trên hóa đơn.<br />
+            Hãy nhập 7 đáp án để hoàn thành lượt chơi!
+          </li>`;
+      } else {
+        elReceiptList.innerHTML = picked
+          .map((item, idx) => {
+            const tier = TIERS[item.rarity] || TIERS[5];
+            return `
+              <li class="receipt-item">
+                <div class="item-top">
+                  <span>${String(idx + 1).padStart(2, "0")}. ${item.name}</span>
+                  <span style="color:${tier.color}">${tier.label}</span>
+                </div>
+                <div class="item-note">
+                  <span>[${item.group}] ${item.note}</span>
+                  <span class="stamp" style="color:${tier.color}">${tier.stamp}</span>
+                </div>
+              </li>`;
+          })
+          .join("");
+      }
+
+      const subtotal = picked.reduce((sum, x) => sum + x.rarity, 0);
+      const combo = computeCombo();
+      const total = subtotal + combo;
+
+      elSubtotal.textContent = formatVND(subtotal);
+      elComboVal.textContent = combo > 0 ? `+${formatVND(combo)}` : "0đ";
+      elComboRow.style.color = combo > 0 ? "#165c40" : "#6b6154";
+      elComboRow.style.fontWeight = combo > 0 ? "700" : "400";
+      elTotalVal.textContent = formatVND(total);
+    }
+
+    function findBestFuzzyMatch(rawInput) {
+      const qAscii = normalizeAscii(rawInput);
+      if (qAscii.length < 3) return null;
+
+      let bestEntry = null;
+      let bestDist = Infinity;
+
+      for (const [key, entry] of currentTopic.asciiMap.entries()) {
+        if (Math.abs(key.length - qAscii.length) > 3) continue;
+        const d = levenshtein(qAscii, key);
+        const maxAllowed = key.length <= 5 ? 1 : key.length <= 10 ? 2 : 3;
+        if (d <= maxAllowed && d < bestDist) {
+          bestDist = d;
+          bestEntry = entry;
+        }
+      }
+      return bestEntry;
+    }
+
+    function acceptEntry(entry) {
+      if (roundFinished) return;
+      if (picked.some(x => x.id === entry.id)) {
+        setFeedback(`"${entry.name}" đã có trên hóa đơn rồi!`, "err");
+        playErrorSound();
+        return;
+      }
+
+      picked.push(entry);
+      elInput.value = "";
+      renderReceipt();
+      playAcceptSound(entry.rarity);
+
+      const tier = TIERS[entry.rarity] || TIERS[5];
+      setFeedback(`✓ Đã ghi sổ: ${entry.name} (+${tier.label} • ${tier.stamp})`, "ok");
+
+      if (picked.length >= MAX_ITEMS) {
+        clearInterval(timerInterval);
+        endRound("🎉 Hoàn thành hóa đơn 7 mục! Bạn có thể xuất ảnh PNG hoặc chơi lượt mới.");
+      }
+    }
+
+    function setFeedback(msg, cls, suggestionEntry = null) {
+      elFeedback.className = `feedback ${cls}`;
+      elFeedback.innerHTML = "";
+      const span = document.createElement("span");
+      span.textContent = msg;
+      elFeedback.appendChild(span);
+
+      if (suggestionEntry) {
+        const btn = document.createElement("button");
+        btn.className = "suggest-btn";
+        btn.textContent = `Ý bạn là "${suggestionEntry.name}"?`;
+        btn.onclick = () => acceptEntry(suggestionEntry);
+        elFeedback.appendChild(btn);
+      }
+    }
+
+    function handleSubmit() {
+      if (roundFinished) return;
+      const raw = elInput.value.trim();
+      if (!raw) return;
+
+      const normExact = normalizeText(raw);
+      const normAscii = normalizeAscii(raw);
+
+      const match =
+        currentTopic.exactMap.get(normExact) ||
+        currentTopic.asciiMap.get(normAscii);
+
+      if (match) {
+        acceptEntry(match);
+        return;
+      }
+
+      const fuzzy = findBestFuzzyMatch(raw);
+      if (fuzzy && !picked.some(x => x.id === fuzzy.id)) {
+        setFeedback(`Không tìm thấy chính xác "${raw}".`, "hint", fuzzy);
+        playErrorSound();
+        return;
+      }
+
+      setFeedback(`Chưa có "${raw}" trong kho dữ liệu chủ đề này.`, "err");
+      playErrorSound();
+    }
+
+    function endRound(message) {
+      roundFinished = true;
+      elInput.disabled = true;
+      elSubmit.disabled = true;
+      setFeedback(message, "ok");
+      playFinishSound();
+
+      // Show rare gems the player didn't pick
+      const pickedIds = new Set(picked.map(x => x.id));
+      const rarePool = currentTopic.entries
+        .filter(e => !pickedIds.has(e.id) && e.rarity >= 60)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 10);
+
+      if (rarePool.length > 0) {
+        elMissedTags.innerHTML = rarePool
+          .map(e => `<span class="missed-tag">${e.name} (${e.rarity}k)</span>`)
+          .join("");
+        elMissedPanel.style.display = "block";
+      }
+    }
+
+    // =========================================================================
+    // XUẤT ẢNH HÓA ĐƠN PNG (CANVAS RENDERER)
+    // =========================================================================
+    function exportReceiptPNG() {
+      const width = 640;
+      const rowHeight = 68;
+      const height = 270 + Math.max(1, picked.length) * rowHeight;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      // Paper background
+      ctx.fillStyle = "#fffef9";
+      ctx.fillRect(0, 0, width, height);
+
+      // Border
+      ctx.strokeStyle = "#d4c8b0";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(14, 14, width - 28, height - 28);
+
+      // Header
+      ctx.fillStyle = "#b8332a";
+      ctx.font = "bold 28px 'Courier New', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("HÓA ĐƠN NGÕ NGÁCH", width / 2, 64);
+
+      ctx.fillStyle = "#6b6154";
+      ctx.font = "15px 'Courier New', monospace";
+      ctx.fillText(`CHỦ ĐỀ: ${currentTopic.label.toUpperCase()}`, width / 2, 92);
+
+      // Dashed divider
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(36, 114);
+      ctx.lineTo(width - 36, 114);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      let y = 152;
+      if (picked.length === 0) {
+        ctx.fillStyle = "#6b6154";
+        ctx.font = "16px sans-serif";
+        ctx.fillText("Hóa đơn trống", width / 2, y + 20);
+        y += rowHeight;
+      } else {
+        picked.forEach((item, idx) => {
+          const tier = TIERS[item.rarity] || TIERS[5];
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#1f1b16";
+          ctx.font = "bold 19px 'Courier New', monospace";
+          ctx.fillText(`${String(idx + 1).padStart(2, "0")}. ${item.name}`, 40, y);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = tier.color;
+          ctx.fillText(tier.label, width - 40, y);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#6b6154";
+          ctx.font = "14px sans-serif";
+          const noteText = `[${item.group}] ${item.note}`.slice(0, 56);
+          ctx.fillText(noteText, 40, y + 23);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = tier.color;
+          ctx.font = "bold 13px 'Courier New', monospace";
+          ctx.fillText(`[${tier.stamp}]`, width - 40, y + 23);
+
+          y += rowHeight;
+        });
+      }
+
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(36, y - 10);
+      ctx.lineTo(width - 36, y - 10);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const subtotal = picked.reduce((s, x) => s + x.rarity, 0);
+      const combo = computeCombo();
+      const total = subtotal + combo;
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#1f1b16";
+      ctx.font = "17px 'Courier New', monospace";
+      ctx.fillText(`Tạm tính (${picked.length}/7):`, 40, y + 24);
+      ctx.textAlign = "right";
+      ctx.fillText(formatVND(subtotal), width - 40, y + 24);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = combo > 0 ? "#165c40" : "#6b6154";
+      ctx.fillText("Combo Xuyên Việt:", 40, y + 52);
+      ctx.textAlign = "right";
+      ctx.fillText(combo > 0 ? `+${formatVND(combo)}` : "0đ", width - 40, y + 52);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#b8332a";
+      ctx.font = "bold 24px 'Courier New', monospace";
+      ctx.fillText("TỔNG CỘNG:", 40, y + 90);
+      ctx.textAlign = "right";
+      ctx.fillText(formatVND(total), width - 40, y + 90);
+
+      const link = document.createElement("a");
+      link.download = `hoa-don-ngo-ngach-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    // Event bindings
+    elSubmit.addEventListener("click", handleSubmit);
+    elInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") handleSubmit();
     });
-    TOTAL+=T.list.length;
-  });
+    document.getElementById("btn-reset").addEventListener("click", resetRound);
+    document.getElementById("btn-export").addEventListener("click", exportReceiptPNG);
 
-  function lookupItem(tk,text){
-    var T=TOPICS[tk],k=nz(text);if(!k)return{status:"miss"};
-    if(T.db[k])return{status:"exact",item:T.db[k]};
-    var kf=iyFold(k);if(T.db[kf])return{status:"exact",item:T.db[kf]};
-    if(kf.length<3)return{status:"miss"};
-    var maxDist=kf.length>=10?2:1,best=null,bestD=maxDist+1;
-    for(var a in T.db){
-      if(Math.abs(a.length-kf.length)>maxDist)continue;
-      var d=lev(kf,a);
-      if(d<bestD){bestD=d;best=T.db[a];}
-      else if(d===bestD&&best&&T.db[a].r<best.r){best=T.db[a];}
-    }
-    if(!best)return{status:"miss"};
-    if(best.r>=68)return(bestD===1&&kf.length>=5)?{status:"spelling_hint"}:{status:"miss"};
-    return{status:"suggest",item:best};
-  }
-
-  var MAX=7,$=function(id){return document.getElementById(id);};
-  var state={mode:"daily",topic:"food",picks:[],sound:true,pending:null};
-  var now=new Date(),epochDays=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
-  var launchEpoch=Math.floor(Date.UTC(2026,10,1)/86400000),keys=Object.keys(TOPICS);
-  var DAILY={billNum:String(Math.max(1,epochDays-launchEpoch+1)).padStart(3,"0"),topic:keys[Math.abs(epochDays)%keys.length]};
-
-  /* Init Đông Sơn drum logo */
-  (function(){
-    var p=[],i,a,r;
-    for(i=0;i<28;i++){
-      a=i*Math.PI/14;
-      r=i%2?10:21;
-      p.push((32+r*Math.sin(a)).toFixed(1)+","+(32-r*Math.cos(a)).toFixed(1));
-    }
-    $("drum").innerHTML=
-      '<g fill="none" stroke="currentColor" stroke-width="2">' +
-      '<circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="6"/>' +
-      '</g><polygon points="'+p.join(" ")+'" fill="currentColor"/>';
-  })();
-
-  var audioCtx=null;
-  function playTone(type){
-    if(!state.sound)return;
-    try{
-      if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==="suspended")audioCtx.resume();
-      var t=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-      osc.connect(gain);gain.connect(audioCtx.destination);
-      if(type==="add"){osc.type="triangle";osc.frequency.setValueAtTime(520,t);osc.frequency.exponentialRampToValueAtTime(780,t+0.07);gain.gain.setValueAtTime(0.08,t);gain.gain.exponentialRampToValueAtTime(0.001,t+0.08);osc.start(t);osc.stop(t+0.08);}
-      else if(type==="nudge"){osc.type="sine";osc.frequency.setValueAtTime(440,t);osc.frequency.setValueAtTime(520,t+0.06);gain.gain.setValueAtTime(0.06,t);gain.gain.exponentialRampToValueAtTime(0.001,t+0.14);osc.start(t);osc.stop(t+0.14);}
-      else if(type==="err"){osc.type="sawtooth";osc.frequency.setValueAtTime(160,t);osc.frequency.linearRampToValueAtTime(110,t+0.14);gain.gain.setValueAtTime(0.07,t);gain.gain.exponentialRampToValueAtTime(0.001,t+0.15);osc.start(t);osc.stop(t+0.15);}
-      else if(type==="done"){osc.type="sine";osc.frequency.setValueAtTime(587.33,t);osc.frequency.setValueAtTime(880,t+0.09);gain.gain.setValueAtTime(0.09,t);gain.gain.exponentialRampToValueAtTime(0.001,t+0.28);osc.start(t);osc.stop(t+0.28);}
-    }catch(e){}
-  }
-
-  $("dt").textContent=now.toLocaleDateString("vi-VN");
-  $("footNote").innerHTML="Kho lưu trữ Dì Tư: <strong>"+TOTAL+" mục</strong><br>Cảm ơn quý khách · Hẹn gặp lại trong ngõ";
-  function vnd(r){return(r*1000).toLocaleString("vi-VN")+"đ";}
-  function say(txt,tone){
-    var m=$("msg");
-    m.textContent=txt;
-    m.className=tone||"";
-    if(tone==="err"){void m.offsetWidth;m.classList.add("shake");}
-  }
-  function clearSug(){state.pending=null;$("sugBox").innerHTML="";}
-
-  function mapSvg(counts,bKeys){
-    var isGeo=(state.topic==="food"||state.topic==="place");
-    function dot(x,y,active){return'<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(active?"#c4553a":"#fcfcf7")+'" stroke="#1d2b24" stroke-width="2"/>';}
-    if(isGeo){
-      return'<svg viewBox="0 0 70 150" aria-hidden="true"><path d="M44 8C30 24 56 40 42 62C28 84 52 104 40 124C36 134 42 142 48 146" fill="none" stroke="#b9c4bd" stroke-width="12" stroke-linecap="round"/>'+dot(42,28,counts[bKeys[0]])+dot(40,78,counts[bKeys[1]])+dot(42,128,counts[bKeys[2]])+'</svg>';
-    }
-    return'<svg viewBox="0 0 70 150" aria-hidden="true"><line x1="35" y1="22" x2="35" y2="128" stroke="#b9c4bd" stroke-width="10" stroke-linecap="round"/>'+dot(35,26,counts[bKeys[0]])+dot(35,75,counts[bKeys[1]])+dot(35,124,counts[bKeys[2]])+'</svg>';
-  }
-
-  function acceptItem(found){
-    clearSug();
-    if(state.picks.some(function(p){return p.n===found.n;})){playTone("err");say("Con ghi mục này vào bill rồi nè!","err");return;}
-    state.picks.push(found);$("in").value="";
-    var T=TOPICS[state.topic];
-    if(state.picks.length>=MAX){playTone("done");say("Đủ 7 mục rồi! Dì Tư chốt sổ xuất hóa đơn cho con đây.","ok");}
-    else{playTone("add");say(T.say[tierIdx(found.r)],"ok");}
-    render();
-    if(state.picks.length<MAX)$("in").focus();
-  }
-
-  function render(){
-    var T=TOPICS[state.topic],bKeys=Object.keys(T.buckets),counts={};bKeys.forEach(function(k){counts[k]=0;});
-    var sum=0,top=0;
-    state.picks.forEach(function(it){sum+=it.r;if(it.r>top)top=it.r;if(it.g==="K")bKeys.forEach(function(k){counts[k]++;});else if(counts[it.g]!==undefined)counts[it.g]++;});
-    var hasCombo=state.picks.length>0&&bKeys.every(function(k){return counts[k]>0;}),bonus=hasCombo?30:0,done=state.picks.length>=MAX;
-
-    $("cnt").textContent="Đã ghi "+state.picks.length+"/"+MAX;
-    $("mDaily").classList.toggle("active",state.mode==="daily");
-    $("mFree").classList.toggle("active",state.mode==="free");
-    document.querySelectorAll(".top-btn").forEach(function(btn){
-      var tk=btn.getAttribute("data-t");
-      btn.classList.toggle("active",tk===state.topic);
-      btn.disabled=(state.mode==="daily"&&tk!==DAILY.topic);
+    document.getElementById("btn-sound").addEventListener("click", e => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊 Tiếng" : "🔇 Tắt tiếng";
     });
-    if(state.mode==="daily"){
-      $("billNo").textContent="Bill #"+DAILY.billNum;
-      $("dailyBar").style.display="block";
-      $("dailyBar").innerHTML="Chủ đề hôm nay: <strong>"+T.icon+" "+T.label+"</strong> · ("+T.list.length+" mục trong sổ)";
-    }else{$("billNo").textContent="Bill Tự Do";$("dailyBar").style.display="none";}
 
-    $("qTitle").textContent=T.title;$("qSub").textContent=T.sub;$("in").placeholder=T.placeholder;$("in").disabled=done;$("go").disabled=done;
-
-    var rows=state.picks.map(function(g){
-      var ti=tierIdx(g.r),badge=ti===5?'<span class="stamp krillion">ĐỘC BẢN</span>':(ti===4&&g.r===top?'<span class="stamp">NGÁCH SÂU</span>':"");
-      return '<li><span class="item-main"><span class="nm">'+g.n+'<span class="tag">'+(g.g==="K"?"Khắp":T.buckets[g.g])+'</span>'+badge+'</span><small>'+TIERS[ti]+(g.d?" · "+g.d:"")+'</small></span><i></i><b>'+vnd(g.r)+'</b></li>';
+    document.getElementById("btn-timer-mode").addEventListener("click", e => {
+      timedMode = !timedMode;
+      e.target.textContent = timedMode ? "⏱ 90 Giây" : "⏱ Tự do";
+      resetRound();
     });
-    if(hasCombo)rows.push('<li class="bonus-row"><span class="item-main"><span class="nm">★ '+T.comboName+'</span><small>Đủ cả 3 nhánh trong một bill</small></span><i></i><b>+'+vnd(bonus)+'</b></li>');
-    if(state.picks.length)rows.push('<li class="tot"><span>TỔNG CỘNG</span><i></i><b>'+vnd(sum+bonus)+'</b></li>');
-    $("bill").innerHTML=rows.join("");
 
-    if(state.picks.length){
-      $("mp").style.display="flex";
-      $("mp").innerHTML=mapSvg(counts,bKeys)+"<p><strong>"+T.mapTitle+"</strong>"+bKeys.map(function(k){return T.buckets[k]+" ×"+counts[k];}).join("<br>")+"</p>";
-    }else{$("mp").style.display="none";}
-
-    if(done){
-      var picked={};state.picks.forEach(function(p){picked[p.n]=true;});
-      var gems=T.list.filter(function(x){return x.r>=85&&!picked[x.n];}).slice(0,3);
-      var gemsHtml=gems.length?'<div class="reveal-box"><strong>💡 Gợi ý ngách từ Dì Tư (bạn chưa gọi):</strong><ul class="reveal-list">'+gems.map(function(gm){return'<li><b>'+gm.n+'</b> ('+vnd(gm.r)+') — '+gm.d+'</li>';}).join("")+'</ul></div>':"";
-      $("sum").innerHTML='<span class="paid">ĐÃ THANH TOÁN</span><br>Dì Tư chốt sổ: “'+TIERS[tierIdx(top)]+'”.'+gemsHtml+'<div class="btns"><button type="button" class="primary" id="cpBtn">Chép bill</button><button type="button" id="rsBtn">Gọi lại</button></div>';
-      $("cpBtn").onclick=function(){
-        var txt="Ngõ Ngách ("+T.label+") · "+$("billNo").textContent+"\n"+state.picks.map(function(g,i){return(i+1)+". "+g.n+" … "+vnd(g.r);}).join("\n")+"\nTỔNG: "+vnd(sum+bonus);
-        if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){say("Đã chép bill vào bộ nhớ tạm!","ok");});
-      };
-      $("rsBtn").onclick=resetRound;
-    }else{$("sum").innerHTML="";}
-  }
-
-  function submit(){
-    if(state.picks.length>=MAX)return;
-    var trimmed=$("in").value.trim();if(!trimmed)return;
-    if(state.pending&&state.pending.rawInput===trimmed){acceptItem(state.pending.item);return;}
-    clearSug();
-    var res=lookupItem(state.topic,trimmed);
-    if(res.status==="exact"){acceptItem(res.item);return;}
-    if(res.status==="suggest"){
-      if(state.picks.some(function(p){return p.n===res.item.n;})){playTone("err");say("Con ghi mục này vào bill rồi nè!","err");return;}
-      playTone("nudge");
-      say("Dì Tư nghi con gõ nhầm chính tả:","hint");
-      state.pending={item:res.item,rawInput:trimmed};
-      $("sugBox").innerHTML='<button type="button" class="suggest-btn" id="confirmSug"><span>👉 Ý con là: <u>'+res.item.n+'</u>?</span><small>Chạm hoặc nhấn Enter</small></button>';
-      $("confirmSug").onclick=function(){acceptItem(res.item);};
-      return;
-    }
-    if(res.status==="spelling_hint"){playTone("nudge");say("🔍 Suýt trúng hàng ngách sâu! Dì Tư thấy sai chính tả — con kiểm tra lại chữ nhé.","hint");return;}
-    playTone("err");
-    say("Dì Tư chưa ghi nhận mục này trong sổ. Con thử gọi tên khác đi!","err");
-  }
-
-  function resetRound(){state.picks=[];clearSug();$("msg").textContent="";$("in").value="";render();$("in").focus();}
-
-  $("sndBtn").onclick=function(){state.sound=!state.sound;$("sndBtn").textContent=state.sound?"🔊":"🔇";};
-  $("thmBtn").onclick=function(){
-    var cur=document.documentElement.getAttribute("data-theme");
-    document.documentElement.setAttribute("data-theme",cur==="dark"?"light":"dark");
-  };
-  $("go").onclick=submit;
-  $("in").addEventListener("keydown",function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==="Enter"){e.preventDefault();submit();}});
-  $("in").addEventListener("input",function(){if(state.pending&&$("in").value.trim()!==state.pending.rawInput){clearSug();$("msg").textContent="";}});
-  $("mDaily").onclick=function(){state.mode="daily";state.topic=DAILY.topic;resetRound();};
-  $("mFree").onclick=function(){state.mode="free";resetRound();};
-  document.querySelectorAll(".top-btn").forEach(function(btn){btn.onclick=function(){if(!btn.disabled){state.topic=btn.getAttribute("data-t");resetRound();}};});
-
-  state.topic=DAILY.topic;render();$("in").focus();
-})();
-</script>
+    // Boot
+    resetRound();
+  </script>
 </body>
 </html>
