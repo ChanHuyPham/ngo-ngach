@@ -73,7 +73,6 @@
       overflow-x: hidden;
     }
 
-    /* Vietnamese Culture SVG Background Layer */
     .culture-backdrop {
       position: fixed;
       inset: 0;
@@ -217,7 +216,7 @@
       color: var(--muted);
       padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -228,11 +227,57 @@
       border-color: var(--border-strong);
     }
 
+    .topic-tab.daily-tab {
+      border-color: rgba(56, 163, 158, 0.55);
+      color: #6ce5df;
+    }
+
+    [data-theme="light"] .topic-tab.daily-tab {
+      color: #165c40;
+      border-color: #2b8a64;
+    }
+
     .topic-tab.active {
       background: linear-gradient(135deg, var(--accent) 0%, #9c251d 100%);
       border-color: var(--gold);
       color: #fff;
       box-shadow: 0 4px 14px rgba(224, 79, 68, 0.35);
+    }
+
+    /* Daily 7-step tracker */
+    .daily-steps {
+      display: none;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .daily-steps.visible {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .step-dot {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .step-dot.current {
+      background: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 8px rgba(229, 184, 105, 0.45);
+    }
+
+    .step-dot.done {
+      background: #38a39e;
+      border-color: #38a39e;
+    }
+
+    .step-dot.skipped {
+      background: rgba(224, 79, 68, 0.45);
+      border-color: var(--accent);
     }
 
     .prompt-box {
@@ -252,10 +297,11 @@
       font-size: 0.76rem;
       color: var(--gold);
       margin-bottom: 6px;
+      gap: 8px;
     }
 
     .prompt-text {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       line-height: 1.45;
       margin: 0;
@@ -328,7 +374,7 @@
       flex: 1;
       padding: 13px 14px;
       font-family: var(--sans);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       border: 1.5px solid var(--border-strong);
       border-radius: 10px;
       background: var(--input-bg);
@@ -347,12 +393,26 @@
       color: #fff;
       border: 1px solid rgba(229, 184, 105, 0.4);
       border-radius: 10px;
-      padding: 0 18px;
+      padding: 0 16px;
       font-family: var(--sans);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .input-row button.skip-btn {
+      background: var(--chip-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      padding: 0 12px;
+      font-size: 0.84rem;
+    }
+
+    .input-row button.skip-btn:hover {
+      color: var(--ink);
+      border-color: var(--gold);
     }
 
     .input-row button:hover { filter: brightness(1.08); }
@@ -483,6 +543,10 @@
       animation: popIn 0.2s ease;
     }
 
+    .receipt-item.skipped-item {
+      opacity: 0.55;
+    }
+
     @keyframes popIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -605,7 +669,6 @@
   </style>
 </head>
 <body>
-  <!-- VIETNAMESE CULTURAL PATTERNS & WATERMARKS -->
   <div class="culture-backdrop" aria-hidden="true">
     <svg class="culture-pattern-svg" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -635,14 +698,6 @@
         <circle cx="200" cy="200" r="34" />
         <polygon fill="#e5b869" fill-opacity="0.25"
           points="200,142 208,180 232,150 220,186 254,172 226,196 260,200 226,204 254,228 220,214 232,250 208,220 200,258 192,220 168,250 180,214 146,228 174,204 140,200 174,196 146,172 180,186 168,150 192,180" />
-        <g stroke-width="2">
-          <path d="M200 26 L216 36 L194 40 L204 48" />
-          <path d="M350 112 L348 131 L334 114 L331 126" />
-          <path d="M350 288 L332 296 L342 276 L330 278" />
-          <path d="M200 374 L184 364 L206 360 L196 352" />
-          <path d="M50 288 L52 269 L66 286 L69 274" />
-          <path d="M50 112 L68 104 L58 124 L70 122" />
-        </g>
       </g>
     </svg>
 
@@ -653,10 +708,6 @@
         <circle cx="110" cy="147" r="9" />
         <line x1="78" y1="162" x2="78" y2="215" />
         <line x1="142" y1="162" x2="142" y2="215" />
-        <path d="M225 145 C242 170, 242 195, 225 215 C208 195, 208 170, 225 145 Z" fill="#e5b869" fill-opacity="0.14" />
-        <path d="M225 215 C195 205, 185 182, 198 162 C212 175, 218 194, 225 215 Z" />
-        <path d="M225 215 C255 205, 265 182, 252 162 C238 175, 232 194, 225 215 Z" />
-        <path d="M170 218 Q225 208 280 218" />
       </g>
     </svg>
   </div>
@@ -687,6 +738,8 @@
 
       <div class="topic-tabs" id="topic-tabs"></div>
 
+      <div class="daily-steps" id="daily-steps"></div>
+
       <div class="prompt-box">
         <div class="prompt-meta">
           <span id="db-count">Đang tải dữ liệu...</span>
@@ -714,6 +767,7 @@
           disabled
         />
         <button id="submit-btn" disabled>Ghi Sổ</button>
+        <button id="skip-btn" class="skip-btn" style="display:none" title="Bỏ qua câu hỏi này">Bỏ qua →</button>
       </div>
 
       <div class="feedback" id="feedback"></div>
@@ -750,13 +804,13 @@
             <line x1="12" y1="24" x2="12" y2="28" stroke="#e5b869" stroke-width="1.5" />
           </svg>
         </div>
-        <p id="receipt-subtitle">CHỦ ĐỀ: ĐỊA DANH • 7 MỤC</p>
+        <p id="receipt-subtitle">CHỦ ĐỀ: THỬ THÁCH NGÀY • 7 CÂU</p>
       </div>
 
       <ul class="receipt-list" id="receipt-list">
         <li class="receipt-empty">
           Chưa có mục nào trên hóa đơn.<br />
-          Hãy nhập 7 đáp án để hoàn thành lượt chơi!
+          Hãy hoàn thành 7 câu hỏi để chốt hóa đơn!
         </li>
       </ul>
 
@@ -766,7 +820,7 @@
           <span id="subtotal-val">0đ</span>
         </div>
         <div class="total-row" id="combo-row" style="color:var(--muted)">
-          <span>Combo Xuyên Việt (3 miền):</span>
+          <span id="combo-label">Combo Xuyên Việt (3 miền):</span>
           <span id="combo-val">0đ</span>
         </div>
         <div class="total-row grand">
@@ -789,9 +843,14 @@
 
   <script>
     // =========================================================================
-    // CẤU HÌNH CHỦ ĐỀ & ĐƯỜNG DẪN FILE DỮ LIỆU RỜI (data/*.txt)
+    // CẤU HÌNH CHỦ ĐỀ THƯỜNG & DAILY CHALLENGE (7 CÂU NICHE KHÁC NHAU MỖI NGÀY)
     // =========================================================================
     const TOPIC_CONFIG = {
+      daily: {
+        label: "⚡ Thử Thách Ngày",
+        isDaily: true,
+        poolFile: "data/daily-pool.txt"
+      },
       diadanh: {
         label: "Địa Danh",
         prompt: "Kể tên 7 tỉnh thành, vùng đất, hòn đảo hoặc thắng cảnh Việt Nam.",
@@ -837,7 +896,7 @@
     }
 
     // =========================================================================
-    // CHUẨN HÓA VĂN BẢN & PHÂN CỤM TÌM KIẾM MỜ (BUCKETED LEVENSHTEIN)
+    // CHUẨN HÓA VĂN BẢN & PHÂN CỤM TÌM KIẾM MỜ
     // =========================================================================
     function removeDiacritics(str) {
       return str
@@ -879,11 +938,11 @@
       return matrix[b.length][a.length];
     }
 
-    function parseRawTopic(topicKey, meta, rawText) {
+    function parseBankText(bankId, rawText) {
       const entries = [];
       const exactMap = new Map();
       const asciiMap = new Map();
-      const wordBuckets = new Map(); // wordCount -> Array<{ key, entry }>
+      const wordBuckets = new Map();
       const seenNames = new Set();
 
       rawText
@@ -905,11 +964,10 @@
           if (!name || seenNames.has(normName)) return;
           seenNames.add(normName);
 
-          const entry = { id: idx, name, rarity, group, note, aliases };
+          const entry = { uid: `${bankId}:${idx}`, name, rarity, group, note, aliases };
           entries.push(entry);
 
-          const variants = [name, ...aliases];
-          variants.forEach(v => {
+          [name, ...aliases].forEach(v => {
             const kExact = normalizeText(v);
             const kAscii = normalizeAscii(v);
             if (kExact && !exactMap.has(kExact)) exactMap.set(kExact, entry);
@@ -922,31 +980,75 @@
           });
         });
 
-      return { ...meta, key: topicKey, entries, exactMap, asciiMap, wordBuckets };
+      return { bankId, entries, exactMap, asciiMap, wordBuckets };
     }
 
     // =========================================================================
-    // BỘ ĐỆM & TẢI FILE DỮ LIỆU RỜI (LAZY FETCH + CACHE)
+    // BỘ ĐỆM FILE DỮ LIỆU & CHỌN 7 CÂU HỎI NICHE THEO NGÀY (SEEDED PRNG)
     // =========================================================================
-    const topicCache = new Map();
-    let activeLoadToken = 0;
+    const fileCache = new Map(); // filePath -> parsedBank
+    let dailyPoolCache = null;
 
-    async function loadTopic(topicKey) {
-      if (topicCache.has(topicKey)) return topicCache.get(topicKey);
-
-      const meta = TOPIC_CONFIG[topicKey];
-      const response = await fetch(meta.file);
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} khi tải ${meta.file}`);
-      }
-      const rawText = await response.text();
-      const parsed = parseRawTopic(topicKey, meta, rawText);
-      topicCache.set(topicKey, parsed);
+    async function fetchBankFile(filePath) {
+      if (fileCache.has(filePath)) return fileCache.get(filePath);
+      const res = await fetch(filePath);
+      if (!res.ok) throw new Error(`HTTP ${res.status} khi tải ${filePath}`);
+      const text = await res.text();
+      const parsed = parseBankText(filePath, text);
+      fileCache.set(filePath, parsed);
       return parsed;
     }
 
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // Seeded PRNG (Mulberry32) để mọi người chơi trong cùng 1 ngày nhận chung 7 câu hỏi
+    function createDailyRng(dateStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < dateStr.length; i++) {
+        h ^= dateStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h += 0x6d2b79f5;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    async function getTodayDailyQuestions() {
+      if (!dailyPoolCache) {
+        const res = await fetch(TOPIC_CONFIG.daily.poolFile);
+        if (!res.ok) throw new Error(`Không tải được ${TOPIC_CONFIG.daily.poolFile}`);
+        const text = await res.text();
+        dailyPoolCache = text
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(l => l && !l.startsWith("#") && !l.startsWith("//"))
+          .map(line => {
+            const [id, tag, prompt, placeholder, file] = line.split("|").map(s => (s || "").trim());
+            return { id, tag, prompt, placeholder, file };
+          })
+          .filter(q => q.id && q.prompt && q.file);
+      }
+
+      const pool = [...dailyPoolCache];
+      const rng = createDailyRng(getTodayDateString());
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, Math.min(MAX_ITEMS, pool.length));
+    }
+
     // =========================================================================
-    // WEB AUDIO (TACTILE RECEIPT & STAMP SOUNDS)
+    // ÂM THANH WEB AUDIO
     // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
@@ -992,33 +1094,41 @@
     }
 
     // =========================================================================
-    // TRẠNG THÁI GAME & GIAO DIỆN
+    // TRẠNG THÁI GAME & ĐIỀU KHIỂN
     // =========================================================================
-    let activeTopicKey = "diadanh";
-    let currentTopic = null;
-    let picked = [];
+    let activeTopicKey = "daily";
+    let currentBank = null;
+    let dailyQuestions = [];      // 7 câu hỏi của ngày hôm nay
+    let dailyIndex = 0;           // Câu hiện tại (0..6)
+    let dailyBanksPlayed = [];    // Lưu các bank đã chơi để gợi ý đáp án hiếm cuối game
+    let picked = [];              // Danh sách các dòng trên hóa đơn (tối đa 7)
     let timedMode = false;
     let timeLeft = 90;
     let timerInterval = null;
     let roundFinished = false;
+    let activeLoadToken = 0;
 
     const elTabs = document.getElementById("topic-tabs");
+    const elDailySteps = document.getElementById("daily-steps");
     const elPrompt = document.getElementById("prompt-text");
     const elDbCount = document.getElementById("db-count");
     const elProgress = document.getElementById("progress-label");
     const elInput = document.getElementById("answer-input");
     const elSubmit = document.getElementById("submit-btn");
+    const elSkip = document.getElementById("skip-btn");
     const elFeedback = document.getElementById("feedback");
     const elReceiptList = document.getElementById("receipt-list");
     const elReceiptSub = document.getElementById("receipt-subtitle");
     const elCountItems = document.getElementById("count-items");
     const elSubtotal = document.getElementById("subtotal-val");
     const elComboRow = document.getElementById("combo-row");
+    const elComboLabel = document.getElementById("combo-label");
     const elComboVal = document.getElementById("combo-val");
     const elTotalVal = document.getElementById("total-val");
     const elTimerDisplay = document.getElementById("timer-display");
     const elMissedPanel = document.getElementById("missed-panel");
     const elMissedTags = document.getElementById("missed-tags");
+    const elRegionPills = document.getElementById("region-pills");
 
     function formatVND(kAmount) {
       if (!kAmount) return "0đ";
@@ -1028,25 +1138,72 @@
     function renderTabs() {
       elTabs.innerHTML = "";
       Object.keys(TOPIC_CONFIG).forEach(key => {
+        const cfg = TOPIC_CONFIG[key];
         const btn = document.createElement("button");
-        btn.className = "topic-tab" + (activeTopicKey === key ? " active" : "");
-        const cached = topicCache.get(key);
-        btn.textContent = cached
-          ? `${TOPIC_CONFIG[key].label} (${cached.entries.length})`
-          : TOPIC_CONFIG[key].label;
-        btn.onclick = () => switchTopic(key);
+        btn.className =
+          "topic-tab" +
+          (cfg.isDaily ? " daily-tab" : "") +
+          (activeTopicKey === key ? " active" : "");
+        btn.textContent = cfg.label;
+        btn.onclick = () => {
+          activeTopicKey = key;
+          resetRound();
+        };
         elTabs.appendChild(btn);
       });
     }
 
-    async function switchTopic(key) {
-      activeTopicKey = key;
-      await resetRound();
+    function renderDailyStepBar() {
+      const isDaily = TOPIC_CONFIG[activeTopicKey].isDaily;
+      elDailySteps.classList.toggle("visible", isDaily);
+      elSkip.style.display = isDaily ? "inline-block" : "none";
+      elRegionPills.style.visibility = isDaily ? "hidden" : "visible";
+      elComboLabel.textContent = isDaily
+        ? "Combo Đa Dạng (≥3 nhóm):"
+        : "Combo Xuyên Việt (3 miền):";
+
+      if (!isDaily) return;
+
+      elDailySteps.innerHTML = Array.from({ length: MAX_ITEMS }, (_, i) => {
+        let cls = "step-dot";
+        if (i < picked.length) {
+          cls += picked[i].skipped ? " skipped" : " done";
+        } else if (i === dailyIndex && !roundFinished) {
+          cls += " current";
+        }
+        return `<div class="${cls}" title="Câu ${i + 1}"></div>`;
+      }).join("");
+    }
+
+    async function loadCurrentDailyStep(token) {
+      const q = dailyQuestions[dailyIndex];
+      if (!q) return;
+
+      elPrompt.textContent = `Câu ${dailyIndex + 1}/${dailyQuestions.length}: ${q.prompt}`;
+      elDbCount.textContent = `Ngày ${getTodayDateString()} • Chủ đề: ${q.tag}`;
+      elInput.disabled = true;
+      elSubmit.disabled = true;
+      elSkip.disabled = true;
+      elInput.placeholder = "Đang tải kho đáp án...";
+
+      const bank = await fetchBankFile(q.file);
+      if (token !== activeLoadToken) return;
+
+      currentBank = bank;
+      dailyBanksPlayed.push({ tag: q.tag, bank });
+      elDbCount.textContent = `${q.tag} (${bank.entries.length} đáp án)`;
+      elInput.placeholder = q.placeholder || "Nhập 1 đáp án...";
+      elInput.disabled = false;
+      elSubmit.disabled = false;
+      elSkip.disabled = false;
+      elInput.focus();
     }
 
     async function resetRound() {
       clearInterval(timerInterval);
       picked = [];
+      dailyIndex = 0;
+      dailyBanksPlayed = [];
       roundFinished = false;
       timeLeft = 90;
       elInput.value = "";
@@ -1054,74 +1211,80 @@
       elFeedback.className = "feedback";
       elMissedPanel.style.display = "none";
 
-      const meta = TOPIC_CONFIG[activeTopicKey];
+      const cfg = TOPIC_CONFIG[activeTopicKey];
       renderTabs();
-      elPrompt.textContent = meta.prompt;
-      elReceiptSub.textContent = `CHỦ ĐỀ: ${meta.label.toUpperCase()} • ${MAX_ITEMS} MỤC`;
+      renderDailyStepBar();
       renderReceipt();
 
-      // Tải file dữ liệu rời nếu chưa có trong cache
       const token = ++activeLoadToken;
-      if (!topicCache.has(activeTopicKey)) {
-        elDbCount.textContent = `Đang tải ${meta.file}...`;
-        elInput.disabled = true;
-        elSubmit.disabled = true;
-        elInput.placeholder = "Đang tải kho đáp án...";
+
+      if (timedMode) {
+        elTimerDisplay.textContent = `${timeLeft}s`;
+        elTimerDisplay.classList.remove("urgent");
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          elTimerDisplay.textContent = `${timeLeft}s`;
+          if (timeLeft <= 15) elTimerDisplay.classList.add("urgent");
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            endRound("Hết giờ! Hóa đơn đã được chốt.");
+          }
+        }, 1000);
+      } else {
+        elTimerDisplay.textContent = "∞";
+        elTimerDisplay.classList.remove("urgent");
       }
 
       try {
-        const loaded = await loadTopic(activeTopicKey);
-        if (token !== activeLoadToken) return; // Người chơi đã chuyển sang tab khác
-
-        currentTopic = loaded;
-        renderTabs();
-        elDbCount.textContent = `Kho dữ liệu: ${currentTopic.entries.length.toLocaleString("vi-VN")} đáp án`;
-        elInput.placeholder = currentTopic.placeholder;
-        elInput.disabled = false;
-        elSubmit.disabled = false;
-
-        if (timedMode) {
-          elTimerDisplay.textContent = `${timeLeft}s`;
-          elTimerDisplay.classList.remove("urgent");
-          timerInterval = setInterval(() => {
-            timeLeft--;
-            elTimerDisplay.textContent = `${timeLeft}s`;
-            if (timeLeft <= 15) elTimerDisplay.classList.add("urgent");
-            if (timeLeft <= 0) {
-              clearInterval(timerInterval);
-              endRound("Hết giờ! Hóa đơn đã được chốt.");
-            }
-          }, 1000);
+        if (cfg.isDaily) {
+          elReceiptSub.textContent = `THỬ THÁCH NGÀY ${getTodayDateString()} • 7 CÂU`;
+          dailyQuestions = await getTodayDailyQuestions();
+          if (token !== activeLoadToken) return;
+          await loadCurrentDailyStep(token);
         } else {
-          elTimerDisplay.textContent = "∞";
-          elTimerDisplay.classList.remove("urgent");
-        }
+          elPrompt.textContent = cfg.prompt;
+          elReceiptSub.textContent = `CHỦ ĐỀ: ${cfg.label.toUpperCase()} • ${MAX_ITEMS} MỤC`;
+          elDbCount.textContent = `Đang tải ${cfg.file}...`;
+          elInput.disabled = true;
+          elSubmit.disabled = true;
 
-        elInput.focus();
+          const bank = await fetchBankFile(cfg.file);
+          if (token !== activeLoadToken) return;
+
+          currentBank = bank;
+          elDbCount.textContent = `Kho dữ liệu: ${bank.entries.length.toLocaleString("vi-VN")} đáp án`;
+          elInput.placeholder = cfg.placeholder;
+          elInput.disabled = false;
+          elSubmit.disabled = false;
+          elInput.focus();
+        }
       } catch (err) {
         if (token !== activeLoadToken) return;
-        currentTopic = null;
+        currentBank = null;
         elDbCount.textContent = "Lỗi tải dữ liệu";
-        elInput.placeholder = "Không thể đọc file dữ liệu...";
         setFeedback(
-          `Không tải được "${meta.file}". Hãy mở qua HTTP server (VS Code Live Server, python -m http.server) hoặc GitHub Pages.`,
+          `Không tải được file dữ liệu (${err.message}). Hãy kiểm tra thư mục data/ trên repo hoặc mở qua HTTP server.`,
           "err"
         );
       }
     }
 
     function computeCombo() {
-      const groups = new Set(picked.map(item => item.group));
+      const validItems = picked.filter(x => !x.skipped);
+      const groups = new Set(validItems.map(item => item.group));
       const has3Mainland = groups.has("Bắc") && groups.has("Trung") && groups.has("Nam");
       const has3Diverse = groups.size >= 3;
       return has3Mainland || has3Diverse ? COMBO_BONUS : 0;
     }
 
     function renderReceipt() {
-      elProgress.textContent = `Tiến độ: ${picked.length} / ${MAX_ITEMS}`;
-      elCountItems.textContent = picked.length;
+      const answeredCount = picked.filter(x => !x.skipped).length;
+      elProgress.textContent = TOPIC_CONFIG[activeTopicKey].isDaily
+        ? `Câu hỏi: ${Math.min(dailyIndex + 1, MAX_ITEMS)} / ${MAX_ITEMS}`
+        : `Tiến độ: ${picked.length} / ${MAX_ITEMS}`;
+      elCountItems.textContent = answeredCount;
 
-      const activeGroups = new Set(picked.map(x => x.group));
+      const activeGroups = new Set(picked.filter(x => !x.skipped).map(x => x.group));
       document.querySelectorAll(".region-pill").forEach(pill => {
         const reg = pill.getAttribute("data-region");
         pill.classList.toggle("lit", activeGroups.has(reg));
@@ -1131,13 +1294,27 @@
         elReceiptList.innerHTML = `
           <li class="receipt-empty">
             Chưa có mục nào trên hóa đơn.<br />
-            Hãy nhập 7 đáp án để hoàn thành lượt chơi!
+            Hãy nhập đáp án để hoàn thành 7 mục!
           </li>`;
       } else {
         elReceiptList.innerHTML = picked
           .map((item, idx) => {
+            if (item.skipped) {
+              return `
+                <li class="receipt-item skipped-item">
+                  <div class="item-top">
+                    <span>${String(idx + 1).padStart(2, "0")}. [Bỏ qua — ${item.questionTag}]</span>
+                    <span>0đ</span>
+                  </div>
+                  <div class="item-note">
+                    <span>Không ghi nhận đáp án ở câu này</span>
+                    <span class="stamp">BỎ QUA</span>
+                  </div>
+                </li>`;
+            }
             const tier = TIERS[item.rarity] || TIERS[5];
             const color = getTierColor(item.rarity);
+            const prefixTag = item.questionTag ? `${item.questionTag} • ${item.group}` : item.group;
             return `
               <li class="receipt-item">
                 <div class="item-top">
@@ -1145,7 +1322,7 @@
                   <span style="color:${color}">${tier.label}</span>
                 </div>
                 <div class="item-note">
-                  <span>[${item.group}] ${item.note}</span>
+                  <span>[${prefixTag}] ${item.note}</span>
                   <span class="stamp" style="color:${color}">${tier.stamp}</span>
                 </div>
               </li>`;
@@ -1153,7 +1330,7 @@
           .join("");
       }
 
-      const subtotal = picked.reduce((sum, x) => sum + x.rarity, 0);
+      const subtotal = picked.reduce((sum, x) => sum + (x.skipped ? 0 : x.rarity), 0);
       const combo = computeCombo();
       const total = subtotal + combo;
       const isDark = document.documentElement.getAttribute("data-theme") !== "light";
@@ -1166,7 +1343,7 @@
     }
 
     function findBestFuzzyMatch(rawInput) {
-      if (!currentTopic) return null;
+      if (!currentBank) return null;
       const qAscii = normalizeAscii(rawInput);
       if (qAscii.length < 3) return null;
 
@@ -1176,7 +1353,7 @@
       let bestDist = Infinity;
 
       for (let wc = Math.max(1, qWords - 1); wc <= qWords + 1; wc++) {
-        const bucket = currentTopic.wordBuckets.get(wc);
+        const bucket = currentBank.wordBuckets.get(wc);
         if (!bucket) continue;
 
         for (let i = 0; i < bucket.length; i++) {
@@ -1196,25 +1373,62 @@
       return bestEntry;
     }
 
-    function acceptEntry(entry) {
+    async function acceptEntry(entry) {
       if (roundFinished) return;
-      if (picked.some(x => x.id === entry.id)) {
+      const isDaily = TOPIC_CONFIG[activeTopicKey].isDaily;
+
+      if (!isDaily && picked.some(x => x.uid === entry.uid)) {
         setFeedback(`"${entry.name}" đã có trên hóa đơn rồi!`, "err");
         playErrorSound();
         return;
       }
 
-      picked.push(entry);
+      const itemToAdd = isDaily
+        ? { ...entry, questionTag: dailyQuestions[dailyIndex]?.tag || "Daily" }
+        : entry;
+
+      picked.push(itemToAdd);
       elInput.value = "";
-      renderReceipt();
       playAcceptSound(entry.rarity);
 
       const tier = TIERS[entry.rarity] || TIERS[5];
       setFeedback(`✓ Đã ghi sổ: ${entry.name} (+${tier.label} • ${tier.stamp})`, "ok");
 
-      if (picked.length >= MAX_ITEMS) {
+      if (isDaily) {
+        dailyIndex++;
+        renderDailyStepBar();
+        renderReceipt();
+
+        if (dailyIndex >= dailyQuestions.length) {
+          clearInterval(timerInterval);
+          endRound("🎉 Hoàn thành Thử Thách Ngày! Bạn có thể xuất ảnh PNG để khoe thành tích.");
+        } else {
+          await loadCurrentDailyStep(activeLoadToken);
+        }
+      } else {
+        renderReceipt();
+        if (picked.length >= MAX_ITEMS) {
+          clearInterval(timerInterval);
+          endRound("🎉 Hoàn thành hóa đơn 7 mục! Bạn có thể xuất ảnh PNG hoặc chơi lượt mới.");
+        }
+      }
+    }
+
+    async function skipDailyQuestion() {
+      if (roundFinished || !TOPIC_CONFIG[activeTopicKey].isDaily) return;
+      const q = dailyQuestions[dailyIndex];
+      picked.push({ skipped: true, questionTag: q?.tag || "Daily", rarity: 0 });
+      elInput.value = "";
+      dailyIndex++;
+      renderDailyStepBar();
+      renderReceipt();
+      setFeedback(`Đã bỏ qua câu "${q?.tag}".`, "hint");
+
+      if (dailyIndex >= dailyQuestions.length) {
         clearInterval(timerInterval);
-        endRound("🎉 Hoàn thành hóa đơn 7 mục! Bạn có thể xuất ảnh PNG hoặc chơi lượt mới.");
+        endRound("Hoàn thành lượt Thử Thách Ngày! Hóa đơn đã được chốt.");
+      } else {
+        await loadCurrentDailyStep(activeLoadToken);
       }
     }
 
@@ -1235,7 +1449,7 @@
     }
 
     function handleSubmit() {
-      if (roundFinished || !currentTopic) return;
+      if (roundFinished || !currentBank) return;
       const raw = elInput.value.trim();
       if (!raw) return;
 
@@ -1243,8 +1457,8 @@
       const normAscii = normalizeAscii(raw);
 
       const match =
-        currentTopic.exactMap.get(normExact) ||
-        currentTopic.asciiMap.get(normAscii);
+        currentBank.exactMap.get(normExact) ||
+        currentBank.asciiMap.get(normAscii);
 
       if (match) {
         acceptEntry(match);
@@ -1252,13 +1466,13 @@
       }
 
       const fuzzy = findBestFuzzyMatch(raw);
-      if (fuzzy && !picked.some(x => x.id === fuzzy.id)) {
+      if (fuzzy && !picked.some(x => x.uid === fuzzy.uid)) {
         setFeedback(`Không tìm thấy chính xác "${raw}".`, "hint", fuzzy);
         playErrorSound();
         return;
       }
 
-      setFeedback(`Chưa có "${raw}" trong kho dữ liệu chủ đề này.`, "err");
+      setFeedback(`Chưa có "${raw}" trong kho đáp án của câu hỏi này.`, "err");
       playErrorSound();
     }
 
@@ -1266,32 +1480,48 @@
       roundFinished = true;
       elInput.disabled = true;
       elSubmit.disabled = true;
+      elSkip.disabled = true;
       setFeedback(message, "ok");
       playFinishSound();
 
-      if (!currentTopic) return;
-      const pickedIds = new Set(picked.map(x => x.id));
-      const rarePool = currentTopic.entries
-        .filter(e => !pickedIds.has(e.id) && e.rarity >= 60)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 10);
+      const pickedUids = new Set(picked.filter(x => !x.skipped).map(x => x.uid));
+      let rarePool = [];
+
+      if (TOPIC_CONFIG[activeTopicKey].isDaily) {
+        dailyBanksPlayed.forEach(({ tag, bank }) => {
+          const rares = bank.entries.filter(e => !pickedUids.has(e.uid) && e.rarity >= 30);
+          if (rares.length > 0) {
+            const sample = rares[Math.floor(Math.random() * rares.length)];
+            rarePool.push({ ...sample, labelPrefix: `${tag}: ` });
+          }
+        });
+      } else if (currentBank) {
+        rarePool = currentBank.entries
+          .filter(e => !pickedUids.has(e.uid) && e.rarity >= 60)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 10)
+          .map(e => ({ ...e, labelPrefix: "" }));
+      }
 
       if (rarePool.length > 0) {
         elMissedTags.innerHTML = rarePool
-          .map(e => `<span class="missed-tag">${e.name} (${e.rarity}k)</span>`)
+          .map(e => `<span class="missed-tag">${e.labelPrefix}${e.name} (${e.rarity}k)</span>`)
           .join("");
         elMissedPanel.style.display = "block";
       }
     }
 
     // =========================================================================
-    // XUẤT ẢNH HÓA ĐƠN PNG (CANVAS RENDERER)
+    // XUẤT ẢNH HÓA ĐƠN PNG
     // =========================================================================
     function exportReceiptPNG() {
       const width = 660;
       const rowHeight = 72;
       const height = 290 + Math.max(1, picked.length) * rowHeight;
-      const topicLabel = TOPIC_CONFIG[activeTopicKey].label;
+      const isDaily = TOPIC_CONFIG[activeTopicKey].isDaily;
+      const subtitleText = isDaily
+        ? `THỬ THÁCH NGÀY ${getTodayDateString()}`
+        : `CHỦ ĐỀ: ${TOPIC_CONFIG[activeTopicKey].label.toUpperCase()}`;
 
       const canvas = document.createElement("canvas");
       canvas.width = width;
@@ -1318,7 +1548,7 @@
 
       ctx.fillStyle = "#a69e8e";
       ctx.font = "14px 'Space Mono', monospace";
-      ctx.fillText(`CHỦ ĐỀ: ${topicLabel.toUpperCase()}`, width / 2, 98);
+      ctx.fillText(subtitleText, width / 2, 98);
 
       ctx.setLineDash([8, 6]);
       ctx.strokeStyle = "rgba(229, 184, 105, 0.35)";
@@ -1336,6 +1566,17 @@
         y += rowHeight;
       } else {
         picked.forEach((item, idx) => {
+          if (item.skipped) {
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#7a7367";
+            ctx.font = "bold 17px 'Space Mono', monospace";
+            ctx.fillText(`${String(idx + 1).padStart(2, "0")}. [Bỏ qua — ${item.questionTag}]`, 40, y);
+            ctx.textAlign = "right";
+            ctx.fillText("0đ", width - 40, y);
+            y += rowHeight;
+            return;
+          }
+
           const tier = TIERS[item.rarity] || TIERS[5];
           ctx.textAlign = "left";
           ctx.fillStyle = "#f4efe4";
@@ -1349,7 +1590,8 @@
           ctx.textAlign = "left";
           ctx.fillStyle = "#a69e8e";
           ctx.font = "14px 'Be Vietnam Pro', sans-serif";
-          const noteText = `[${item.group}] ${item.note}`.slice(0, 56);
+          const prefixTag = item.questionTag ? `${item.questionTag} • ${item.group}` : item.group;
+          const noteText = `[${prefixTag}] ${item.note}`.slice(0, 56);
           ctx.fillText(noteText, 40, y + 24);
 
           ctx.textAlign = "right";
@@ -1369,20 +1611,21 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const subtotal = picked.reduce((s, x) => s + x.rarity, 0);
+      const answeredCount = picked.filter(x => !x.skipped).length;
+      const subtotal = picked.reduce((s, x) => s + (x.skipped ? 0 : x.rarity), 0);
       const combo = computeCombo();
       const total = subtotal + combo;
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#f4efe4";
       ctx.font = "16px 'Space Mono', monospace";
-      ctx.fillText(`Tạm tính (${picked.length}/7):`, 40, y + 26);
+      ctx.fillText(`Tạm tính (${answeredCount}/7):`, 40, y + 26);
       ctx.textAlign = "right";
       ctx.fillText(formatVND(subtotal), width - 40, y + 26);
 
       ctx.textAlign = "left";
       ctx.fillStyle = combo > 0 ? "#5ce1a8" : "#a69e8e";
-      ctx.fillText("Combo Xuyên Việt:", 40, y + 54);
+      ctx.fillText(isDaily ? "Combo Đa Dạng:" : "Combo Xuyên Việt:", 40, y + 54);
       ctx.textAlign = "right";
       ctx.fillText(combo > 0 ? `+${formatVND(combo)}` : "0đ", width - 40, y + 54);
 
@@ -1401,6 +1644,7 @@
 
     // Event bindings
     elSubmit.addEventListener("click", handleSubmit);
+    elSkip.addEventListener("click", skipDailyQuestion);
     elInput.addEventListener("keydown", e => {
       if (e.key === "Enter") handleSubmit();
     });
