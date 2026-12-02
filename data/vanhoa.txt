@@ -1,0 +1,172 @@
+# ============================================================
+# I. DI SẢN VĂN HÓA PHI VẬT THỂ & NGHỆ THUẬT DIỄN XƯỚNG
+# ============================================================
+Nhã nhạc cung đình Huế|15|Trung|Âm nhạc bác học cung đình triều Nguyễn di sản UNESCO|Nhã nhạc
+Không gian văn hóa Cồng chiêng Tây Nguyên|15|Trung|Di sản kiệt tác truyền khẩu và phi vật thể của đại ngàn|Cồng chiêng Tây Nguyên
+Dân ca Quan họ|5|Bắc|Di sản văn hóa phi vật thể đại diện của nhân loại vùng Kinh Bắc|Quan họ Bắc Ninh,Quan họ
+Ca trù|15|Bắc|Nghệ thuật hát ả đào tinh tế được UNESCO vinh danh|Hát ca trù
+Hát Xoan|30|Bắc|Lối hát thờ cửa đình cổ xưa gắn với tín ngưỡng thờ cúng Hùng Vương|Hát Xoan Phú Thọ
+Đờn ca tài tử|15|Nam|Loại hình nghệ thuật đờn và ca đặc trưng vùng sông nước Nam Bộ|Đờn ca tài tử Nam Bộ
+Dân ca Ví Giặm Nghệ Tĩnh|30|Trung|Làn điệu dân ca mộc mạc sâu lắng của người dân xứ Nghệ|Ví Giặm,Hát Ví Giặm
+Nghệ thuật Bài Chòi|30|Trung|Trò chơi dân gian và nghệ thuật diễn xướng đặc sắc miền Trung|Bài Chòi
+Thực hành Then|60|Bắc|Nghi lễ diễn xướng tâm linh đặc sắc của đồng bào Tày Nùng Thái|Hát Then
+Nghệ thuật Xòe Thái|30|Bắc|Điệu múa cộng đồng vòng tròn biểu tượng đoàn kết vùng Tây Bắc|Múa Xòe Thái
+Nghệ thuật làm gốm của người Chăm|60|Trung|Kỹ thuật làm gốm thủ công không bàn xoay độc đáo tại Bàu Trúc|Gốm Bàu Trúc
+Hát Chèo|5|Bắc|Sân khấu kịch hát dân gian đậm chất trữ tình vùng đồng bằng Bắc Bộ|Chèo
+Hát Tuồng|15|Trung|Nghệ thuật sân khấu cổ điển mang tính ước lệ và bi tráng|Tuồng,Hát Bội
+Cải lương|5|Nam|Loại hình kịch hát đặc sắc phát triển rực rỡ tại Nam Bộ|
+Múa rối nước|5|Bắc|Loại hình sân khấu dân gian độc đáo trên mặt nước đồng bằng Bắc Bộ|
+Múa rối cạn|60|Bắc|Nghệ thuật điều khiển con rối bằng dây, que trên sân khấu truyền thống|
+Hát Chầu văn|30|Bắc|Loại hình ca hát nghi lễ gắn với tín ngưỡng thờ Mẫu Tam phủ|Hát Văn
+Hát Xẩm|30|Bắc|Loại hình dân ca gắn với những nghệ nhân hát rong nơi bến chợ|Xẩm
+Hát Trống quân|60|Bắc|Lối hát đối đáp giao duyên theo nhịp trống đất vùng đồng bằng Bắc Bộ|
+Hát Ghẹo|100|Bắc|Lối hát giao duyên mộc mạc của người dân vùng đất Tổ Phú Thọ|
+Hát Sắc bùa|100|Trung|Tục hát chúc tụng đầu xuân mang lại may mắn cho gia chủ|
+Hát Ru|15|Trung|Những làn điệu ngọt ngào nuôi dưỡng tâm hồn tuổi thơ Việt Nam|
+Hò Huế|30|Trung|Những câu hò ngân nga sâu lắng trên dòng sông Hương cố đô|
+Hò khoan Lệ Thủy|60|Trung|Làn điệu hò lao động rộn ràng trên sông Kiến Giang Quảng Bình|
+Hò sông Mã|60|Trung|Điệu hò hào sảng gắn với nhịp chèo vượt thác của người xứ Thanh|
+Vọng cổ|15|Nam|Bài bản cốt lõi tạo nên linh hồn của sân khấu cải lương Nam Bộ|
+Dạ cổ hoài lang|30|Nam|Bản nhạc bất hủ của nhạc sĩ Cao Văn Lầu khởi nguồn cho vọng cổ|
+Múa sạp|15|Bắc|Điệu múa nhảy qua những thanh tre gõ nhịp rộn ràng vùng Tây Bắc|
+Múa lân sư rồng|5|Nam|Nghệ thuật múa dân gian sôi động dịp Tết Nguyên Đán và Trung Thu|Múa lân
+Múa chén|60|Trung|Điệu múa cung đình Huế sử dụng đôi chén sứ gõ nhịp thanh thoát|
+Múa Apsara|60|Trung|Điệu múa uyển chuyển mang đậm dấu ấn văn hóa Chăm Pa cổ|
+Múa Rô băm|100|Nam|Nghệ thuật sân khấu múa mặt nạ cổ điển của đồng bào Khmer Nam Bộ|
+Nhạc ngũ âm Khmer|100|Nam|Dàn nhạc truyền thống gồm năm bộ nhạc cụ đặc trưng của người Khmer|
+
+# ============================================================
+# II. NHẠC CỤ DÂN TỘC CỔ TRUYỀN
+# ============================================================
+Đàn bầu|5|Bắc|Nhạc cụ độc huyền cầm chỉ có một dây nhưng ngân vang muôn cung bậc|Độc huyền cầm
+Đàn tranh|15|Nam|Nhạc cụ dây gảy 16 dây âm sắc trong trẻo thánh thót|Đàn thập lục
+Đàn nguyệt|15|Bắc|Nhạc cụ có hộp đàn tròn như mặt trăng giữ vai trò chủ đạo trong chầu văn|Đàn kìm
+Đàn tỳ bà|30|Bắc|Nhạc cụ dây gảy dáng quả lê thường xuất hiện trong nhã nhạc cung đình|
+Đàn nhị|15|Bắc|Nhạc cụ kéo vĩ hai dây âm thanh da diết gần với giọng hát con người|Đàn cò
+Đàn đáy|60|Bắc|Nhạc cụ ba dây không đáy độc đáo chuyên dùng để đệm hát ca trù|
+Đàn tính|30|Bắc|Nhạc cụ gắn liền với nghi lễ hát Then của đồng bào Tày Nùng Thái|Tính tẩu
+Đàn T'rưng|15|Trung|Nhạc cụ làm từ ống tre nứa mang âm hưởng suối reo đại ngàn Tây Nguyên|Đàn Trưng
+Đàn đá|30|Trung|Nhạc cụ gõ cổ xưa nhất của nhân loại chế tác từ các thanh đá tự nhiên|
+Đàn K'lông pút|60|Trung|Nhạc cụ ống nứa độc đáo phát ra âm thanh nhờ vỗ tay tạo luồng hơi|K'lông pút
+Đàn Goong|100|Trung|Nhạc cụ dây gảy ống tre truyền thống của người Ba Na, Gia Rai|
+Cồng chiêng|15|Trung|Nhạc cụ đồng linh thiêng gắn với mọi nghi lễ vòng đời ở Tây Nguyên|
+Trống đồng Đông Sơn|15|Bắc|Báu vật đỉnh cao của nền văn minh sông Hồng thời đại Hùng Vương|Trống đồng
+Trống cơm|30|Bắc|Chiếc trống dài hai đầu bịt da trét cơm nguội ở giữa để định âm|
+Trống chầu|60|Bắc|Chiếc trống dùng để thưởng phạt và giữ nhịp trong nghệ thuật ca trù và hát bội|
+Sáo trúc|5|Bắc|Nhạc cụ thổi hơi mộc mạc gắn với hình ảnh mục đồng làng quê Việt|
+Khèn Mông|30|Bắc|Nhạc cụ thổi và múa biểu tượng tâm hồn của chàng trai vùng cao Hà Giang|Khèn
+Sênh tiền|60|Trung|Nhạc cụ gõ kết hợp phách gỗ và đồng tiền xu tạo âm thanh rộn rã|
+Song loan|60|Nam|Nhạc cụ gõ nhỏ bằng gỗ cứng giữ nhịp chuẩn mực trong đờn ca tài tử|
+
+# ============================================================
+# III. LỄ HỘI TRUYỀN THỐNG & TÍN NGƯỠNG DÂN GIAN
+# ============================================================
+Tết Nguyên Đán|1|Bắc|Lễ hội cổ truyền lớn nhất và thiêng liêng nhất của dân tộc Việt Nam|Tết Cổ Truyền,Tết Âm Lịch
+Tết Trung Thu|5|Bắc|Tết trông trăng rước đèn phá cỗ của thiếu nhi Việt Nam|Tết Thiếu Nhi
+Tết Hàn Thực|15|Bắc|Ngày mùng 3 tháng 3 âm lịch với tục làm bánh trôi bánh chay dâng tổ tiên|
+Tết Đoan Ngọ|15|Nam|Tết giết sâu bọ ngày mùng 5 tháng 5 âm lịch giữa tiết trời mùa hạ|Tết Giết Sâu Bọ
+Tết Thanh Minh|15|Bắc|Dịp con cháu tảo mộ sửa sang phần mộ gia tiên vào tháng 3 âm lịch|Lễ Thanh Minh
+Tết Ông Công Ông Táo|5|Bắc|Nghi lễ tiễn Táo Quân về trời ngày 23 tháng Chạp hằng năm|Lễ cúng Ông Công Ông Táo
+Lễ Vu Lan|15|Nam|Đại lễ báo hiếu cha mẹ thiêng liêng vào rằm tháng 7 âm lịch|Vu Lan báo hiếu
+Lễ hội Đền Hùng|5|Bắc|Giỗ Tổ Hùng Vương mùng 10 tháng 3 âm lịch hằng năm|Giỗ Tổ Hùng Vương
+Lễ hội Chùa Hương|15|Bắc|Lễ hội hành hương du xuân kéo dài bậc nhất miền Bắc|
+Lễ hội Gióng|15|Bắc|Lễ hội tái hiện chiến công Thánh Gióng đánh giặc Ân ở Sóc Sơn và Phù Đổng|Hội Gióng
+Lễ hội Lim|15|Bắc|Ngày hội giao duyên hát quan họ nổi tiếng ở Tiên Du Bắc Ninh|Hội Lim
+Lễ hội Yên Tử|30|Bắc|Hành trình hành hương về chốn tổ Thiền phái Trúc Lâm đầu xuân|
+Lễ hội Phủ Dầy|30|Bắc|Lễ hội lớn tôn vinh Thánh Mẫu Liễu Hạnh tại Vụ Bản Nam Định|
+Lễ hội Đền Trần|15|Bắc|Lễ khai ấn đầu xuân cầu quốc thái dân an tại Nam Định|
+Lễ hội Kiếp Bạc|30|Bắc|Lễ hội tưởng niệm Anh hùng dân tộc Trần Hưng Đạo ở Chí Linh|
+Lễ hội Bà Chúa Kho|30|Bắc|Tục lễ đầu năm cầu tài lộc bình an tại Bắc Ninh|
+Lễ hội Chùa Keo|30|Bắc|Lễ hội cổ truyền đặc sắc với nghi thức múa ếch vồ và bơi trải ở Thái Bình|
+Lễ hội Trò Trám|100|Bắc|Lễ hội phồn thực cổ xưa độc đáo tại Lâm Thao Phú Thọ|Linh tinh tình phộc
+Lễ hội Chọi trâu Đồ Sơn|30|Bắc|Lễ hội truyền thống tôn vinh tinh thần thượng võ của người dân miền biển|Chọi trâu Đồ Sơn
+Lễ hội Tịch điền Đọi Sơn|60|Bắc|Nghi lễ vua đi cày khuyến nông đầu xuân tại Duy Tiên Hà Nam|Lễ hội Tịch điền
+Lễ hội Cầu Ngư|30|Trung|Lễ hội truyền thống cầu mưa thuận gió hòa cá đầy khoang của ngư dân|
+Lễ hội Nghinh Ông|30|Nam|Lễ hội rước cá Ông linh thiêng của cư dân vùng biển Nam Bộ|
+Lễ hội Katê|30|Trung|Lễ hội dân gian lớn nhất trong năm của đồng bào Chăm Ninh Thuận|Katê
+Lễ hội Ok Om Bok|30|Nam|Lễ cúng trăng tạ ơn thần Mặt Trăng của đồng bào Khmer Nam Bộ|Ok Om Bok,Lễ cúng trăng
+Lễ hội Đua bò Bảy Núi|30|Nam|Lễ hội văn hóa thể thao độc đáo của đồng bào Khmer An Giang|Đua bò Bảy Núi
+Lễ hội Chol Chnam Thmay|60|Nam|Lễ mừng năm mới cổ truyền rộn ràng của đồng bào Khmer Nam Bộ|Chol Chnam Thmay
+Lễ hội Vía Bà Chúa Xứ Núi Sam|30|Nam|Lễ hội hành hương lớn bậc nhất vùng đồng bằng sông Cửu Long|Vía Bà Chúa Xứ
+Lễ hội Dinh Thầy Thím|60|Trung|Lễ hội văn hóa tâm linh nổi tiếng tại thị xã La Gi Bình Thuận|
+Lễ hội Lồng Tồng|60|Bắc|Lễ hội xuống đồng cầu mùa màng bội thu của đồng bào Tày Nùng|Hội Lồng Tồng
+Lễ hội Gầu Tào|60|Bắc|Lễ hội cầu phúc cầu mệnh lớn nhất trong năm của đồng bào Mông|Hội Gầu Tào
+Lễ hội Cấp sắc|100|Bắc|Nghi lễ công nhận sự trưởng thành của người đàn ông dân tộc Dao|Lễ Cấp sắc
+Lễ bỏ mả Tây Nguyên|60|Trung|Nghi lễ tiễn đưa linh hồn người quá cố về thế giới bên kia của người Tây Nguyên|Lễ bỏ mả
+Lễ Khao lề thế lính Hoàng Sa|100|Biển Đảo|Nghi lễ tri ân đội hùng binh Hoàng Sa trên đảo tiền tiêu Lý Sơn|
+Tín ngưỡng thờ cúng Hùng Vương|15|Bắc|Di sản văn hóa phi vật thể biểu tượng tinh thần đại đoàn kết dân tộc|
+Tín ngưỡng thờ Mẫu Tam phủ|30|Bắc|Di sản văn hóa phi vật thể với nghi lễ chầu văn và hầu đồng đặc sắc|Thờ Mẫu
+Thờ Thành hoàng làng|30|Bắc|Tín ngưỡng thờ vị thần bảo hộ cho bình yên của mỗi làng quê Việt|
+Thờ cúng tổ tiên|1|Bắc|Nét đẹp đạo hiếu uống nước nhớ nguồn trong mỗi gia đình Việt Nam|
+Đêm hội hoa đăng Hội An|15|Trung|Nghi thức thả đèn hoa đăng lung linh trên sông Hoài vào đêm rằm|Thả đèn hoa đăng
+
+# ============================================================
+# IV. TRANG PHỤC, THỦ CÔNG MỸ NGHỆ & LÀNG NGHỀ TRUYỀN THỐNG
+# ============================================================
+Áo dài|1|Trung|Trang phục truyền thống tôn vinh vẻ đẹp duyên dáng của người Việt|Áo dài Việt Nam
+Áo tứ thân|15|Bắc|Trang phục truyền thống duyên dáng của phụ nữ Kinh Bắc xưa|
+Áo bà ba|5|Nam|Trang phục mộc mạc gắn liền với đời sống người dân sông nước Nam Bộ|
+Áo ngũ thân|30|Trung|Tiền thân của áo dài hiện đại mang vẻ đẹp trang nhã cung đình xưa|
+Áo nhật bình|60|Trung|Trang phục cung đình trang trọng của hoàng hậu và công chúa triều Nguyễn|
+Áo giao lĩnh|60|Bắc|Kiểu cổ phục truyền thống cổ chéo mang đậm dấu ấn lịch sử Việt|
+Yếm đào|15|Bắc|Trang phục nội y truyền thống đầy tinh tế của phụ nữ Việt xưa|Áo yếm
+Khăn rằn|5|Nam|Chiếc khăn kẻ sọc đen trắng biểu tượng nghĩa tình của người Nam Bộ|
+Khăn đóng|30|Trung|Chiếc khăn vấn đầu trang trọng đi kèm áo dài truyền thống|Khăn xếp
+Nón lá|1|Trung|Biểu tượng mộc mạc gắn liền với đời sống người phụ nữ Việt Nam|
+Nón quai thao|15|Bắc|Chiếc nón bản rộng duyên dáng của liền chị quan họ Bắc Ninh|Nón ba tầm
+Nón bài thơ|15|Trung|Chiếc nón lá xứ Huế soi lên ánh nắng hiện rõ hình ảnh và câu thơ|
+Nón ngựa Phú Gia|100|Trung|Chiếc nón bền chắc tinh xảo của làng nghề Cát Tường Bình Định|
+Guốc mộc|15|Bắc|Đôi guốc đẽo từ gỗ xoan, gỗ mít gắn liền với tà áo dài truyền thống|
+Tranh dân gian Đông Hồ|15|Bắc|Dòng tranh khắc gỗ in trên giấy điệp óng ánh sắc màu tự nhiên|Tranh Đông Hồ
+Tranh Hàng Trống|30|Bắc|Dòng tranh dân gian tinh xảo của kinh thành Thăng Long xưa|
+Tranh Kim Hoàng|100|Bắc|Dòng tranh đỏ nổi tiếng của làng Kim Hoàng Hoài Đức Hà Nội|
+Tranh làng Sình|100|Trung|Dòng tranh dân gian phục vụ tín ngưỡng cổ truyền tại Phú Mậu Huế|
+Tranh sơn mài|15|Nam|Nghệ thuật hội họa độc đáo kết hợp sơn ta, vỏ trứng và vàng bạc|Sơn mài
+Gốm Bát Tràng|5|Bắc|Nghề làm gốm sứ truyền thống nổi tiếng ven sông Hồng Hà Nội|
+Gốm Chu Đậu|30|Bắc|Dòng gốm hoa lam cao cấp nổi tiếng từ thời Trần - Lê ở Hải Dương|
+Gốm Phù Lãng|60|Bắc|Dòng gốm sành men da lươn mộc mạc của vùng Quế Võ Bắc Ninh|
+Gốm Biên Hòa|60|Nam|Dòng gốm men trổ đồng độc đáo vùng đất Đồng Nai|
+Lụa Vạn Phúc|15|Bắc|Nghề dệt lụa tơ tằm mềm mại nổi tiếng của xứ Hà Đông|
+Lãnh Mỹ A|60|Nam|Thứ lụa đen huyền bí nhuộm từ trái mặc nưa của vùng Tân Châu An Giang|
+Thổ cẩm Tây Bắc|30|Bắc|Nghệ thuật dệt vải hoa văn rực rỡ của đồng bào dân tộc miền núi|Thổ cẩm
+Sơn mài Hạ Thái|60|Bắc|Làng nghề sơn mài truyền thống hơn 200 năm tuổi ở Thường Tín Hà Nội|
+Khảm trai Chuôn Ngọ|60|Bắc|Nghệ thuật khảm vỏ trai ốc lấp lánh trên gỗ ở Phú Xuyên Hà Nội|
+Đúc đồng Ngũ Xã|60|Bắc|Nghề đúc đồng tinh xảo nổi tiếng bên hồ Trúc Bạch Hà Nội|
+Đúc đồng Đại Bái|60|Bắc|Làng nghề gò đúc đồng truyền thống ở Gia Bình Bắc Ninh|
+Chạm bạc Đồng Xâm|100|Bắc|Nghề chạm khắc bạc tinh xảo trứ danh tại Kiến Xương Thái Bình|
+Mây tre đan Phú Vinh|60|Bắc|Nghề đan lát thủ công tinh tế tại Chương Mỹ Hà Nội|
+Làm hương Quảng Phú Cầu|30|Bắc|Làng nghề làm tăm hương rực rỡ sắc đỏ ở Ứng Hòa Hà Nội|
+Đèn lồng Hội An|15|Trung|Biểu tượng thủ công mỹ nghệ lung linh sắc màu của phố cổ Hội An|
+Tò he Xuân La|30|Bắc|Đồ chơi dân gian nặn từ bột gạo nhuộm màu tự nhiên ở Phú Xuyên|Tò he
+Giấy dó|30|Bắc|Loại giấy thủ công bền dai làm từ vỏ cây dó dùng in tranh và viết thư pháp|
+
+# ============================================================
+# V. KIẾN TRÚC, VĂN HỌC, VÕ THUẬT & TRÒ CHƠI DÂN GIAN
+# ============================================================
+Nhà rông Tây Nguyên|15|Trung|Ngôi nhà cộng đồng mái cao sừng sững giữa buôn làng Tây Nguyên|Nhà rông
+Nhà dài Ê Đê|60|Trung|Ngôi nhà sàn dài truyền thống gắn với chế độ mẫu hệ ở Tây Nguyên|
+Nhà sàn Tây Bắc|15|Bắc|Kiến trúc nhà ở bằng gỗ tre thích nghi hài hòa với địa hình miền núi|Nhà sàn
+Nhà trình tường|60|Bắc|Ngôi nhà tường đất dày ấm áp mùa đông mát mẻ mùa hè của người Hà Nhì, Mông|
+Nhà rường Huế|60|Trung|Kiến trúc nhà gỗ truyền thống tinh xảo giữa vườn cây xanh cố đô|Nhà rường
+Đình làng Bắc Bộ|15|Bắc|Trung tâm sinh hoạt văn hóa tín ngưỡng và hành chính của làng xã xưa|Đình làng
+Võ cổ truyền Bình Định|15|Trung|Tinh hoa võ thuật miền đất võ Tây Sơn lừng danh lịch sử|Võ Bình Định
+Vovinam|15|Nam|Môn võ Việt Võ Đạo do võ sư Nguyễn Lộc sáng lập lan tỏa toàn cầu|Việt Võ Đạo
+Đấu vật truyền thống|30|Bắc|Môn thể thao thượng võ sôi nổi trong các hội làng đầu xuân Bắc Bộ|Đấu vật
+Đua thuyền rồng|15|Trung|Môn thể thao lễ hội sông nước sôi động trên khắp ba miền|
+Đua ghe ngo|30|Nam|Lễ hội đua thuyền truyền thống sôi nổi nhất của đồng bào Khmer Nam Bộ|
+Kéo co|5|Bắc|Trò chơi dân gian thể hiện sức mạnh đoàn kết đã được UNESCO ghi danh|
+Đánh đu|30|Bắc|Trò chơi ngày xuân bay bổng trên những cây đu tre cao vút ở hội làng|
+Ném còn|30|Bắc|Trò chơi giao duyên đầu xuân đặc trưng của đồng bào Thái, Tày, Mường|Tung còn
+Đẩy gậy|30|Bắc|Môn thể thao dân tộc thử thách sức mạnh và sự khéo léo vùng cao|
+Ô ăn quan|15|Bắc|Trò chơi dân gian trí tuệ gắn liền với tuổi thơ nhiều thế hệ|
+Rồng rắn lên mây|15|Bắc|Trò chơi tập thể vui nhộn với những câu đồng dao quen thuộc|
+Chơi chuyền|30|Bắc|Trò chơi khéo léo với mười que tre và quả bưởi non của trẻ em xưa|Đánh chuyền
+Thả diều sáo|30|Bắc|Thú chơi thanh tao thả những cánh diều mang ống sáo vi vu trên đồng quê|Diều sáo
+Đá cầu|15|Bắc|Môn thể thao dân gian đường phố đòi hỏi sự dẻo dai khéo léo|
+Truyện Kiều|5|Trung|Kiệt tác văn học chữ Nôm bất hủ của đại thi hào Nguyễn Du|Đoạn trường tân thanh
+Lục Vân Tiên|30|Nam|Tác phẩm truyện thơ Nôm nổi tiếng của nhà thơ Nguyễn Đình Chiểu|
+Văn hóa trầu cau|15|Bắc|Miếng trầu là đầu câu chuyện mở đầu cho mọi nghi lễ giao tiếp truyền thống|Ăn trầu
+Nghệ thuật thư pháp chữ Việt|30|Bắc|Nét đẹp xin chữ đầu xuân gửi gắm ước vọng năm mới bình an|Thư pháp
+Chữ Nôm|30|Bắc|Hệ thống chữ viết cổ do người Việt sáng tạo để ghi âm tiếng Việt|
+Chợ nổi miền Tây|15|Nam|Nét văn hóa giao thương trên sông độc đáo vùng đồng bằng sông Cửu Long|Chợ nổi
+Chợ phiên vùng cao|30|Bắc|Nơi giao lưu hàng hóa và gặp gỡ văn hóa rực rỡ sắc màu của đồng bào miền núi|Chợ phiên
