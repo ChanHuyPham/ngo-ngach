@@ -1,0 +1,9 @@
+genz-indie|Nhạc Gen-Z/Indie|Kể tên 1 nghệ sĩ hoặc ban nhạc Gen-Z / Indie Việt có dưới 1 triệu lượt nghe hàng tháng trên Spotify.|Vd: Thắng, Madihu, Mỹ Anh, Cá Hồi Hoang...|data/daily/genz-indie.txt
+mon-dem-hanoi|Ẩm thực đêm HN|Kể tên 1 món ăn đêm hoặc quà vặt đặc trưng tại Hà Nội.|Vd: Phở gánh, Cháo sườn sụn, Mì gà tần...|data/daily/mon-dem-hanoi.txt
+cao-toc-deo|Đèo & Đỉnh núi|Kể tên 1 cung đèo hiểm trở hoặc đỉnh núi săn mây nổi tiếng tại Việt Nam.|Vd: Mã Pí Lèng, Tà Xùa, Kỳ Quan San...|data/daily/cao-toc-deo.txt
+ca-khuc-mua|Nhạc Việt về Mưa|Kể tên 1 bài hát Việt Nam có chữ "Mưa" hoặc gắn với mưa trong tựa đề.|Vd: Dấu Mưa, Mưa Hồng, Cơn Mưa Ngang Qua...|data/daily/ca-khuc-mua.txt
+dia-danh-mien-trung|Ngõ ngách Miền Trung|Kể tên 1 hòn đảo, gành đá hoặc đầm phá tự nhiên ở duyên hải miền Trung.|Vd: Gành Đá Đĩa, Đảo Bé, Phá Tam Giang...|data/daily/dia-danh-mien-trung.txt
+dac-san-mien-tay|Đặc sản Miền Tây|Kể tên 1 món ăn hoặc đặc sản mùa nước nổi vùng Đồng bằng sông Cửu Long.|Vd: Lẩu mắm, Bánh cống, Ba khía Rạch Gốc...|data/daily/dac-san-mien-tay.txt
+phim-viet|Điện ảnh Việt|Kể tên 1 bộ phim điện ảnh Việt Nam nổi bật hoặc từng đoạt giải thưởng lớn.|Vd: Tro Tàn Rực Rỡ, Mắt Biếc, Bố Già...|data/daily/phim-viet.txt
+lang-nghe-co|Làng nghề truyền thống|Kể tên 1 làng nghề thủ công cổ truyền lâu đời của Việt Nam.|Vd: Gốm Bát Tràng, Lụa Vạn Phúc, Tranh Đông Hồ...|data/daily/lang-nghe-co.txt
+van-hoc-viet|Văn học Việt Nam|Kể tên 1 tác phẩm văn học hoặc truyện ngắn kinh điển của Việt Nam.|Vd: Số Đỏ, Chí Phèo, Vợ Nhặt, Truyện Kiều...|data/daily/van-hoc-viet.txt
