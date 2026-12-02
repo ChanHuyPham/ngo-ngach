@@ -1,25 +1,61 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ngõ Ngách — Hóa Đơn Khám Phá Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pacifico&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f3ede0;
-      --paper: #fffdf8;
-      --paper-edge: #e5dcc8;
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #0d0f14;
+      --bg-grad-top: #181c27;
+      --bg-grad-bottom: #090b0f;
+      --card-bg: rgba(23, 27, 38, 0.92);
+      --card-inner: rgba(31, 36, 50, 0.85);
+      --border: rgba(229, 184, 105, 0.25);
+      --border-strong: rgba(229, 184, 105, 0.45);
+      --ink: #f4efe4;
+      --muted: #a69e8e;
+      --accent: #e04f44;
+      --accent-dark: #c0392f;
+      --gold: #e5b869;
+      --teal: #38a39e;
+      --receipt-bg: #151923;
+      --receipt-edge: rgba(229, 184, 105, 0.35);
+      --input-bg: #10131b;
+      --chip-bg: rgba(255, 255, 255, 0.05);
+      --pattern-opacity: 0.14;
+      --drum-opacity: 0.11;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      --mono: "Space Mono", monospace;
+      --display: "Pacifico", cursive;
+      --sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f3ede0;
+      --bg-grad-top: #faf5eb;
+      --bg-grad-bottom: #e8dec8;
+      --card-bg: rgba(255, 253, 248, 0.94);
+      --card-inner: #fbf7ee;
+      --border: #dfd4bd;
+      --border-strong: #c8b898;
       --ink: #1f1b16;
       --muted: #6b6154;
       --accent: #b8332a;
       --accent-dark: #8e231c;
-      --gold: #c4871d;
+      --gold: #b57b18;
       --teal: #1d6f72;
-      --indigo: #394989;
-      --purple: #6b3fa0;
-      --crimson: #a81c45;
-      --mono: "Courier New", Courier, monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --receipt-bg: #fffef9;
+      --receipt-edge: #d8ccb4;
+      --input-bg: #ffffff;
+      --chip-bg: #f5efe2;
+      --pattern-opacity: 0.09;
+      --drum-opacity: 0.08;
+      --shadow: 0 12px 30px rgba(31, 27, 22, 0.1);
     }
 
     * { box-sizing: border-box; }
@@ -27,33 +63,79 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #faf5eb 0%, var(--bg) 70%);
+      background: radial-gradient(circle at 50% 0%, var(--bg-grad-top) 0%, var(--bg-base) 58%, var(--bg-grad-bottom) 100%);
       color: var(--ink);
       font-family: var(--sans);
       display: flex;
       justify-content: center;
-      padding: 20px 14px 48px;
+      padding: 22px 14px 54px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Vietnamese Culture SVG Background Layer */
+    .culture-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .culture-pattern-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: var(--pattern-opacity);
+    }
+
+    .drum-watermark {
+      position: absolute;
+      top: -110px;
+      right: -110px;
+      width: 540px;
+      height: 540px;
+      opacity: var(--drum-opacity);
+      animation: slowSpin 160s linear infinite;
+    }
+
+    .lotus-corner {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      width: 340px;
+      height: 260px;
+      opacity: calc(var(--drum-opacity) + 0.03);
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .app {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 22px;
       align-items: start;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .app { grid-template-columns: 1fr; }
     }
 
     .card {
-      background: var(--paper);
-      border: 1.5px solid var(--paper-edge);
-      border-radius: 14px;
-      box-shadow: 0 10px 28px rgba(31, 27, 22, 0.08);
-      padding: 20px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
     }
 
     .brand {
@@ -61,47 +143,65 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      border-bottom: 1.5px dashed var(--paper-edge);
-      padding-bottom: 14px;
+      border-bottom: 1.5px dashed var(--border);
+      padding-bottom: 15px;
       margin-bottom: 16px;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(229, 184, 105, 0.25));
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.65rem;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(224, 79, 68, 0.35);
     }
 
     .brand small {
       display: block;
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 2px;
+      font-size: 0.84rem;
+      margin-top: 3px;
     }
 
     .controls-top {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     button.icon-btn {
-      background: #f5efe2;
-      border: 1px solid var(--paper-edge);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
       color: var(--ink);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 7px 11px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.08s ease, background 0.15s ease;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    button.icon-btn:hover { background: #ebe1ce; }
+    button.icon-btn:hover {
+      border-color: var(--gold);
+      background: rgba(229, 184, 105, 0.12);
+    }
     button.icon-btn:active { transform: scale(0.97); }
 
     .topic-tabs {
@@ -112,28 +212,35 @@
     }
 
     .topic-tab {
-      border: 1.5px solid var(--paper-edge);
-      background: #faf6ed;
+      border: 1.5px solid var(--border);
+      background: var(--chip-bg);
       color: var(--muted);
       padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
+    .topic-tab:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
     .topic-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, #9c251d 100%);
+      border-color: var(--gold);
       color: #fff;
+      box-shadow: 0 4px 14px rgba(224, 79, 68, 0.35);
     }
 
     .prompt-box {
-      background: #fbf7ee;
-      border-left: 4px solid var(--accent);
-      padding: 13px 15px;
-      border-radius: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 10px;
       margin-bottom: 16px;
     }
 
@@ -141,16 +248,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--gold);
+      margin-bottom: 6px;
     }
 
     .prompt-text {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.45;
       margin: 0;
     }
 
@@ -170,17 +277,25 @@
     }
 
     .region-pill {
-      font-size: 0.76rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid var(--paper-edge);
+      border: 1px solid var(--border);
       color: var(--muted);
-      background: #f7f1e5;
+      background: var(--chip-bg);
       transition: all 0.2s ease;
     }
 
     .region-pill.lit {
+      background: rgba(56, 163, 158, 0.18);
+      border-color: #38a39e;
+      color: #6ce5df;
+      box-shadow: 0 0 10px rgba(56, 163, 158, 0.2);
+    }
+
+    [data-theme="light"] .region-pill.lit {
       background: #e1f3ec;
       border-color: #2b8a64;
       color: #165c40;
@@ -189,16 +304,18 @@
     .timer-pill {
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 4px 10px;
+      font-size: 0.92rem;
+      padding: 4px 11px;
       border-radius: 8px;
-      background: #f3ead8;
-      color: var(--ink);
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--gold);
     }
 
     .timer-pill.urgent {
-      background: #fde2e0;
-      color: var(--accent);
+      background: rgba(224, 79, 68, 0.22);
+      border-color: var(--accent);
+      color: #ff7b72;
     }
 
     .input-row {
@@ -210,55 +327,65 @@
     .input-row input {
       flex: 1;
       padding: 13px 14px;
-      font-size: 1rem;
-      border: 2px solid #d5c9b1;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      border: 1.5px solid var(--border-strong);
       border-radius: 10px;
-      background: #fff;
+      background: var(--input-bg);
       color: var(--ink);
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .input-row input:focus { border-color: var(--accent); }
+    .input-row input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 184, 105, 0.15);
+    }
 
     .input-row button {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, #9c251d 100%);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(229, 184, 105, 0.4);
       border-radius: 10px;
       padding: 0 18px;
-      font-size: 0.95rem;
+      font-family: var(--sans);
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
+      transition: filter 0.15s ease;
     }
 
-    .input-row button:hover { background: var(--accent-dark); }
+    .input-row button:hover { filter: brightness(1.08); }
     .input-row button:disabled, .input-row input:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
     .feedback {
-      min-height: 26px;
+      min-height: 28px;
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .feedback.ok { color: #1b6e4b; }
-    .feedback.err { color: var(--accent); }
-    .feedback.hint { color: #8a5a10; }
+    .feedback.ok { color: #5ce1a8; }
+    .feedback.err { color: #ff7b72; }
+    .feedback.hint { color: var(--gold); }
+
+    [data-theme="light"] .feedback.ok { color: #1b6e4b; }
+    [data-theme="light"] .feedback.err { color: #b8332a; }
+    [data-theme="light"] .feedback.hint { color: #8a5a10; }
 
     .suggest-btn {
-      background: #fff3d6;
-      border: 1px solid #d9a441;
-      color: #6e4505;
+      background: rgba(229, 184, 105, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
       border-radius: 6px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
@@ -268,46 +395,75 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1px dashed var(--paper-edge);
-      font-size: 0.75rem;
-      color: var(--muted);
+      padding-top: 13px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--mono);
+      font-size: 0.72rem;
     }
 
     .tier-chip {
       padding: 3px 8px;
       border-radius: 6px;
       font-weight: 700;
-      background: #f5efe2;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
     }
 
-    /* Receipt Panel */
+    /* Thermal Receipt Panel */
     .receipt {
-      background: #fffef9;
-      border: 1.5px solid #dfd5c0;
-      border-radius: 12px;
-      padding: 20px 18px;
+      background: var(--receipt-bg);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--receipt-edge);
+      border-radius: 16px;
+      padding: 22px 19px;
       font-family: var(--mono);
       position: relative;
-      box-shadow: 0 12px 30px rgba(31, 27, 22, 0.1);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .receipt::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0 18px,
+        var(--gold) 18px 36px,
+        var(--teal) 36px 54px
+      );
     }
 
     .receipt-header {
       text-align: center;
-      border-bottom: 1.5px dashed #c8bca4;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border-strong);
+      padding-bottom: 13px;
+      margin-bottom: 13px;
+    }
+
+    .receipt-lanterns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
     }
 
     .receipt-header h2 {
       margin: 0;
-      font-size: 1.15rem;
-      letter-spacing: 0.06em;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 1.48rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
     }
 
     .receipt-header p {
       margin: 4px 0 0;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -318,11 +474,11 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      min-height: 280px;
+      min-height: 290px;
     }
 
     .receipt-item {
-      border-bottom: 1px dotted #dfd5c0;
+      border-bottom: 1px dotted var(--border);
       padding-bottom: 8px;
       animation: popIn 0.2s ease;
     }
@@ -338,12 +494,12 @@
       align-items: baseline;
       gap: 8px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .item-note {
       font-family: var(--sans);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       margin-top: 3px;
       display: flex;
@@ -354,7 +510,7 @@
 
     .stamp {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 4px;
@@ -367,18 +523,19 @@
       text-align: center;
       color: var(--muted);
       font-family: var(--sans);
-      font-size: 0.88rem;
-      padding: 48px 12px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      padding: 52px 14px;
     }
 
     .receipt-footer {
-      border-top: 1.5px dashed #c8bca4;
+      border-top: 1.5px dashed var(--border-strong);
       margin-top: 12px;
       padding-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .total-row {
@@ -388,10 +545,10 @@
     }
 
     .total-row.grand {
-      font-size: 1.08rem;
-      color: var(--accent);
-      border-top: 1px solid #dfd5c0;
-      padding-top: 6px;
+      font-size: 1.06rem;
+      color: var(--gold);
+      border-top: 1px solid var(--border);
+      padding-top: 7px;
     }
 
     .receipt-actions {
@@ -403,52 +560,137 @@
 
     .receipt-actions button {
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
+      font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       cursor: pointer;
-      border: 1.5px solid var(--paper-edge);
-      background: #f5efe2;
+      border: 1px solid var(--border-strong);
+      background: var(--chip-bg);
       color: var(--ink);
+      transition: background 0.15s ease;
+    }
+
+    .receipt-actions button:hover {
+      background: rgba(229, 184, 105, 0.14);
     }
 
     .receipt-actions button.primary {
-      background: var(--teal);
-      border-color: var(--teal);
+      background: linear-gradient(135deg, #25807c 0%, #175754 100%);
+      border-color: #4cc2bc;
       color: #fff;
     }
 
     .missed-panel {
       margin-top: 14px;
       padding: 12px;
-      background: #faf5e8;
-      border-radius: 8px;
-      border: 1px solid var(--paper-edge);
+      background: var(--card-inner);
+      border-radius: 10px;
+      border: 1px solid var(--border);
       font-family: var(--sans);
       font-size: 0.82rem;
     }
 
-    .missed-panel h4 { margin: 0 0 6px; color: var(--accent); }
+    .missed-panel h4 { margin: 0 0 7px; color: var(--gold); }
     .missed-tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .missed-tag {
-      background: #fff;
-      border: 1px solid #dfd5c0;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
       border-radius: 5px;
       padding: 2px 7px;
-      font-size: 0.76rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink);
     }
   </style>
 </head>
 <body>
+  <!-- VIETNAMESE CULTURAL PATTERNS & WATERMARKS -->
+  <div class="culture-backdrop" aria-hidden="true">
+    <!-- Tiled Brocade Lotus & Cloud Pattern -->
+    <svg class="culture-pattern-svg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="vn-brocade" width="96" height="96" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#e5b869" stroke-width="1">
+            <!-- Traditional diamond lattice -->
+            <path d="M48 4 L92 48 L48 92 L4 48 Z" opacity="0.55" />
+            <circle cx="48" cy="48" r="14" opacity="0.5" />
+            <!-- Stylized Lotus petals -->
+            <path d="M48 24 C54 34, 54 42, 48 48 C42 42, 42 34, 48 24 Z" opacity="0.7" />
+            <path d="M48 72 C54 62, 54 54, 48 48 C42 54, 42 62, 48 72 Z" opacity="0.7" />
+            <path d="M24 48 C34 42, 42 42, 48 48 C42 54, 34 54, 24 48 Z" opacity="0.7" />
+            <path d="M72 48 C62 42, 54 42, 48 48 C54 54, 62 54, 72 48 Z" opacity="0.7" />
+            <!-- Corner cloud scrolls -->
+            <path d="M0 16 Q16 16 16 0 M96 16 Q80 16 80 0 M0 80 Q16 80 16 96 M96 80 Q80 80 80 96" opacity="0.45" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#vn-brocade)" />
+    </svg>
+
+    <!-- Trống Đồng Đông Sơn (Bronze Drum Mandala) -->
+    <svg class="drum-watermark" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#e5b869" stroke-width="1.6">
+        <circle cx="200" cy="200" r="192" />
+        <circle cx="200" cy="200" r="176" stroke-dasharray="6 4" />
+        <circle cx="200" cy="200" r="154" />
+        <circle cx="200" cy="200" r="126" stroke-dasharray="3 5" />
+        <circle cx="200" cy="200" r="96" />
+        <circle cx="200" cy="200" r="64" />
+        <circle cx="200" cy="200" r="34" />
+        <!-- 12-point Đông Sơn Sun Star -->
+        <polygon fill="#e5b869" fill-opacity="0.25"
+          points="200,142 208,180 232,150 220,186 254,172 226,196 260,200 226,204 254,228 220,214 232,250 208,220 200,258 192,220 168,250 180,214 146,228 174,204 140,200 174,196 146,172 180,186 168,150 192,180" />
+        <!-- Stylized Chim Lạc birds around outer ring -->
+        <g stroke-width="2">
+          <path d="M200 26 L216 36 L194 40 L204 48" />
+          <path d="M350 112 L348 131 L334 114 L331 126" />
+          <path d="M350 288 L332 296 L342 276 L330 278" />
+          <path d="M200 374 L184 364 L206 360 L196 352" />
+          <path d="M50 288 L52 269 L66 286 L69 274" />
+          <path d="M50 112 L68 104 L58 124 L70 122" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Bottom-Left Lotus & Khuê Văn Các Cultural Silhouette -->
+    <svg class="lotus-corner" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#e5b869" stroke-width="1.6">
+        <!-- Khuê Văn Các inspired roof & circular window -->
+        <path d="M55 150 Q110 130 165 150 L152 162 L68 162 Z" />
+        <path d="M72 122 Q110 104 148 122 L138 134 L82 134 Z" />
+        <circle cx="110" cy="147" r="9" />
+        <line x1="78" y1="162" x2="78" y2="215" />
+        <line x1="142" y1="162" x2="142" y2="215" />
+        <!-- Lotus bloom -->
+        <path d="M225 145 C242 170, 242 195, 225 215 C208 195, 208 170, 225 145 Z" fill="#e5b869" fill-opacity="0.14" />
+        <path d="M225 215 C195 205, 185 182, 198 162 C212 175, 218 194, 225 215 Z" />
+        <path d="M225 215 C255 205, 265 182, 252 162 C238 175, 232 194, 225 215 Z" />
+        <path d="M170 218 Q225 208 280 218" />
+      </g>
+    </svg>
+  </div>
+
   <main class="app">
     <!-- LEFT: GAME CONSOLE -->
     <section class="card">
       <div class="brand">
-        <div>
-          <h1>🏮 NGÕ NGÁCH</h1>
-          <small>Kể tên càng độc lạ, hóa đơn càng giá trị</small>
+        <div class="brand-title-wrap">
+          <!-- Trống Đồng & Đèn Lồng Emblem -->
+          <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" fill="#1e1614" stroke="#e5b869" stroke-width="2" />
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#e04f44" stroke-width="1.5" stroke-dasharray="3 2" />
+            <polygon fill="#e5b869"
+              points="32,13 35,26 46,18 38,29 51,32 38,35 46,46 35,38 32,51 29,38 18,46 26,35 13,32 26,29 18,18 29,26" />
+            <circle cx="32" cy="32" r="4.5" fill="#e04f44" />
+          </svg>
+          <div>
+            <h1>Ngõ Ngách</h1>
+            <small>Kể tên càng độc lạ, hóa đơn càng giá trị</small>
+          </div>
         </div>
         <div class="controls-top">
+          <button class="icon-btn" id="btn-theme" title="Chuyển giao diện Sáng / Tối">🌙 Tối</button>
           <button class="icon-btn" id="btn-timer-mode" title="Bật/tắt đếm ngược 90 giây">⏱ Tự do</button>
           <button class="icon-btn" id="btn-sound" title="Bật/tắt âm thanh">🔊 Tiếng</button>
         </div>
@@ -487,20 +729,39 @@
       <div class="feedback" id="feedback"></div>
 
       <div class="legend">
-        <span class="tier-chip" style="color:#5c5346">1k Phổ thông</span>
-        <span class="tier-chip" style="color:#1d6f72">5k Quen thuộc</span>
-        <span class="tier-chip" style="color:#394989">15k Đáng giá</span>
-        <span class="tier-chip" style="color:#b86b11">30k Hiếm gặp</span>
-        <span class="tier-chip" style="color:#6b3fa0">60k Ngõ ngách</span>
-        <span class="tier-chip" style="color:#a81c45">100k Độc bản</span>
+        <span class="tier-chip" style="color:#b8b0a2">1k Phổ thông</span>
+        <span class="tier-chip" style="color:#4dd0c9">5k Quen thuộc</span>
+        <span class="tier-chip" style="color:#7da2ff">15k Đáng giá</span>
+        <span class="tier-chip" style="color:#f5a642">30k Hiếm gặp</span>
+        <span class="tier-chip" style="color:#c490ff">60k Ngõ ngách</span>
+        <span class="tier-chip" style="color:#ff6b93">100k Độc bản</span>
       </div>
     </section>
 
     <!-- RIGHT: THERMAL RECEIPT -->
     <aside class="receipt">
       <div class="receipt-header">
-        <h2>HÓA ĐƠN NGÕ NGÁCH</h2>
-        <p id="receipt-subtitle">CHỦ ĐỀ: ĐỊA DANH VIỆT NAM • 7 MỤC</p>
+        <div class="receipt-lanterns">
+          <!-- Hội An Lantern SVG -->
+          <svg width="22" height="26" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="0" x2="12" y2="4" stroke="#e5b869" stroke-width="1.5" />
+            <rect x="8" y="4" width="8" height="2.5" rx="1" fill="#e5b869" />
+            <ellipse cx="12" cy="14" rx="8.5" ry="7.5" fill="#e04f44" stroke="#e5b869" stroke-width="1.2" />
+            <ellipse cx="12" cy="14" rx="4" ry="7.5" fill="none" stroke="#e5b869" stroke-width="0.9" />
+            <rect x="8" y="21.5" width="8" height="2.5" rx="1" fill="#e5b869" />
+            <line x1="12" y1="24" x2="12" y2="28" stroke="#e5b869" stroke-width="1.5" />
+          </svg>
+          <h2>Hóa Đơn Ngõ Ngách</h2>
+          <svg width="22" height="26" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="0" x2="12" y2="4" stroke="#e5b869" stroke-width="1.5" />
+            <rect x="8" y="4" width="8" height="2.5" rx="1" fill="#e5b869" />
+            <ellipse cx="12" cy="14" rx="8.5" ry="7.5" fill="#e04f44" stroke="#e5b869" stroke-width="1.2" />
+            <ellipse cx="12" cy="14" rx="4" ry="7.5" fill="none" stroke="#e5b869" stroke-width="0.9" />
+            <rect x="8" y="21.5" width="8" height="2.5" rx="1" fill="#e5b869" />
+            <line x1="12" y1="24" x2="12" y2="28" stroke="#e5b869" stroke-width="1.5" />
+          </svg>
+        </div>
+        <p id="receipt-subtitle">CHỦ ĐỀ: ĐỊA DANH (525+) • 7 MỤC</p>
       </div>
 
       <ul class="receipt-list" id="receipt-list">
@@ -515,7 +776,7 @@
           <span>Tạm tính (<span id="count-items">0</span>/7):</span>
           <span id="subtotal-val">0đ</span>
         </div>
-        <div class="total-row" id="combo-row" style="color:#6b6154">
+        <div class="total-row" id="combo-row" style="color:var(--muted)">
           <span>Combo Xuyên Việt (3 miền):</span>
           <span id="combo-val">0đ</span>
         </div>
@@ -1181,16 +1442,22 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
     // ENGINE CHUẨN HÓA & TÌM KIẾM MỜ (LEVENSHTEIN)
     // =========================================================================
     const MAX_ITEMS = 7;
-    const COMBO_BONUS = 30; // +30k Combo Xuyên Việt
+    const COMBO_BONUS = 30;
 
     const TIERS = {
-      1:   { label: "1.000đ",   stamp: "PHỔ THÔNG",  color: "#5c5346" },
-      5:   { label: "5.000đ",   stamp: "QUEN THUỘC", color: "#1d6f72" },
-      15:  { label: "15.000đ",  stamp: "ĐÁNG GIÁ",   color: "#394989" },
-      30:  { label: "30.000đ",  stamp: "HIẾM GẶP",   color: "#b86b11" },
-      60:  { label: "60.000đ",  stamp: "NGÕ NGÁCH",  color: "#6b3fa0" },
-      100: { label: "100.000đ", stamp: "ĐỘC BẢN",    color: "#a81c45" }
+      1:   { label: "1.000đ",   stamp: "PHỔ THÔNG",  colorDark: "#b8b0a2", colorLight: "#5c5346" },
+      5:   { label: "5.000đ",   stamp: "QUEN THUỘC", colorDark: "#4dd0c9", colorLight: "#1d6f72" },
+      15:  { label: "15.000đ",  stamp: "ĐÁNG GIÁ",   colorDark: "#7da2ff", colorLight: "#394989" },
+      30:  { label: "30.000đ",  stamp: "HIẾM GẶP",   colorDark: "#f5a642", colorLight: "#b86b11" },
+      60:  { label: "60.000đ",  stamp: "NGÕ NGÁCH",  colorDark: "#c490ff", colorLight: "#6b3fa0" },
+      100: { label: "100.000đ", stamp: "ĐỘC BẢN",    colorDark: "#ff6b93", colorLight: "#a81c45" }
     };
+
+    function getTierColor(rarity) {
+      const tier = TIERS[rarity] || TIERS[5];
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      return isDark ? tier.colorDark : tier.colorLight;
+    }
 
     function removeDiacritics(str) {
       return str
@@ -1418,7 +1685,6 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
       elProgress.textContent = `Tiến độ: ${picked.length} / ${MAX_ITEMS}`;
       elCountItems.textContent = picked.length;
 
-      // Update regional pills
       const activeGroups = new Set(picked.map(x => x.group));
       document.querySelectorAll(".region-pill").forEach(pill => {
         const reg = pill.getAttribute("data-region");
@@ -1435,15 +1701,16 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
         elReceiptList.innerHTML = picked
           .map((item, idx) => {
             const tier = TIERS[item.rarity] || TIERS[5];
+            const color = getTierColor(item.rarity);
             return `
               <li class="receipt-item">
                 <div class="item-top">
                   <span>${String(idx + 1).padStart(2, "0")}. ${item.name}</span>
-                  <span style="color:${tier.color}">${tier.label}</span>
+                  <span style="color:${color}">${tier.label}</span>
                 </div>
                 <div class="item-note">
                   <span>[${item.group}] ${item.note}</span>
-                  <span class="stamp" style="color:${tier.color}">${tier.stamp}</span>
+                  <span class="stamp" style="color:${color}">${tier.stamp}</span>
                 </div>
               </li>`;
           })
@@ -1453,10 +1720,11 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
       const subtotal = picked.reduce((sum, x) => sum + x.rarity, 0);
       const combo = computeCombo();
       const total = subtotal + combo;
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
 
       elSubtotal.textContent = formatVND(subtotal);
       elComboVal.textContent = combo > 0 ? `+${formatVND(combo)}` : "0đ";
-      elComboRow.style.color = combo > 0 ? "#165c40" : "#6b6154";
+      elComboRow.style.color = combo > 0 ? (isDark ? "#5ce1a8" : "#165c40") : "var(--muted)";
       elComboRow.style.fontWeight = combo > 0 ? "700" : "400";
       elTotalVal.textContent = formatVND(total);
     }
@@ -1553,7 +1821,6 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
       setFeedback(message, "ok");
       playFinishSound();
 
-      // Show rare gems the player didn't pick
       const pickedIds = new Set(picked.map(x => x.id));
       const rarePool = currentTopic.entries
         .filter(e => !pickedIds.has(e.id) && e.rarity >= 60)
@@ -1569,82 +1836,90 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
     }
 
     // =========================================================================
-    // XUẤT ẢNH HÓA ĐƠN PNG (CANVAS RENDERER)
+    // XUẤT ẢNH HÓA ĐƠN PNG (DARK LACQUER & SPACE MONO / PACIFICO CANVAS)
     // =========================================================================
     function exportReceiptPNG() {
-      const width = 640;
-      const rowHeight = 68;
-      const height = 270 + Math.max(1, picked.length) * rowHeight;
+      const width = 660;
+      const rowHeight = 72;
+      const height = 290 + Math.max(1, picked.length) * rowHeight;
 
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      // Paper background
-      ctx.fillStyle = "#fffef9";
+      // Dark Lacquer Background
+      ctx.fillStyle = "#131722";
       ctx.fillRect(0, 0, width, height);
 
-      // Border
-      ctx.strokeStyle = "#d4c8b0";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(14, 14, width - 28, height - 28);
+      // Subtle Bronze Drum Watermark Circle
+      ctx.strokeStyle = "rgba(229, 184, 105, 0.08)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, 190, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Gold Frame
+      ctx.strokeStyle = "rgba(229, 184, 105, 0.45)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(16, 16, width - 32, height - 32);
 
       // Header
-      ctx.fillStyle = "#b8332a";
-      ctx.font = "bold 28px 'Courier New', monospace";
+      ctx.fillStyle = "#e5b869";
+      ctx.font = "34px 'Pacifico', cursive";
       ctx.textAlign = "center";
-      ctx.fillText("HÓA ĐƠN NGÕ NGÁCH", width / 2, 64);
+      ctx.fillText("Hóa Đơn Ngõ Ngách", width / 2, 68);
 
-      ctx.fillStyle = "#6b6154";
-      ctx.font = "15px 'Courier New', monospace";
-      ctx.fillText(`CHỦ ĐỀ: ${currentTopic.label.toUpperCase()}`, width / 2, 92);
+      ctx.fillStyle = "#a69e8e";
+      ctx.font = "14px 'Space Mono', monospace";
+      ctx.fillText(`CHỦ ĐỀ: ${currentTopic.label.toUpperCase()}`, width / 2, 98);
 
-      // Dashed divider
       ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = "rgba(229, 184, 105, 0.35)";
       ctx.beginPath();
-      ctx.moveTo(36, 114);
-      ctx.lineTo(width - 36, 114);
+      ctx.moveTo(38, 118);
+      ctx.lineTo(width - 38, 118);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      let y = 152;
+      let y = 156;
       if (picked.length === 0) {
-        ctx.fillStyle = "#6b6154";
-        ctx.font = "16px sans-serif";
+        ctx.fillStyle = "#a69e8e";
+        ctx.font = "16px 'Be Vietnam Pro', sans-serif";
         ctx.fillText("Hóa đơn trống", width / 2, y + 20);
         y += rowHeight;
       } else {
         picked.forEach((item, idx) => {
           const tier = TIERS[item.rarity] || TIERS[5];
           ctx.textAlign = "left";
-          ctx.fillStyle = "#1f1b16";
-          ctx.font = "bold 19px 'Courier New', monospace";
+          ctx.fillStyle = "#f4efe4";
+          ctx.font = "bold 18px 'Space Mono', monospace";
           ctx.fillText(`${String(idx + 1).padStart(2, "0")}. ${item.name}`, 40, y);
 
           ctx.textAlign = "right";
-          ctx.fillStyle = tier.color;
+          ctx.fillStyle = tier.colorDark;
           ctx.fillText(tier.label, width - 40, y);
 
           ctx.textAlign = "left";
-          ctx.fillStyle = "#6b6154";
-          ctx.font = "14px sans-serif";
+          ctx.fillStyle = "#a69e8e";
+          ctx.font = "14px 'Be Vietnam Pro', sans-serif";
           const noteText = `[${item.group}] ${item.note}`.slice(0, 56);
-          ctx.fillText(noteText, 40, y + 23);
+          ctx.fillText(noteText, 40, y + 24);
 
           ctx.textAlign = "right";
-          ctx.fillStyle = tier.color;
-          ctx.font = "bold 13px 'Courier New', monospace";
-          ctx.fillText(`[${tier.stamp}]`, width - 40, y + 23);
+          ctx.fillStyle = tier.colorDark;
+          ctx.font = "bold 12px 'Space Mono', monospace";
+          ctx.fillText(`[${tier.stamp}]`, width - 40, y + 24);
 
           y += rowHeight;
         });
       }
 
       ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = "rgba(229, 184, 105, 0.35)";
       ctx.beginPath();
-      ctx.moveTo(36, y - 10);
-      ctx.lineTo(width - 36, y - 10);
+      ctx.moveTo(38, y - 10);
+      ctx.lineTo(width - 38, y - 10);
       ctx.stroke();
       ctx.setLineDash([]);
 
@@ -1653,24 +1928,24 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
       const total = subtotal + combo;
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "#1f1b16";
-      ctx.font = "17px 'Courier New', monospace";
-      ctx.fillText(`Tạm tính (${picked.length}/7):`, 40, y + 24);
+      ctx.fillStyle = "#f4efe4";
+      ctx.font = "16px 'Space Mono', monospace";
+      ctx.fillText(`Tạm tính (${picked.length}/7):`, 40, y + 26);
       ctx.textAlign = "right";
-      ctx.fillText(formatVND(subtotal), width - 40, y + 24);
+      ctx.fillText(formatVND(subtotal), width - 40, y + 26);
 
       ctx.textAlign = "left";
-      ctx.fillStyle = combo > 0 ? "#165c40" : "#6b6154";
-      ctx.fillText("Combo Xuyên Việt:", 40, y + 52);
+      ctx.fillStyle = combo > 0 ? "#5ce1a8" : "#a69e8e";
+      ctx.fillText("Combo Xuyên Việt:", 40, y + 54);
       ctx.textAlign = "right";
-      ctx.fillText(combo > 0 ? `+${formatVND(combo)}` : "0đ", width - 40, y + 52);
+      ctx.fillText(combo > 0 ? `+${formatVND(combo)}` : "0đ", width - 40, y + 54);
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "#b8332a";
-      ctx.font = "bold 24px 'Courier New', monospace";
-      ctx.fillText("TỔNG CỘNG:", 40, y + 90);
+      ctx.fillStyle = "#e5b869";
+      ctx.font = "bold 23px 'Space Mono', monospace";
+      ctx.fillText("TỔNG CỘNG:", 40, y + 94);
       ctx.textAlign = "right";
-      ctx.fillText(formatVND(total), width - 40, y + 90);
+      ctx.fillText(formatVND(total), width - 40, y + 94);
 
       const link = document.createElement("a");
       link.download = `hoa-don-ngo-ngach-${Date.now()}.png`;
@@ -1685,6 +1960,14 @@ Tranh Hàng Trống|60|Bắc|Dòng tranh dân gian tinh xảo của kinh thành 
     });
     document.getElementById("btn-reset").addEventListener("click", resetRound);
     document.getElementById("btn-export").addEventListener("click", exportReceiptPNG);
+
+    document.getElementById("btn-theme").addEventListener("click", e => {
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      e.target.textContent = next === "dark" ? "🌙 Tối" : "☀️ Sáng";
+      renderReceipt();
+    });
 
     document.getElementById("btn-sound").addEventListener("click", e => {
       soundEnabled = !soundEnabled;
