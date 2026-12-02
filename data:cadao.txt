@@ -1,0 +1,177 @@
+# ============================================================
+# I. ĐẠO LÝ LÀM NGƯỜI, GIA ĐÌNH & TÌNH NGHĨA
+# ============================================================
+Uống nước nhớ nguồn|1|Bắc|Đạo lý biết ơn cội nguồn và thế hệ đi trước|
+Ăn quả nhớ kẻ trồng cây|1|Bắc|Lời răn dạy ghi nhớ công ơn người tạo dựng thành quả|
+Công cha như núi Thái Sơn|1|Bắc|Lời nhắc nhở công lao sinh thành dưỡng dục của cha mẹ|Công cha như núi Thái Sơn nghĩa mẹ như nước trong nguồn chảy ra
+Anh em như thể chân tay|5|Bắc|Tình cảm ruột thịt gắn bó keo sơn không thể tách rời|Anh em như thể chân tay rách lành đùm bọc dở hay đỡ đần
+Chị ngã em nâng|5|Bắc|Sự đùm bọc yêu thương giữa anh chị em trong gia đình|
+Máu chảy ruột mềm|5|Bắc|Sự đồng cảm xót xa khi người thân ruột thịt gặp hoạn nạn|
+Một giọt máu đào hơn ao nước lã|15|Bắc|Đề cao tình cảm huyết thống gia đình thiêng liêng|
+Con có cha như nhà có nóc|15|Bắc|Vai trò trụ cột che chở của người cha trong mái ấm|
+Con hơn cha là nhà có phúc|15|Bắc|Niềm tự hào khi thế hệ sau giỏi giang và tiến bộ hơn thế hệ trước|
+Cá không ăn muối cá ươn|15|Bắc|Lời khuyên con cái biết lắng nghe lời dạy bảo đúng đắn của cha mẹ|Cá không ăn muối cá ươn con cãi cha mẹ trăm đường con hư
+Kính lão đắc thọ|15|Bắc|Truyền thống kính trọng người cao tuổi của dân tộc Việt|
+Kính trên nhường dưới|5|Bắc|Phép ứng xử hòa nhã tôn trọng thứ bậc trong gia đình và xã hội|
+Lá lành đùm lá rách|5|Trung|Truyền thống tương thân tương ái giúp đỡ nhau lúc khó khăn|
+Thương người như thể thương thân|5|Bắc|Lòng nhân ái biết đồng cảm với nỗi đau của đồng loại|
+Bầu ơi thương lấy bí cùng|5|Trung|Tinh thần đoàn kết gắn bó của cộng đồng người Việt|Bầu ơi thương lấy bí cùng tuy rằng khác giống nhưng chung một giàn
+Một con ngựa đau cả tàu bỏ cỏ|15|Bắc|Sự sẻ chia sâu sắc trước nỗi đau chung của tập thể|
+Nhiễu điều phủ lấy giá gương|15|Bắc|Lời nhắn nhủ người trong một nước phải thương yêu đùm bọc nhau|Nhiễu điều phủ lấy giá gương người trong một nước phải thương nhau cùng
+Môi hở răng lạnh|15|Bắc|Mối quan hệ gắn bó mật thiết che chở lẫn nhau|
+Đói cho sạch rách cho thơm|15|Trung|Giữ gìn phẩm giá liêm khiết dù trong hoàn cảnh thiếu thốn|
+Giấy rách phải giữ lấy lề|15|Bắc|Dù nghèo khó hoạn nạn vẫn giữ vững đạo đức và nề nếp|
+Tốt gỗ hơn tốt nước sơn|5|Bắc|Đề cao phẩm chất bên trong hơn vẻ hào nhoáng bề ngoài|
+Cái nết đánh chết cái đẹp|15|Bắc|Đức hạnh và tính cách quý giá hơn nhan sắc bên ngoài|
+Ở hiền gặp lành|5|Bắc|Niềm tin nhân quả rằng sống lương thiện sẽ gặp điều tốt đẹp|
+Ác giả ác báo|15|Bắc|Kẻ làm điều xấu xa ắt sẽ nhận hậu quả tương xứng|
+Gieo gió gặt bão|15|Bắc|Gây ra tai họa cho người khác sẽ chuốc lấy hậu quả nặng nề|
+Lời nói chẳng mất tiền mua|5|Bắc|Khuyên con người chọn lời hay ý đẹp để giao tiếp với nhau|Lời nói chẳng mất tiền mua lựa lời mà nói cho vừa lòng nhau
+Chim khôn kêu tiếng rảnh rang|30|Bắc|Cách nói năng thanh lịch nhẹ nhàng thể hiện người có học thức|Chim khôn kêu tiếng rảnh rang người khôn nói tiếng dịu dàng dễ nghe
+Học ăn học nói học gói học mở|15|Bắc|Bài học về phép ứng xử tinh tế trong đời sống hằng ngày|
+Tiên học lễ hậu học văn|15|Bắc|Đề cao việc rèn luyện đạo đức lễ nghĩa trước khi trau dồi kiến thức|
+Không thầy đố mày làm nên|5|Bắc|Khẳng định vai trò dẫn dắt to lớn của người thầy|
+Nhất tự vi sư bán tự vi sư|30|Bắc|Truyền thống tôn sư trọng đạo quý trọng từng chữ thầy dạy|
+Muốn sang thì bắc cầu kiều|15|Bắc|Khuyên phụ huynh và học trò biết kính trọng người dạy dỗ|Muốn sang thì bắc cầu kiều muốn con hay chữ thì yêu lấy thầy
+Thuận vợ thuận chồng tát biển Đông cũng cạn|15|Nam|Sức mạnh của sự hòa thuận đồng lòng trong gia đình|
+Đàn ông xây nhà đàn bà xây tổ ấm|15|Nam|Sự phân công bổ trợ hài hòa giữa vợ và chồng trong gia đình|
+Giàu vì bạn sang vì vợ|15|Bắc|Vai trò quan trọng của bạn bè tri kỷ và người bạn đời|
+Chọn bạn mà chơi chọn nơi mà ở|15|Bắc|Lời khuyên thận trọng khi lựa chọn môi trường sống và bằng hữu|
+Gần mực thì đen gần đèn thì sáng|5|Bắc|Ảnh hưởng của môi trường sống và bạn bè đối với nhân cách|
+Bán anh em xa mua láng giềng gần|15|Bắc|Đề cao tình làng nghĩa xóm tối lửa tắt đèn có nhau|
+Tối lửa tắt đèn có nhau|15|Bắc|Tình cảm gắn bó sẵn sàng tương trợ của hàng xóm láng giềng|
+Một miếng khi đói bằng một gói khi no|15|Bắc|Sự giúp đỡ kịp thời lúc hoạn nạn quý giá hơn gấp bội|
+Của cho không bằng cách cho|30|Bắc|Thái độ trân trọng chân thành quan trọng hơn giá trị vật chất|
+Ăn trông nồi ngồi trông hướng|15|Bắc|Phép lịch sự ý tứ trong ăn uống và sinh hoạt tập thể|
+Nhập gia tùy tục|15|Bắc|Tôn trọng phong tục tập quán khi đến một vùng đất hay gia đình mới|
+Phép vua thua lệ làng|30|Bắc|Phản ánh tính tự quản mạnh mẽ của hương ước làng xã Việt Nam xưa|
+Trống làng nào làng ấy đánh|60|Bắc|Mỗi địa phương cộng đồng đều có quy tắc và việc riêng cần tôn trọng|
+Dĩ hòa vi quý|15|Bắc|Đề cao sự hòa thuận êm ấm trong giải quyết mâu thuẫn|
+Một điều nhịn chín điều lành|15|Bắc|Sự nhẫn nhịn đúng lúc giúp tránh được nhiều rắc rối xung đột|
+Tránh voi chẳng xấu mặt nào|15|Bắc|Biết lùi bước khôn ngoan trước kẻ mạnh hoặc nguy hiểm không đáng có|
+Biết người biết ta trăm trận trăm thắng|15|Bắc|Hiểu rõ năng lực bản thân và đối phương là chìa khóa thành công|
+
+# ============================================================
+# II. LAO ĐỘNG, KIÊN TRÌ, TRÍ TUỆ & KINH NGHIỆM SỐNG
+# ============================================================
+Có công mài sắt có ngày nên kim|1|Bắc|Khuyên răn lòng kiên trì bền bỉ ắt sẽ thành công|
+Kiến tha lâu cũng đầy tổ|15|Nam|Tích tiểu thành đại, kiên nhẫn tích lũy sẽ đạt kết quả lớn|
+Nước chảy đá mòn|15|Bắc|Sự bền bỉ dẻo dai có thể vượt qua mọi trở ngại cứng rắn nhất|
+Thất bại là mẹ thành công|5|Bắc|Động viên tinh thần rút kinh nghiệm sau mỗi lần vấp ngã|
+Chớ thấy sóng cả mà ngã tay chèo|15|Trung|Giữ vững bản lĩnh ý chí kiên cường trước thử thách lớn|
+Lửa thử vàng gian nan thử sức|15|Bắc|Khó khăn thử thách chính là thước đo bản lĩnh con người|
+Có chí thì nên|5|Bắc|Ý chí và quyết tâm cao độ sẽ dẫn tới thành công|
+Đi một ngày đàng học một sàng khôn|5|Bắc|Khuyến khích mở mang tầm mắt và trải nghiệm thực tế|
+Học đi đôi với hành|15|Bắc|Lý thuyết phải gắn liền với thực hành mới đem lại hiệu quả|
+Trăm hay không bằng tay quen|15|Bắc|Kinh nghiệm thực hành thành thạo quan trọng hơn lý thuyết suông|
+Tay làm hàm nhai tay quai miệng trễ|15|Bắc|Đề cao giá trị của lao động chân chính tự nuôi sống bản thân|
+Có thực mới vực được đạo|15|Bắc|Đời sống vật chất đầy đủ là nền tảng để thực hiện lý tưởng|
+Một cây làm chẳng nên non|5|Bắc|Sức mạnh của tập thể và sự đồng lòng chung sức|Một cây làm chẳng nên non ba cây chụm lại nên hòn núi cao
+Góp gió thành bão|15|Bắc|Tập hợp nhiều sức nhỏ sẽ tạo nên sức mạnh to lớn|
+Tích tiểu thành đại|15|Bắc|Chắt chiu từng điều nhỏ bé để tạo dựng thành quả lớn lao|
+Buôn có bạn bán có phường|30|Bắc|Tinh thần liên kết hỗ trợ nhau trong kinh doanh buôn bán|
+Phi thương bất phú|30|Bắc|Nhấn mạnh vai trò của giao thương buôn bán trong việc làm giàu|
+Nhất nước nhì phân tam cần tứ giống|30|Bắc|Tổng kết bốn yếu tố cốt lõi trong nghề trồng lúa nước|
+Tấc đất tấc vàng|15|Bắc|Quý trọng giá trị của từng mảnh đất canh tác|
+Chuồn chuồn bay thấp thì mưa|15|Bắc|Kinh nghiệm dân gian dự báo thời tiết qua quan sát thiên nhiên|Chuồn chuồn bay thấp thì mưa bay cao thì nắng bay vừa thì râm
+Đêm tháng năm chưa nằm đã sáng|30|Bắc|Quy luật ngày dài đêm ngắn mùa hạ và đêm dài ngày ngắn mùa đông|Đêm tháng năm chưa nằm đã sáng ngày tháng mười chưa cười đã tối
+Mau sao thì nắng vắng sao thì mưa|30|Bắc|Kinh nghiệm nhìn bầu trời ban đêm để đoán thời tiết hôm sau|
+Ráng mỡ gà có nhà thì giữ|60|Bắc|Dấu hiệu báo trước sắp có giông bão lớn cần phòng tránh|
+Trăng quầng thì hạn trăng tán thì mưa|60|Bắc|Kinh nghiệm dự báo nắng hạn hay mưa dầm qua quầng mặt trăng|
+Khoai đất lạ mạ đất quen|60|Bắc|Kinh nghiệm luân canh cây trồng trong nông nghiệp truyền thống|
+Người sống đống vàng|15|Bắc|Con người và sức khỏe quý giá hơn mọi của cải vật chất|
+Cái khó ló cái khôn|15|Bắc|Hoàn cảnh ngặt nghèo thúc đẩy con người sáng tạo ra giải pháp|
+Trong cái rủi có cái may|15|Bắc|Luôn giữ tinh thần lạc quan tìm cơ hội ngay trong nghịch cảnh|
+Sai một ly đi một dặm|15|Bắc|Nhắc nhở sự cẩn trọng tỉ mỉ tránh sai sót nhỏ gây hậu quả lớn|
+Cẩn tắc vô áy náy|30|Bắc|Làm việc cẩn thận chu đáo sẽ tránh được lo âu về sau|
+Lo bò trắng răng|30|Bắc|Lo lắng viển vông về những chuyện không đâu hoặc không thể xảy ra|
+Ăn kỹ no lâu cày sâu tốt lúa|30|Bắc|Làm việc gì cũng cần sự kỹ lưỡng chắc chắn mới đạt hiệu quả|
+Mềm nắn rắn buông|30|Bắc|Thái độ ứng xử linh hoạt tùy theo đối tượng và hoàn cảnh|
+Ở chọn nơi chơi chọn bạn|15|Bắc|Sự thận trọng trong việc lựa chọn môi trường sống và giao du|
+Học thầy không tày học bạn|15|Bắc|Đề cao việc học hỏi lẫn nhau giữa bạn bè đồng trang lứa|
+Muốn biết phải hỏi muốn giỏi phải học|15|Bắc|Tinh thần cầu thị ham học hỏi để nâng cao hiểu biết|
+Khéo ăn thì no khéo co thì ấm|30|Bắc|Biết thu vén chi tiêu hợp lý sẽ giữ được cuộc sống ổn định|
+Buôn tàu bán bè không bằng ăn dè hà tiện|60|Bắc|Đề cao đức tính tiết kiệm chắt chiu trong gia đình|
+
+# ============================================================
+# III. CA DAO QUÊ HƯƠNG, ĐỊA DANH & VĂN HÓA BA MIỀN
+# ============================================================
+Trong đầm gì đẹp bằng sen|5|Nam|Bài ca dao ca ngợi vẻ đẹp thanh cao thuần khiết của hoa sen|Trong đầm gì đẹp bằng sen lá xanh bông trắng lại chen nhị vàng
+Đường vô xứ Nghệ quanh quanh|15|Trung|Câu ca dao nổi tiếng ca ngợi non xanh nước biếc miền Trung|Đường vô xứ Nghệ quanh quanh non xanh nước biếc như tranh họa đồ
+Gió đưa cành trúc la đà|15|Bắc|Câu ca dao gợi nhắc tiếng chuông Trấn Vũ và canh gà Thọ Xương|Gió đưa cành trúc la đà tiếng chuông Trấn Vũ canh gà Thọ Xương
+Đồng Đăng có phố Kỳ Lừa|30|Bắc|Câu ca dao nổi tiếng về danh thắng xứ Lạng biên cương|Đồng Đăng có phố Kỳ Lừa có nàng Tô Thị có chùa Tam Thanh
+Cần Thơ gạo trắng nước trong|15|Nam|Câu ca dao ca ngợi sự trù phú thanh bình của vùng đất Tây Đô|Cần Thơ gạo trắng nước trong ai đi đến đó lòng không muốn về
+Nhà Bè nước chảy chia hai|30|Nam|Câu ca dao gắn với vùng sông nước Gia Định - Đồng Nai xưa|Nhà Bè nước chảy chia hai ai về Gia Định Đồng Nai thì về
+Bến Tre nước ngọt lắm dừa|30|Nam|Câu ca dao ca ngợi xứ dừa trù phú miền sông nước Cửu Long|
+Bình Định có núi Vọng Phu|60|Trung|Câu ca dao nhắc đến hòn Vọng Phu, đầm Thị Nại và cù lao Xanh|Bình Định có núi Vọng Phu có đầm Thị Nại có cù lao Xanh
+Khánh Hòa là xứ trầm hương|60|Trung|Câu ca dao ca ngợi sản vật quý và vùng biển non nước Nha Trang|Khánh Hòa là xứ trầm hương non cao biển rộng người thương đi về
+Sông Cầu nước chảy lơ thơ|100|Trung|Câu ca dao trữ tình về vùng đất Kinh Bắc bên dòng sông Cầu|Sông Cầu nước chảy lơ thơ đôi ta thương nhớ bao giờ cho nguôi
+Rủ nhau chơi khắp Long Thành|60|Bắc|Bài ca dao liệt kê tên 36 phố phường kinh thành Thăng Long xưa|Rủ nhau chơi khắp Long Thành ba mươi sáu phố rành rành chẳng sai
+Dù ai đi ngược về xuôi|15|Bắc|Câu ca dao nhắc nhở ngày giỗ Tổ Hùng Vương mùng 10 tháng 3|Dù ai đi ngược về xuôi nhớ ngày giỗ Tổ mùng mười tháng ba
+Con cò bay lả bay la|15|Bắc|Hình ảnh quen thuộc gắn với cánh đồng lúa và làng quê Việt Nam|Con cò bay lả bay la bay từ cửa phủ bay ra cánh đồng
+Cày đồng đang buổi ban trưa|15|Bắc|Lời nhắc nhở nỗi vất vả của người nông dân làm ra hạt gạo|Cày đồng đang buổi ban trưa mồ hôi thánh thót như mưa ruộng cày
+Ai ơi bưng bát cơm đầy|15|Bắc|Trân trọng công sức lao động kết tinh trong từng hạt cơm dẻo thơm|Ai ơi bưng bát cơm đầy dẻo thơm một hạt đắng cay muôn phần
+Hôm qua tát nước đầu đình|30|Bắc|Bài ca dao giao duyên hóm hỉnh trữ tình của vùng đồng bằng Bắc Bộ|Hôm qua tát nước đầu đình bỏ quên chiếc áo trên cành hoa sen
+Trèo lên cây bưởi hái hoa|30|Bắc|Bài ca dao duyên dáng mượn cảnh hái hoa để bày tỏ tình cảm đôi lứa|
+Qua cầu ngả nón trông cầu|30|Trung|Câu ca dao trữ tình gắn với cầu Trường Tiền và sông Hương xứ Huế|Qua cầu ngả nón trông cầu cầu bao nhiêu nhịp dạ em sầu bấy nhiêu
+Tháp Mười đẹp nhất bông sen|15|Nam|Câu ca dao ca ngợi vẻ đẹp hoa sen Đồng Tháp Mười và lòng kính yêu Bác Hồ|Tháp Mười đẹp nhất bông sen Việt Nam đẹp nhất có tên Bác Hồ
+Chiều chiều ra đứng ngõ sau|30|Nam|Tiếng lòng thương nhớ quê hương và mẹ cha của người con gái lấy chồng xa|Chiều chiều ra đứng ngõ sau trông về quê mẹ ruột đau chín chiều
+Tháng giêng là tháng ăn chơi|30|Bắc|Bài ca dao phản ánh nhịp sống lễ hội xuân truyền thống ở nông thôn xưa|
+Cây đa bến nước sân đình|15|Bắc|Biểu tượng không gian văn hóa làng quê truyền thống Bắc Bộ|
+Non cao những ngóng cùng trông|60|Trung|Nỗi niềm nhớ thương da diết mang âm hưởng dân ca miền Trung|
+Đứng bên ni đồng ngó bên tê đồng|60|Trung|Câu ca dao đậm chất giọng địa phương và cảnh sắc đồng quê miền Trung|
+
+# ============================================================
+# IV. THÀNH NGỮ DÂN GIAN SẮC SẢO & ẨN DỤ
+# ============================================================
+Ăn cháo đá bát|5|Bắc|Phê phán kẻ bạc bẽo vô ơn với người từng giúp đỡ mình|
+Qua cầu rút ván|15|Bắc|Chỉ thái độ bội bạc phủi sạch công ơn sau khi đã đạt mục đích|
+Vắt chanh bỏ vỏ|15|Bắc|Lợi dụng người khác xong rồi bỏ rơi không chút thương tiếc|
+Nuôi ong tay áo|15|Bắc|Nuôi dưỡng kẻ phản trắc ngay bên cạnh để rồi tự chuốc lấy tai họa|
+Cõng rắn cắn gà nhà|15|Bắc|Kẻ tiếp tay cho thế lực bên ngoài về phá hoại quê hương gia đình|
+Rước voi về giày mả tổ|30|Bắc|Hành động dẫn kẻ thù về tàn phá cội nguồn đất nước|
+Đứng núi này trông núi nọ|15|Bắc|Thái độ không bằng lòng với hiện tại luôn mơ tưởng điều viển vông|
+Thả con săn sắt bắt con cá rô|30|Bắc|Chấp nhận bỏ cái lợi nhỏ trước mắt để thu về cái lợi lớn hơn|
+Tham thì thâm|15|Bắc|Lòng tham lam quá độ thường dẫn đến thiệt hại nặng nề|
+Dục tốc bất đạt|30|Bắc|Làm việc nóng vội hấp tấp sẽ khó đạt được kết quả tốt đẹp|
+Đẽo cày giữa đường|15|Bắc|Người thiếu chính kiến dễ bị lung lay bởi quá nhiều lời bàn tán|
+Thầy bói xem voi|15|Bắc|Nhìn nhận sự việc phiến diện bộ phận mà vội kết luận toàn thể|
+Ếch ngồi đáy giếng|15|Bắc|Người hiểu biết hạn hẹp nhưng lại chủ quan kiêu ngạo|
+Múa rìu qua mắt thợ|15|Bắc|Khoa trương sự hiểu biết non nớt trước người giỏi chuyên môn|
+Chở củi về rừng|30|Bắc|Làm việc thừa thãi vô ích khi đem thứ sẵn có đến nơi dư thừa|
+Đánh trống bỏ dùi|15|Bắc|Làm việc thiếu kiên trì bỏ dở giữa chừng không đến nơi đến chốn|
+Đầu voi đuôi chuột|15|Bắc|Khởi đầu phô trương rầm rộ nhưng kết thúc lại nhỏ bé tầm thường|
+Nước đến chân mới nhảy|15|Bắc|Thói quen chậm trễ đợi sát lúc nguy cấp mới vội vàng lo liệu|
+Mất bò mới lo làm chuồng|15|Bắc|Để xảy ra thiệt hại rồi mới tìm cách phòng ngừa khắc phục|
+Vẽ đường cho hươu chạy|15|Bắc|Tiếp tay chỉ lối cho kẻ khác làm điều sai trái|
+Đổ thêm dầu vào lửa|15|Bắc|Làm cho mâu thuẫn hay sự việc căng thẳng trở nên trầm trọng hơn|
+Gắp lửa bỏ tay người|15|Bắc|Đổ oan giá họa tội lỗi của mình sang cho người khác|
+Ngậm máu phun người|30|Bắc|Vu khống bôi nhọ danh dự người khác một cách trắng trợn|
+Ném đá giấu tay|15|Bắc|Hành động hãm hại người khác một cách lén lút giấu mặt|
+Miệng nam mô bụng một bồ dao găm|30|Bắc|Kẻ giả nhân giả nghĩa ngoài miệng nói lời thiện nhưng lòng đầy nham hiểm|
+Khẩu phật tâm xà|30|Bắc|Bề ngoài tỏ ra hiền lành từ bi nhưng bên trong độc ác nham hiểm|
+Mật ngọt chết ruồi|15|Bắc|Những lời nịnh nọt êm tai dễ khiến con người mất cảnh giác và sa ngã|
+Thuốc đắng dã tật sự thật mất lòng|15|Bắc|Lời khuyên chân thành thẳng thắn thường khó nghe nhưng lại có ích|
+Nói có sách mách có chứng|15|Bắc|Nói năng lập luận phải có căn cứ và bằng chứng xác thực|
+Trăm nghe không bằng một thấy|15|Bắc|Chứng kiến tận mắt đáng tin cậy hơn nhiều lần nghe kể lại|
+Bút sa gà chết|30|Bắc|Khi đã đặt bút ký xác nhận thì phải chịu hoàn toàn trách nhiệm|
+Trống đánh xuôi kèn thổi ngược|15|Bắc|Sự thiếu thống nhất hành động trái ngược nhau trong một tập thể|
+Ông nói gà bà nói vịt|15|Bắc|Nói chuyện lệch pha không ăn nhập gì với nội dung của nhau|
+Râu ông nọ cắm cằm bà kia|30|Bắc|Gán ghép nhầm lẫn râu ria các sự việc không liên quan với nhau|
+Cháy nhà ra mặt chuột|30|Bắc|Khi xảy ra biến cố mới lộ rõ bản chất thật của kẻ xấu|
+Thẳng như ruột ngựa|15|Bắc|Tính tình bộc trực thẳng thắn có sao nói vậy không giấu giếm|
+Vững như kiềng ba chân|15|Bắc|Thế đứng vững chắc cân bằng khó lòng lay chuyển|
+Đẹp như tiên|15|Bắc|Ca ngợi vẻ đẹp thanh thoát rạng rỡ tựa tiên giáng trần|
+Nhanh như cắt|15|Bắc|Hành động mau lẹ dứt khoát như chim cắt lao mồi|
+Chậm như rùa|15|Bắc|Thao tác chậm chạp lề mề thiếu khẩn trương|
+Ăn ốc nói mò|30|Bắc|Phát biểu suy đoán vô căn cứ thiếu hiểu biết thực tế|
+Cưỡi ngựa xem hoa|30|Bắc|Làm việc hay quan sát một cách qua loa đại khái không đi sâu|
+Nước đổ đầu vịt|15|Bắc|Lời khuyên bảo không hề thấm vào đâu trước người bướng bỉnh|
+Đàn gảy tai trâu|15|Bắc|Nói chuyện lý lẽ sâu xa với người không hiểu hoặc không chịu nghe|
+Bắt cá hai tay|15|Bắc|Tham lam muốn chiếm giữ cả hai thứ cùng lúc dễ dẫn tới mất trắng|
+Xôi hỏng bỏng không|30|Bắc|Tham lam hoặc tính toán sai lầm khiến cả hai việc đều thất bại|
+Tiền mất tật mang|15|Bắc|Tốn kém tiền bạc mà không đạt kết quả lại còn rước thêm tai họa|
+Của đi thay người|15|Bắc|Lời an ủi khi mất mát tài sản nhưng bản thân vẫn bình an vô sự|
+Đắc nhân tâm|30|Bắc|Nghệ thuật thu phục lòng người bằng sự chân thành và thấu hiểu|
+Đồng cam cộng khổ|15|Bắc|Cùng nhau chia sẻ ngọt bùi và vượt qua gian nan thử thách|
+Kề vai sát cánh|15|Bắc|Đoàn kết gắn bó cùng chung sức thực hiện mục tiêu chung|
