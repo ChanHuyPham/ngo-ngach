@@ -1,0 +1,20 @@
+Đèo Mã Pí Lèng|5|Đèo miền Bắc|Vua của các cung đèo trên con đường Hạnh Phúc Hà Giang|Mã Pí Lèng
+Đèo Ô Quy Hồ|15|Đèo miền Bắc|Cung đèo dài và hùng vĩ nối Lào Cai với Lai Châu|Ô Quy Hồ
+Đèo Khau Phạ|15|Đèo miền Bắc|Cung đèo uốn lượn qua ruộng bậc thang Mù Cang Chải|Khau Phạ
+Đèo Pha Đin|15|Đèo miền Bắc|Ranh giới lịch sử giữa hai tỉnh Sơn La và Điện Biên|Pha Đin
+Đèo Thung Khe|30|Đèo miền Bắc|Đèo Đá Trắng phủ sương mù quanh năm ở Hòa Bình|Đèo Đá Trắng
+Đèo Hải Vân|5|Đèo miền Trung|Thiên hạ đệ nhất hùng quan nối Huế và Đà Nẵng|Hải Vân
+Đèo Cả|30|Đèo miền Trung|Cung đèo ven biển nối Phú Yên và Khánh Hòa|
+Đèo Ngoạn Mục|30|Đèo miền Trung|Con đèo dốc đứng nối Ninh Thuận lên Đà Lạt|Đèo Sông Pha
+Đèo Bảo Lộc|15|Đèo miền Trung|Cửa ngõ nối Đông Nam Bộ lên cao nguyên Lâm Đồng|
+Đèo Violăk|60|Đèo miền Trung|Cung đèo mây phủ nối Quảng Ngãi và Kon Tum|Violăk
+Đỉnh Fansipan|5|Đỉnh núi|Nóc nhà Đông Dương cao 3.143m tại Lào Cai|Fansipan
+Đỉnh Tà Xùa|15|Đỉnh núi|Thiên đường săn mây và sống lưng khủng long Sơn La|Tà Xùa
+Đỉnh Kỳ Quan San|30|Đỉnh núi|Nóc nhà thứ tư Việt Nam (3.046m) với biển mây kỳ vĩ|Bạch Mộc Lương Tử
+Đỉnh Pu Ta Leng|60|Đỉnh núi|Đỉnh núi cao thứ ba Việt Nam rực rỡ hoa đỗ quyên|Pu Ta Leng
+Đỉnh Lảo Thẩn|30|Đỉnh núi|Nóc nhà Y Tý đón bình minh trên biển mây Lào Cai|Lảo Thẩn
+Đỉnh Tà Chì Nhù|60|Đỉnh núi|Thiên đường hoa chi pâu tím trên độ cao 2.979m Yên Bái|Tà Chì Nhù
+Đỉnh Nhìu Cồ San|60|Đỉnh núi|Đỉnh sừng trâu hùng vĩ giữa đại ngàn Bát Xát|Nhìu Cồ San
+Đỉnh Chiêu Lầu Thi|60|Đỉnh núi|Chín tầng thang mây ở Hoàng Su Phì Hà Giang|Chiêu Lầu Thi
+Đỉnh Langbiang|15|Đỉnh núi|Nóc nhà cao nguyên Đà Lạt gắn với chuyện tình huyền thoại|Langbiang
+Núi Bà Đen|15|Đỉnh núi|Nóc nhà Nam Bộ cao 986m tại Tây Ninh|Bà Đen
