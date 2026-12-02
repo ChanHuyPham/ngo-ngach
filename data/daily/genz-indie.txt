@@ -1,0 +1,46 @@
+# Nhóm (cột 3) phân loại theo dòng nhạc để giữ tính năng Combo 3 nhóm (+30.000đ): Indie/Pop | R&B/Soul | Hip-hop/Rap | Band
+Thắng|15|Indie/Pop|Giọng ca chính của Ngọt với màu sắc tự sự mộc mạc|Vũ Đinh Trọng Thắng
+Thịnh Suy|5|Indie/Pop|Chủ nhân bản hit Một Đêm Say với chất giọng trầm ấm|
+Madihu|15|R&B/Soul|Producer và ca sĩ đứng sau Có Em, Vì Anh Đâu Có Biết|
+Nger|15|Indie/Pop|Dự án âm nhạc indie đầy cảm xúc của RPT MCK|MCK Indie
+Marzuz|30|Indie/Pop|Giọng ca ma mị cá tính của làng indie Hà Nội|
+Tùng|30|Indie/Pop|Tác giả album 26: Individualism với lối viết lời siêu thực|
+Trang|30|Indie/Pop|Nhạc sĩ Nhạc Của Trang với những bản ballad nhẹ nhàng sâu lắng|Nhạc Của Trang
+Thái Đinh|15|Indie/Pop|Hoàng tử tình ca indie với Phố Không Em, Đi Qua Mùa Hạ|
+Minh Đinh|30|Indie/Pop|Giọng ca tự sự giàu chất thơ với album Mùa Hè Bất Tận|
+Kiên|30|Indie/Pop|Nghệ sĩ indie Hà Nội với góc nhìn đời thường hóm hỉnh|Kiên Trịnh
+Phùng Khánh Linh|15|Indie/Pop|Giọng ca sinh năm 1994 nổi bật với kỷ nguyên Yesteryear và CITOPIA|
+Mỹ Anh|15|R&B/Soul|Nghệ sĩ Gen-Z đa tài theo đuổi dòng nhạc R&B và Neo-Soul|
+Tlinh|5|Hip-hop/Rap|Nữ rapper và ca sĩ Gen-Z bứt phá với album Ái|tlinh
+RPT Orijinn|30|Hip-hop/Rap|Thành viên tổ đội Rapital với màu sắc melodic rap bắt tai|Orijinn
+24k.Right|15|Hip-hop/Rap|Á quân Rap Việt mùa 3 với phong cách hip-hop đường phố|
+Hustlang Robber|30|Hip-hop/Rap|Thủ lĩnh tổ đội HUSTLANG với chất giọng khàn đặc trưng|Robber
+Wxrdie|15|Hip-hop/Rap|Rapper Gen-Z nổi bật với kỹ năng đi flow biến hóa|
+Gill|30|Hip-hop/Rap|Rapper thế hệ mới giàu năng lượng với nhiều bản hit bắt tai|
+Dangrangto|30|Hip-hop/Rap|Rapper Gen-Z gây sốt với màu sắc âm nhạc trẻ trung|Trần Lả Lướt
+Tez|30|Hip-hop/Rap|Rapper nổi tiếng với kỹ thuật fast flow ấn tượng|
+Liu Grace|30|Hip-hop/Rap|Nữ rapper cá tính với chất giọng lơ lửng độc đáo|
+Pháp Kiều|15|Hip-hop/Rap|Rapper Gen-Z nổi bật với phong cách trình diễn bùng nổ|
+Obito|5|Hip-hop/Rap|Chủ nhân album Đánh Đổi giàu chiều sâu tự sự|
+Shiki|60|R&B/Soul|Nghệ sĩ R&B trẻ đứng sau bản hit Lặng và Có Đôi Điều|
+Táo|30|Hip-hop/Rap|Rapper mang màu sắc nghệ thuật u tối và triết lý|
+B-Wine|60|Hip-hop/Rap|Bậc thầy storytelling và chơi chữ của rap Việt|
+Dế Choắt|30|Hip-hop/Rap|Quán quân Rap Việt mùa 1 với chất rap đời thường gai góc|
+Cá Hồi Hoang|15|Band|Ban nhạc indie rock biểu tượng với Gia Đình, Tầng Thượng 102|
+Chillies|5|Band|Ban nhạc pop-rock quen thuộc với Mascara, Vùng Ký Ức|
+Ngọt|5|Band|Ban nhạc indie huyền thoại của thế hệ trẻ Việt Nam|
+Chủ Tịch Kim|100|Band|Ban nhạc indie trẻ mang màu sắc alternative rock mới lạ|
+The Flob|60|Band|Ban nhạc trẻ Sài Gòn với những màn trình diễn live bùng nổ|
+The Cassette|60|Band|Ban nhạc indie rock đến từ Đà Nẵng với chất nhạc hoài niệm|
+7UPPERCUTS|60|Band|Ban nhạc punk rock giàu năng lượng đến từ TP.HCM|
+Mèow Lạc|100|Band|Ban nhạc indie rock cá tính của giới trẻ Hà Nội|
+Những Đứa Trẻ|100|Band|Ban nhạc indie pop mang giai điệu trong trẻo|
+Tiên Tiên|15|Indie/Pop|Nhạc sĩ, ca sĩ cá tính với My Everything, Say You Do|
+Vũ Thanh Vân|60|Indie/Pop|Giọng ca nữ indie giàu cảm xúc với Em Không|
+Lê Cát Trọng Lý|30|Indie/Pop|Nghệ sĩ du ca mộc mạc với cây đàn guitar và lời ca triết lý|
+Hoàng Dũng|5|Indie/Pop|Chàng thơ của Nàng Thơ và các bản tình ca ấm áp|
+Nguyên Hà|30|Indie/Pop|Giọng hát tự sự nhẹ nhàng qua Ta Có Hẹn Với Tháng 5|
+Lâm Bảo Ngọc|30|Indie/Pop|Giọng ca nội lực thế hệ trẻ với quãng giọng rộng ấn tượng|
+Orange|15|R&B/Soul|Nữ ca sĩ sở hữu giọng hát đầy nội lực và cảm xúc|
+Tia Hải Châu|60|R&B/Soul|Nữ ca sĩ theo đuổi dòng nhạc R&B và pop hiện đại|
+Bùi Trường Linh|15|Indie/Pop|Tác giả bản hit Đường Tôi Chở Em Về|buitruonglinh
