@@ -1,0 +1,20 @@
+Phở gánh Hàng Chiếu|30|Món nước|Gánh phở đêm huyền thoại mở từ 3 giờ sáng giữa phố cổ|Phở gánh
+Bún ốc nguội|60|Món nước|Món quà chiều thanh tao với nước ốc chua dịu chấm ốc nhồi|
+Cháo sườn sụn|15|Món nước|Cháo bột gạo mịn ăn kèm sườn sụn, ruốc và quẩy giòn đêm đông|Cháo sườn
+Mì gà tần|15|Món nước|Gà ác tần thuốc bắc ngải cứu nóng hổi trên phố Hàng Bồ|Gà tần
+Bún ngan trộn|15|Món nước|Thịt ngan luộc chặt miếng trộn măng cay và xì dầu tỏi ớt|
+Miến lươn trộn|30|Món nước|Lươn khô giòn rụm trộn miến dong, rau răm và lạc rang|
+Bánh mì dân tổ|15|Bánh/Xôi|Ổ bánh mì nhân thập cẩm xào chung trên chảo đêm ở ngã tư Trần Nhật Duật|
+Xôi yến|15|Bánh/Xôi|Thương hiệu xôi xéo, xôi gà nấm đêm nổi tiếng phố Nguyễn Hữu Huân|Xôi xéo
+Bánh giò nóng|15|Bánh/Xôi|Bánh giò ăn kèm chả cốm, giò lụa và dưa góp chiều tối|
+Bánh đúc nóng|15|Bánh/Xôi|Bánh đúc dẻo quánh chan nước mắm thịt băm mộc nhĩ phố Lê Ngọc Hân|
+Bánh gối Lý Quốc Sư|30|Bánh/Xôi|Bánh gối chiên giòn rụm chấm nước mắm đu đủ xanh|Bánh gối
+Bánh tôm Hồ Tây|15|Bánh/Xôi|Bánh khoai lang chiên tôm tươi đặc trưng ven đường Thanh Niên|
+Nem chua rán Tạm Thương|15|Ăn vặt|Món ăn vặt trứ danh ngõ Tạm Thương phố cổ Hà Nội|Nem chua rán
+Nộm bò khô Hồ Hoàn Kiếm|15|Ăn vặt|Đu đủ bào sợi trộn thịt bò khô, gan sấy phố Đinh Tiên Hoàng|Nộm bò khô
+Ốc luộc lá chanh|15|Ăn vặt|Ốc mít, ốc vặn luộc sả lá chanh chấm nước mắm gừng ớt|Ốc luộc
+Chân gà nướng Lý Văn Phức|30|Ăn vặt|Chân gà tẩm mật ong nướng than hoa thơm nức ngõ nhỏ|Chân gà nướng
+Tào phớ nước đường|15|Tráng miệng|Tào phớ mềm mịn chan nước đường hoa nhài thạch găng|Tào phớ
+Chè xoài Hàng Than|60|Tráng miệng|Món chè mát lạnh làm từ xoài chín xay mịn và cốt dừa|
+Sữa chua mít|15|Tráng miệng|Sữa chua trộn mít dai, hạt lựu và trân châu phố Bà Triệu|
+Caramen Hàng Than|30|Tráng miệng|Bánh flan béo mịn phủ nước cốt dừa và trân châu|
